@@ -78,17 +78,8 @@ function refs(e){
 function historyCard(e){
  return '<article class="story '+typeClass(e)+'"><div class="kicker">'+(e.date?e.date+' · ':'')+e.type+'</div><h4>'+e.title+'</h4><p>'+e.body+'</p>'+refs(e)+(issues.includes(e)?'<button class="secondary" data-task="q-'+(questions.length-issues.length+issues.indexOf(e))+'">Add research notes</button>':'')+'</article>'
 }
-// Show the shared source in the profile itself as well as in the source list.
-function featuredSchoolStory(i){
- return factsFor(i).find(e=>e.refs.includes('brothers160'))
-}
-function schoolStoryPanel(entry){
- if(!entry)return ''
- const [source,url]=library.brothers160
- return '<section class="schoolStory"><small>Greens Farms Academy · '+entry.date+'</small><h4>'+entry.title+'</h4><p>'+entry.body+'</p><a target="_blank" rel="noopener noreferrer" href="'+url+'">'+source+' ↗</a></section>'
-}
-function life(p,shown){
- const all=factsFor(p.i).filter(e=>e!==shown),known=all.filter(e=>!issues.includes(e)).sort((a,b)=>+(year(a.date)==='?'?9999:year(a.date))-(year(b.date)==='?'?9999:year(b.date))),pending=all.filter(e=>issues.includes(e))
+function life(p){
+ const all=factsFor(p.i),known=all.filter(e=>!issues.includes(e)).sort((a,b)=>+(year(a.date)==='?'?9999:year(a.date))-(year(b.date)==='?'?9999:year(b.date))),pending=all.filter(e=>issues.includes(e))
  const cards=draftCards166.get(p.i)
  const voyage=p.i===land.philip?'<section><h3>Philip aboard USS Europa</h3>'+voyage168.map(a=>'<a href="'+a.file+'" target="_blank" rel="noopener"><img style="max-width:100%;display:block;width:340px;height:auto" src="'+a.file+'" alt="'+a.title+'"></a><a href="'+library[a.source][1]+'" target="_blank" rel="noopener">'+a.when+'</a>').join('')+'</section>':''
  return voyage+(cards?'<section><h3>Draft registration · '+cards[0].when+'</h3>'+cards.map((a,j)=>'<a href="'+a.file+'" target="_blank" rel="noopener"><img style="width:45%;height:130px;object-fit:contain" src="'+a.file+'" alt="'+a.title+'"></a>').join('')+'<p>'+cards[0].caption+'</p></section>':'')+(known.length?'<section><h3>Life &amp; work</h3>'+known.map(historyCard).join('')+'</section>':'')+(pending.length?'<section><h3>Open research</h3>'+pending.map(historyCard).join('')+'</section>':'')
@@ -107,7 +98,6 @@ function memory(p){
 }
 let cousinSet=1
 function recentProfile(p){
- const schoolStory=featuredSchoolStory(p.i)
  const note=notes['memory-'+p.i]?.note||''
  const sibs=sibsOf(p.i)
  const family=(p.partner!==undefined?row(people[p.partner],connections[p.i].get(p.partner)||'Co-parent'):'')+p.parents.map(i=>row(people[i],people[i].female?'Mother':'Father')).join('')+sibs.filter(i=>i!==p.i).map(i=>row(people[i],people[i].female?'Sister':'Brother')).join('')
@@ -119,8 +109,8 @@ function recentProfile(p){
  const place=p.bp?p.bp.replace(', Fairfield, Connecticut, USA',', Connecticut').replace(', New York, USA','').replace(', USA',''):''
  show(`<div class="center">${avatar(p)}<h2>${p.name}</h2><div class="years">${[kin,years(p),place].filter(Boolean).join(' · ')}</div></div>
  <div class="actions">${jump}${ancestry(p)}</div>
- ${schoolStoryPanel(schoolStory)}${photoStrip(p)}${p.i===land.rick?rickStats107():p.i===land.steph?stephSchool107():''}${p.i===47?'<button data-landalbum class="secondary">'+icon('photos')+' Landucci &amp; Serratto photos</button>':''}<section class="memory"><div id="savedMemory"></div><button class="secondary" data-memory="${p.i}">${icon('book')}${note?' Edit family memory':' Add a family memory'}</button></section>
- ${p.i===48?'<section><h3>Burke cousins</h3>'+cousinRows21(48)+'</section>':''}${children}${life(p,schoolStory)}
+ ${photoStrip(p)}${p.i===land.rick?rickStats107():p.i===land.steph?stephSchool107():''}${p.i===47?'<button data-landalbum class="secondary">'+icon('photos')+' Landucci &amp; Serratto photos</button>':''}<section class="memory"><div id="savedMemory"></div><button class="secondary" data-memory="${p.i}">${icon('book')}${note?' Edit family memory':' Add a family memory'}</button></section>
+ ${p.i===48?'<section><h3>Burke cousins</h3>'+cousinRows21(48)+'</section>':''}${children}${life(p)}
  <section><h3>Family connections</h3>${family}${[37,38].includes(p.i)?[land.steph,land.philMc].map(i=>row(people[i],'First cousin')).join(''):''}
  </section>
  <section><h3>Records</h3><p class="dim">Names and available birth years come from the family tree. ${group} ${p.b?'Only the birth year is shown.':'Birth year unknown.'}</p>${refs({refs:familyLinks})}<button class="secondary" data-task="audit-${p.i}">Review sources</button></section>`)

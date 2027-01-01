@@ -196,7 +196,6 @@ const atlasRoute=(()=>{
  function person(i,tab='Story',family=false){
   focus=i
   const p=people[i],pics=photosOf(i),path=kinPath(center,i)
-  const schoolStory=featuredSchoolStory(i)
   const leads=factsFor(i).filter(e=>issues.includes(e)&&e.showInStory)
   const folio=factsFor(i).filter(e=>!issues.includes(e)).sort((a,b)=>cleanDate(a.date)-cleanDate(b.date))
   const sources=[...new Set([p.source,i,...(draftCards166.get(i)||[]).map(a=>a.source),...folio.flatMap(e=>e.refs),...leads.flatMap(e=>e.refs)].filter(k=>library[k]?.[1]?.startsWith('https:')||library[k]?.[1]?.startsWith(kayRecord121)))]
@@ -251,11 +250,10 @@ const atlasRoute=(()=>{
     ([land.maryL,land.angeloG].includes(i)?'<section class="tagRelated"><h3>Mary and Angelo at Holy Cross</h3>'+btn('photo:'+goriStone167.key,'<img src="'+goriStone167.file+'" alt="Memorial for Mary and Angelo Gori" style="display:block;width:100%;max-width:250px;height:auto;margin:0 auto 6px">Enlarge the memorial ↗','class="alink" style="width:100%"')+'</section>':'')+
     (draftCards166.has(i)?'<section class="tagRelated"><h3>Draft registration · '+draftCards166.get(i)[0].when+'</h3><p>'+draftCards166.get(i)[0].caption.split(' Contact details')[0]+'</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+draftCards166.get(i).map((a,j)=>btn('photo:'+a.key,'<img style="display:block;width:100%;height:115px;object-fit:contain;margin-bottom:5px" src="'+a.file+'" alt="'+a.title+'">'+(j?'Reverse':'Front')+' ↗','class="alink" style="min-width:0"')).join('')+'</div></section>':'')+
     watch35(i)+((bio||folio.length)?'<h3>Life events</h3>'+bio:'')+
-    folio.filter(e=>e!==schoolStory).map(e=>'<div class="astory"><small>'+e.date+'</small><h4>'+e.title+'</h4><p>'+e.body+'</p>'+storySources78(e)+'</div>').join('')+
+    folio.map(e=>'<div class="astory"><small>'+e.date+'</small><h4>'+e.title+'</h4><p>'+e.body+'</p>'+storySources78(e)+'</div>').join('')+
     leads.map(e=>'<details class="astory"><summary>Open research · '+e.title+'</summary><p>'+e.body+'</p>'+refs(e)+'</details>').join('')+
     '<h3>Family</h3>'+[...new Map([...connections[i],...sibsOf(i).map(k=>[k,'Sibling'])])].slice(0,8).map(([k,r])=>pill(k,recordRole66(i,k,r))).join('')+btn('tab:Family','View all family connections','class="alink"')
   }
-  if(tab==='Story'||tab==='Photos')content=schoolStoryPanel(schoolStory)+content
   panel(title+actions+'<div class="atabs">'+bar(['Story','Photos','Family','Sources','Notes'].map(k=>['tab:'+k,k]),'tab:'+tab)+'</div>'+content)
   if(tab==='Notes')$('#anote').value=notes['memory-'+i]?.note||''
  }

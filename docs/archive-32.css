@@ -1356,9 +1356,3 @@ svg.afan{width:100%;height:100%;overflow:visible}
 .nqRecord .nqKey{display:block;width:100%;max-width:185px;height:auto}
 #adraw .nqRecord p{font-size:14px;line-height:1.4;margin:10px 0}
 #adraw .nqRecord .alink{text-align:left;white-space:normal}
-
-section.schoolStory{margin:12px 0 18px;padding:14px 16px;border-left:3px solid #987642;background:#f1f2e9;color:#203e34;text-align:left}
-section.schoolStory small{font:600 13px/1.4 system-ui,sans-serif;color:#70552b}
-section.schoolStory h4{font:600 21px/1.15 Georgia,serif;letter-spacing:-.4px;margin:6px 0}
-section.schoolStory p{font-size:15px;line-height:1.4;margin:6px 0}
-section.schoolStory a{font-size:14px;line-height:1.45;font-weight:600;display:inline-block;margin:5px 0;color:#175848;text-decoration:underline;text-underline-offset:3px}
