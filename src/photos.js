@@ -1697,7 +1697,7 @@ const kerryPhotos181=[
  ["Bentley-Nov-18", "kerryVball181", "First-team volleyball honors", "Bentley · 18 Nov 2009", "The Oakland Tribune lists Kerry first on the All-BCL East girls’ volleyball first team.", 2, "named"],
  ["Bentley-Nov-25", "kerryRoster181", "The all-league roster", "Bentley · 25 Nov 2009", "The Tribune printed the same first-team selection again the following Wednesday.", 2, "named"],
  ["Education", "kerrySchool181", "Bentley and Carnegie Mellon", "Classes of 2010 and 2015", "The education section of Kerry’s résumé also lists two summers at Diablo Valley College.", 2],
- ["Crucible-credits", "kerryPlans181", "Assistant scenic designers", "The Crucible · 2013", "The production team credits Kerry Hennessy and David Peters.", -3, "named"],
+ ["Crucible-credits", "kerrySalemPlan181", "Assistant scenic designers", "The Crucible · 2013", "The production team credits Kerry Hennessy and David Peters.", -3, "named"],
  ["Crucible-model", "kerryModels181", "The woods of Salem", "The Crucible · 2013", "Kerry’s final model shows the trees leaning over the stage.", -3],
  ["Aliens-plan", "kerryPlans181", "The Aliens floor plan", "Carnegie Mellon · 7 Feb 2014", "The credit block on the right names Kerry twice, as set designer and drafter.", -2, "named"],
  ["Aliens-model", "kerryAliens181", "A miniature backyard", "The Aliens · 2014", "The model shows how the audience would sit around the picnic table and tires.", -1],

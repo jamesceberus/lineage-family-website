@@ -2475,7 +2475,8 @@ Object.assign(library,{
  kerryRoster181:["Oakland Tribune · November 25, 2009, p. 38", "https://www.newspapers.com/image/875895736/"],
  kerryTheater181:["Kerry Hennessy · Scenic design credits, résumé excerpt", "https://jamesceberus.github.io/lineage-family-website/photos/research/kerry-hennessy/Stage-credits.jpg"],
  kerryModels181:["Kerry Hennessy · Scale models", "https://kerry-hennessy.squarespace.com/models"],
- kerryPlans181:["Kerry Hennessy · Stage drawings", "https://kerry-hennessy.squarespace.com/drafting"],
+ kerrySalemPlan181:["Kerry Hennessy · The Crucible drawings", "https://kerry-hennessy.squarespace.com/drafting"],
+ kerryPlans181:["Kerry Hennessy · The Aliens drawings", "https://kerry-hennessy.squarespace.com/drafting"],
  kerrySalem181:["The Tartan · October 7, 2013, Pillbox, p. 4", "https://thetartan-assets.s3.amazonaws.com/edition/pdf/283/tartan_web_10-07-13.pdf#page=16"],
  kerryAliens181:["Kerry Hennessy · The Aliens", "https://kerry-hennessy.squarespace.com/thealiens"],
  kerryReview181:["The Tartan · March 3, 2014, Pillbox, p. 8", "https://thetartan-assets.s3.amazonaws.com/edition/pdf/297/tartan_web_02_03_2014.pdf#page=20"],
@@ -2491,7 +2492,7 @@ Object.assign(library,{
  kerryStage181:["75th Emmy Awards · The stage, p. 3", "https://assets.adg.org/media/submissions/2025-02-01_10-34-04/75EMMYS.pdf#page=3"]
 })
 add(38,'Nov 2009', 'First team at Bentley', 'Kerry made the All-BCL East first team in girls’ volleyball. The Oakland Tribune printed the roster on two successive Wednesdays, with Kerry listed first. She belonged to Bentley’s Class of 2010.', 'kerryVball181', 'kerryRoster181', 'kerrySchool181')
-add(38,'Oct 2013', 'A forest for The Crucible', 'Kerry and David Peters assisted scenic designer Jared Patrick Gerbig at Carnegie Mellon. In Kerry’s early model the trees stand upright. In the final version, the trunks lean over the platform where the actors played the Salem trials.', 'kerryModels181', 'kerryPlans181', 'kerrySalem181')
+add(38,'Oct 2013', 'A forest for The Crucible', 'Kerry and David Peters assisted scenic designer Jared Patrick Gerbig at Carnegie Mellon. In Kerry’s early model the trees stand upright. In the final version, the trunks lean over the platform where the actors played the Salem trials.', 'kerryModels181', 'kerrySalemPlan181', 'kerrySalem181')
 add(38,'Feb 2014', 'A backyard in the John Wells Video Studio', 'Kerry designed the set for Annie Baker’s The Aliens. Her February 7 plan seats the audience on three sides of a picnic table. In The Tartan, reviewer Joey Peiser wondered whether the wire above the fence kept strangers out or the two friends inside.', 'kerryAliens181', 'kerryPlans181', 'kerryReview181')
 add(38,'Oct 2014', 'Behind the curtain at the Chosky Theatre', 'Kerry designed the scenery for Daniel Rigazzi’s production of The Beggar’s Opera. The student reviewer opened with the moment the worn curtains drew back to reveal the patchwork wall that appears in Kerry’s model.', 'kerryOpera181', 'kerryTruax181', 'kerryCurtain181')
 add(38,'Mar 2015', 'A documentary play at Carnegie Mellon', 'Kerry worked as an assistant scenic designer on Steubenville. The university’s newspaper photographed director Eleanor Bishop rehearsing with actress Molly Griggs at the Purnell Center.', 'kerryTheater181', 'kerryBishop181')
