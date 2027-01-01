@@ -1689,6 +1689,36 @@ const jonesPhotos180=[
  return a
 })
 
+const kerryDir181='photos/research/kerry-hennessy/'
+const kerryDesign181=kerryDir181+'Kerry-Marie-Hennessy-Design.pdf'
+const kerryCMU181=kerryDir181+'Kerry-Hennessy-Carnegie-Mellon.pdf'
+const kerryPhotos181=[
+ ["Academy-2015", "kerryTV181", "Television Academy portrait", "2015 · Annual report, page 6", "The caption identifies Kerry at the far right, beside Evan Chan.", 1, "face"],
+ ["Bentley-Nov-18", "kerryVball181", "First-team volleyball honors", "Bentley · 18 Nov 2009", "The Oakland Tribune lists Kerry first on the All-BCL East girls’ volleyball first team.", 2, "named"],
+ ["Bentley-Nov-25", "kerryRoster181", "The all-league roster", "Bentley · 25 Nov 2009", "The Tribune printed the same first-team selection again the following Wednesday.", 2, "named"],
+ ["Education", "kerrySchool181", "Bentley and Carnegie Mellon", "Classes of 2010 and 2015", "The education section of Kerry’s résumé also lists two summers at Diablo Valley College.", 2],
+ ["Crucible-credits", "kerryPlans181", "Assistant scenic designers", "The Crucible · 2013", "The production team credits Kerry Hennessy and David Peters.", -3, "named"],
+ ["Crucible-model", "kerryModels181", "The woods of Salem", "The Crucible · 2013", "Kerry’s final model shows the trees leaning over the stage.", -3],
+ ["Aliens-plan", "kerryPlans181", "The Aliens floor plan", "Carnegie Mellon · 7 Feb 2014", "The credit block on the right names Kerry twice, as set designer and drafter.", -2, "named"],
+ ["Aliens-model", "kerryAliens181", "A miniature backyard", "The Aliens · 2014", "The model shows how the audience would sit around the picnic table and tires.", -1],
+ ["Aliens-stage", "kerryAliens181", "The finished backyard", "The Aliens · 2014", "The picnic table, chairs and fence from the model fill the John Wells Video Studio.", -1],
+ ["Opera-model", "kerryOpera181", "The patchwork wall", "The Beggar’s Opera · 2014", "A model from Kerry’s portfolio shows the layered panels of the backdrop.", -4],
+ ["Opera-stage", "kerryOpera181", "The wall onstage", "The Beggar’s Opera · 2014", "Kerry’s finished set in the Chosky Theatre at Carnegie Mellon.", -4],
+ ["Stage-credits", "kerryTheater181", "Four Carnegie Mellon productions", "2013–2015", "Kerry’s résumé lists two productions as scenic designer and two as assistant scenic designer.", -5],
+ ["AGT-13", "kerryAGT13181", "America’s Got Talent, season 13", "Design credits", "Kerry’s name appears under assistant art director on the opening page.", 4, "named"],
+ ["AGT-15", "kerryAGT15181", "America’s Got Talent, season 15", "Design credits", "Kerry and Travis O. Deck assisted art director Gregg Rainwater.", 4, "named"],
+ ["Emmys-credits", "kerryEmmy181", "The 75th Emmy Awards design team", "Art Directors Guild · 2025 program", "Alana Billingsley and Kerry Hennessy share the art direction credit for the broadcast.", 5, "named"],
+ ["Emmys-stage", "kerryStage181", "The Emmy Awards stage", "75th Emmy Awards", "The design team’s photograph shows the stage that Kerry helped design.", 5]
+].map(([file,source,title,when,caption,page,kind])=>{
+ const a={id:38,also:[],key:album.length,source,title,when,caption,file:kerryDir181+file+'.jpg',
+  pdf:(page<0?kerryCMU181:kerryDesign181)+'#page='+Math.abs(page)}
+ if(kind==='face')a.faceBox=[333,13,139,500,205]
+ else a.contextOnly=true
+ if(kind==='named')a.namedInRecord=[38]
+ album.push(a)
+ return a
+})
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

@@ -1228,7 +1228,7 @@ function portraitSources20(){
 })
  for(const [id,names] of Object.entries(otherNames20))people[id].alias=[people[id].alias,...names].filter(Boolean).join(' ')
  add(32,'2014','Kathleen’s work in architecture','Kathleen M. Hennessy founded Hennessy Design after studying architecture at the Rhode Island School of Design. As vice president of design at the Cappelli Organization she helped oversee projects in White Plains, New Rochelle and Stamford. Westchester Magazine pictured her in its feature on a penthouse at the Ritz-Carlton in White Plains.','kathleen20','aia20')
- add(38,'','From stage design to television','Kerry grew up in the East Bay and earned a BFA in drama at Carnegie Mellon, concentrating on scenic design and studying architecture and business. The Art Directors Guild lists her work on World of Dance. The family confirmed the match to the designer.','kerry20','guild20')
+ add(38,'','From stage design to television','Kerry grew up in the East Bay. At Carnegie Mellon she studied scenic design, architecture and business. She went on to work in television as an art director. Her family confirmed the identification in her design portfolio.','kerry20','guild20')
 }
 
 // The same surname alone cannot establish how two cousins are related.
@@ -4147,6 +4147,37 @@ const patricia179=people.find(p=>p.id==='worcester-patricia')
  add(385,'26 Jan 2015','A return to the Idaho Legislature','Jeralyn returned to report on the residency’s mission, results and funding. The agenda lists Jeralyn Jones, while the minutes print her first name as Jerlyn. The university’s Idaho report also lists her among its Boise clinical faculty.','jonesReturn180','jonesMinutes180','jonesRoster180')
 }
 
+
+Object.assign(library,{
+ kerrySchool181:["Kerry Hennessy · Education, résumé excerpt", "https://jamesceberus.github.io/lineage-family-website/photos/research/kerry-hennessy/Education.jpg"],
+ kerryVball181:["Oakland Tribune · November 18, 2009, p. 42", "https://www.newspapers.com/image/875884827/"],
+ kerryRoster181:["Oakland Tribune · November 25, 2009, p. 38", "https://www.newspapers.com/image/875895736/"],
+ kerryTheater181:["Kerry Hennessy · Scenic design credits, résumé excerpt", "https://jamesceberus.github.io/lineage-family-website/photos/research/kerry-hennessy/Stage-credits.jpg"],
+ kerryModels181:["Kerry Hennessy · Scale models", "https://kerry-hennessy.squarespace.com/models"],
+ kerryPlans181:["Kerry Hennessy · Stage drawings", "https://kerry-hennessy.squarespace.com/drafting"],
+ kerrySalem181:["The Tartan · October 7, 2013, Pillbox, p. 4", "https://thetartan-assets.s3.amazonaws.com/edition/pdf/283/tartan_web_10-07-13.pdf#page=16"],
+ kerryAliens181:["Kerry Hennessy · The Aliens", "https://kerry-hennessy.squarespace.com/thealiens"],
+ kerryReview181:["The Tartan · March 3, 2014, Pillbox, p. 8", "https://thetartan-assets.s3.amazonaws.com/edition/pdf/297/tartan_web_02_03_2014.pdf#page=20"],
+ kerryOpera181:["Kerry Hennessy · The Beggar’s Opera", "https://kerry-hennessy.squarespace.com/the-beggars-opera"],
+ kerryTruax181:["Keith Truax · Chosky Theatre design credits", "https://www.keithtruax.com/beggars-opera"],
+ kerryCurtain181:["The Tartan · October 27, 2014, Pillbox, p. 6", "https://thetartan-assets.s3.amazonaws.com/edition/pdf/314/tartan_web_10_27_2014.pdf#page=18"],
+ kerryBishop181:["The Piper · March 2015, p. 9", "https://www.cmu.edu/piper/news/archives/the-piper/thepipermarch15.pdf#page=9"],
+ kerryTV181:["Television Academy · 2015 annual report, p. 6", "https://www.televisionacademy.com/files/assets/Downloads/Television-Academy-Annual-Report-v1-2015.pdf#page=8"],
+ kerryAlumni181:["Television Academy · Internship alumni", "https://www.televisionacademy.com/alumni/internship/h"],
+ kerryAGT13181:["America’s Got Talent · Season 13 design team", "https://assets.adg.org/media/submissions/2018-12-04_20-13-33/AGT13-FYC05.pdf#page=1"],
+ kerryAGT15181:["America’s Got Talent · Season 15 design team", "https://assets.adg.org/media/submissions/2020-12-05_18-43-55/AmericasGotTalent15.pdf#page=1"],
+ kerryEmmy181:["Art Directors Guild · 2025 awards program, p. 49", "https://assets.adg.org/media/awards/2025-03-12_17-21-56/29th-adg-awards-2025.pdf#page=51"],
+ kerryStage181:["75th Emmy Awards · The stage, p. 3", "https://assets.adg.org/media/submissions/2025-02-01_10-34-04/75EMMYS.pdf#page=3"]
+})
+add(38,'Nov 2009', 'First team at Bentley', 'Kerry made the All-BCL East first team in girls’ volleyball. The Oakland Tribune printed the roster on two successive Wednesdays, with Kerry listed first. She belonged to Bentley’s Class of 2010.', 'kerryVball181', 'kerryRoster181', 'kerrySchool181')
+add(38,'Oct 2013', 'A forest for The Crucible', 'Kerry and David Peters assisted scenic designer Jared Patrick Gerbig at Carnegie Mellon. In Kerry’s early model the trees stand upright. In the final version, the trunks lean over the platform where the actors played the Salem trials.', 'kerryModels181', 'kerryPlans181', 'kerrySalem181')
+add(38,'Feb 2014', 'A backyard in the John Wells Video Studio', 'Kerry designed the set for Annie Baker’s The Aliens. Her February 7 plan seats the audience on three sides of a picnic table. In The Tartan, reviewer Joey Peiser wondered whether the wire above the fence kept strangers out or the two friends inside.', 'kerryAliens181', 'kerryPlans181', 'kerryReview181')
+add(38,'Oct 2014', 'Behind the curtain at the Chosky Theatre', 'Kerry designed the scenery for Daniel Rigazzi’s production of The Beggar’s Opera. The student reviewer opened with the moment the worn curtains drew back to reveal the patchwork wall that appears in Kerry’s model.', 'kerryOpera181', 'kerryTruax181', 'kerryCurtain181')
+add(38,'Mar 2015', 'A documentary play at Carnegie Mellon', 'Kerry worked as an assistant scenic designer on Steubenville. The university’s newspaper photographed director Eleanor Bishop rehearsing with actress Molly Griggs at the Purnell Center.', 'kerryTheater181', 'kerryBishop181')
+add(38,'2015', 'Carnegie Mellon and the Television Academy', 'Kerry finished her BFA in drama with a focus on scenic design. The Television Academy lists her among its art direction interns from Carnegie Mellon and pictured her in its 2015 annual report.', 'kerryTV181', 'kerryAlumni181', 'kerry20', 'kerrySchool181')
+add(38,'', 'America’s Got Talent', 'The design teams for seasons 13 and 15 both credited Kerry as an assistant art director. Her Art Directors Guild portfolio also lists art direction for Is It Cake?, The Masked Singer, The Masked Dancer and World of Dance.', 'kerryAGT13181', 'kerryAGT15181', 'guild20')
+add(38,'2025', 'Designing the 75th Emmy Awards broadcast', 'The Art Directors Guild’s 2025 awards program names Kerry and Alana Billingsley as the two art directors for the 75th Emmy Awards broadcast. The Guild nominated the production in its variety special category.', 'kerryEmmy181', 'kerryStage181')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
@@ -5877,6 +5908,36 @@ const jonesPhotos180=[
  return a
 })
 
+const kerryDir181='photos/research/kerry-hennessy/'
+const kerryDesign181=kerryDir181+'Kerry-Marie-Hennessy-Design.pdf'
+const kerryCMU181=kerryDir181+'Kerry-Hennessy-Carnegie-Mellon.pdf'
+const kerryPhotos181=[
+ ["Academy-2015", "kerryTV181", "Television Academy portrait", "2015 · Annual report, page 6", "The caption identifies Kerry at the far right, beside Evan Chan.", 1, "face"],
+ ["Bentley-Nov-18", "kerryVball181", "First-team volleyball honors", "Bentley · 18 Nov 2009", "The Oakland Tribune lists Kerry first on the All-BCL East girls’ volleyball first team.", 2, "named"],
+ ["Bentley-Nov-25", "kerryRoster181", "The all-league roster", "Bentley · 25 Nov 2009", "The Tribune printed the same first-team selection again the following Wednesday.", 2, "named"],
+ ["Education", "kerrySchool181", "Bentley and Carnegie Mellon", "Classes of 2010 and 2015", "The education section of Kerry’s résumé also lists two summers at Diablo Valley College.", 2],
+ ["Crucible-credits", "kerryPlans181", "Assistant scenic designers", "The Crucible · 2013", "The production team credits Kerry Hennessy and David Peters.", -3, "named"],
+ ["Crucible-model", "kerryModels181", "The woods of Salem", "The Crucible · 2013", "Kerry’s final model shows the trees leaning over the stage.", -3],
+ ["Aliens-plan", "kerryPlans181", "The Aliens floor plan", "Carnegie Mellon · 7 Feb 2014", "The credit block on the right names Kerry twice, as set designer and drafter.", -2, "named"],
+ ["Aliens-model", "kerryAliens181", "A miniature backyard", "The Aliens · 2014", "The model shows how the audience would sit around the picnic table and tires.", -1],
+ ["Aliens-stage", "kerryAliens181", "The finished backyard", "The Aliens · 2014", "The picnic table, chairs and fence from the model fill the John Wells Video Studio.", -1],
+ ["Opera-model", "kerryOpera181", "The patchwork wall", "The Beggar’s Opera · 2014", "A model from Kerry’s portfolio shows the layered panels of the backdrop.", -4],
+ ["Opera-stage", "kerryOpera181", "The wall onstage", "The Beggar’s Opera · 2014", "Kerry’s finished set in the Chosky Theatre at Carnegie Mellon.", -4],
+ ["Stage-credits", "kerryTheater181", "Four Carnegie Mellon productions", "2013–2015", "Kerry’s résumé lists two productions as scenic designer and two as assistant scenic designer.", -5],
+ ["AGT-13", "kerryAGT13181", "America’s Got Talent, season 13", "Design credits", "Kerry’s name appears under assistant art director on the opening page.", 4, "named"],
+ ["AGT-15", "kerryAGT15181", "America’s Got Talent, season 15", "Design credits", "Kerry and Travis O. Deck assisted art director Gregg Rainwater.", 4, "named"],
+ ["Emmys-credits", "kerryEmmy181", "The 75th Emmy Awards design team", "Art Directors Guild · 2025 program", "Alana Billingsley and Kerry Hennessy share the art direction credit for the broadcast.", 5, "named"],
+ ["Emmys-stage", "kerryStage181", "The Emmy Awards stage", "75th Emmy Awards", "The design team’s photograph shows the stage that Kerry helped design.", 5]
+].map(([file,source,title,when,caption,page,kind])=>{
+ const a={id:38,also:[],key:album.length,source,title,when,caption,file:kerryDir181+file+'.jpg',
+  pdf:(page<0?kerryCMU181:kerryDesign181)+'#page='+Math.abs(page)}
+ if(kind==='face')a.faceBox=[333,13,139,500,205]
+ else a.contextOnly=true
+ if(kind==='named')a.namedInRecord=[38]
+ album.push(a)
+ return a
+})
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -6948,6 +7009,10 @@ const atlasRoute=(()=>{
   if(e.refs.includes('sarah92'))return direct(library.sarah92[1],'Sarah’s memorial and family video')
   if(e.title==='Richard in Rifle, Colorado')return direct(library.savinoFamily[1],'Read the 1984 clipping')
   if(e.refs.includes('sekretaPilot86'))return direct(library.sekretaPilot86[1],'99 News · September–October, page 23')
+  if(e.refs.some(k=>/^kerry.*181$/.test(k))){
+   const scans=kerryPhotos181.filter(a=>e.refs.includes(a.source))
+   return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
+  }
   if(e.refs.some(k=>/^jones.*180$/.test(k))){
    const scans=jonesPhotos180.filter(a=>e.refs.includes(a.source))
    return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
@@ -7148,6 +7213,7 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    (i===38?'<div class="tagRelated"><h3>Kerry’s albums</h3><a class="alink" target="_blank" rel="noreferrer" href="'+kerryDesign181+'">From Bentley to the Emmy Awards (PDF)</a><br><a class="alink" target="_blank" rel="noreferrer" href="'+kerryCMU181+'">Carnegie Mellon stage designs (PDF)</a></div>':'')+
     (i===385?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+jonesAlbum180+'">Jeralyn’s Dallas yearbooks and Boise newspaper clippings (PDF)</a></div>':'')+
     ([385,375].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+jones87[0].pdf+'">Jeralyn and Steven’s photographs (PDF)</a></div>':'')+
     (i===432?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+sekreta86[0].pdf+'">Kathleen’s seven USF photographs (PDF)</a></div>':'')+

@@ -2468,6 +2468,37 @@ const patricia179=people.find(p=>p.id==='worcester-patricia')
  add(385,'26 Jan 2015','A return to the Idaho Legislature','Jeralyn returned to report on the residency’s mission, results and funding. The agenda lists Jeralyn Jones, while the minutes print her first name as Jerlyn. The university’s Idaho report also lists her among its Boise clinical faculty.','jonesReturn180','jonesMinutes180','jonesRoster180')
 }
 
+
+Object.assign(library,{
+ kerrySchool181:["Kerry Hennessy · Education, résumé excerpt", "https://jamesceberus.github.io/lineage-family-website/photos/research/kerry-hennessy/Education.jpg"],
+ kerryVball181:["Oakland Tribune · November 18, 2009, p. 42", "https://www.newspapers.com/image/875884827/"],
+ kerryRoster181:["Oakland Tribune · November 25, 2009, p. 38", "https://www.newspapers.com/image/875895736/"],
+ kerryTheater181:["Kerry Hennessy · Scenic design credits, résumé excerpt", "https://jamesceberus.github.io/lineage-family-website/photos/research/kerry-hennessy/Stage-credits.jpg"],
+ kerryModels181:["Kerry Hennessy · Scale models", "https://kerry-hennessy.squarespace.com/models"],
+ kerryPlans181:["Kerry Hennessy · Stage drawings", "https://kerry-hennessy.squarespace.com/drafting"],
+ kerrySalem181:["The Tartan · October 7, 2013, Pillbox, p. 4", "https://thetartan-assets.s3.amazonaws.com/edition/pdf/283/tartan_web_10-07-13.pdf#page=16"],
+ kerryAliens181:["Kerry Hennessy · The Aliens", "https://kerry-hennessy.squarespace.com/thealiens"],
+ kerryReview181:["The Tartan · March 3, 2014, Pillbox, p. 8", "https://thetartan-assets.s3.amazonaws.com/edition/pdf/297/tartan_web_02_03_2014.pdf#page=20"],
+ kerryOpera181:["Kerry Hennessy · The Beggar’s Opera", "https://kerry-hennessy.squarespace.com/the-beggars-opera"],
+ kerryTruax181:["Keith Truax · Chosky Theatre design credits", "https://www.keithtruax.com/beggars-opera"],
+ kerryCurtain181:["The Tartan · October 27, 2014, Pillbox, p. 6", "https://thetartan-assets.s3.amazonaws.com/edition/pdf/314/tartan_web_10_27_2014.pdf#page=18"],
+ kerryBishop181:["The Piper · March 2015, p. 9", "https://www.cmu.edu/piper/news/archives/the-piper/thepipermarch15.pdf#page=9"],
+ kerryTV181:["Television Academy · 2015 annual report, p. 6", "https://www.televisionacademy.com/files/assets/Downloads/Television-Academy-Annual-Report-v1-2015.pdf#page=8"],
+ kerryAlumni181:["Television Academy · Internship alumni", "https://www.televisionacademy.com/alumni/internship/h"],
+ kerryAGT13181:["America’s Got Talent · Season 13 design team", "https://assets.adg.org/media/submissions/2018-12-04_20-13-33/AGT13-FYC05.pdf#page=1"],
+ kerryAGT15181:["America’s Got Talent · Season 15 design team", "https://assets.adg.org/media/submissions/2020-12-05_18-43-55/AmericasGotTalent15.pdf#page=1"],
+ kerryEmmy181:["Art Directors Guild · 2025 awards program, p. 49", "https://assets.adg.org/media/awards/2025-03-12_17-21-56/29th-adg-awards-2025.pdf#page=51"],
+ kerryStage181:["75th Emmy Awards · The stage, p. 3", "https://assets.adg.org/media/submissions/2025-02-01_10-34-04/75EMMYS.pdf#page=3"]
+})
+add(38,'Nov 2009', 'First team at Bentley', 'Kerry made the All-BCL East first team in girls’ volleyball. The Oakland Tribune printed the roster on two successive Wednesdays, with Kerry listed first. She belonged to Bentley’s Class of 2010.', 'kerryVball181', 'kerryRoster181', 'kerrySchool181')
+add(38,'Oct 2013', 'A forest for The Crucible', 'Kerry and David Peters assisted scenic designer Jared Patrick Gerbig at Carnegie Mellon. In Kerry’s early model the trees stand upright. In the final version, the trunks lean over the platform where the actors played the Salem trials.', 'kerryModels181', 'kerryPlans181', 'kerrySalem181')
+add(38,'Feb 2014', 'A backyard in the John Wells Video Studio', 'Kerry designed the set for Annie Baker’s The Aliens. Her February 7 plan seats the audience on three sides of a picnic table. In The Tartan, reviewer Joey Peiser wondered whether the wire above the fence kept strangers out or the two friends inside.', 'kerryAliens181', 'kerryPlans181', 'kerryReview181')
+add(38,'Oct 2014', 'Behind the curtain at the Chosky Theatre', 'Kerry designed the scenery for Daniel Rigazzi’s production of The Beggar’s Opera. The student reviewer opened with the moment the worn curtains drew back to reveal the patchwork wall that appears in Kerry’s model.', 'kerryOpera181', 'kerryTruax181', 'kerryCurtain181')
+add(38,'Mar 2015', 'A documentary play at Carnegie Mellon', 'Kerry worked as an assistant scenic designer on Steubenville. The university’s newspaper photographed director Eleanor Bishop rehearsing with actress Molly Griggs at the Purnell Center.', 'kerryTheater181', 'kerryBishop181')
+add(38,'2015', 'Carnegie Mellon and the Television Academy', 'Kerry finished her BFA in drama with a focus on scenic design. The Television Academy lists her among its art direction interns from Carnegie Mellon and pictured her in its 2015 annual report.', 'kerryTV181', 'kerryAlumni181', 'kerry20', 'kerrySchool181')
+add(38,'', 'America’s Got Talent', 'The design teams for seasons 13 and 15 both credited Kerry as an assistant art director. Her Art Directors Guild portfolio also lists art direction for Is It Cake?, The Masked Singer, The Masked Dancer and World of Dance.', 'kerryAGT13181', 'kerryAGT15181', 'guild20')
+add(38,'2025', 'Designing the 75th Emmy Awards broadcast', 'The Art Directors Guild’s 2025 awards program names Kerry and Alana Billingsley as the two art directors for the 75th Emmy Awards broadcast. The Guild nominated the production in its variety special category.', 'kerryEmmy181', 'kerryStage181')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')

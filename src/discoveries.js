@@ -578,7 +578,7 @@ function portraitSources20(){
 })
  for(const [id,names] of Object.entries(otherNames20))people[id].alias=[people[id].alias,...names].filter(Boolean).join(' ')
  add(32,'2014','Kathleen’s work in architecture','Kathleen M. Hennessy founded Hennessy Design after studying architecture at the Rhode Island School of Design. As vice president of design at the Cappelli Organization she helped oversee projects in White Plains, New Rochelle and Stamford. Westchester Magazine pictured her in its feature on a penthouse at the Ritz-Carlton in White Plains.','kathleen20','aia20')
- add(38,'','From stage design to television','Kerry grew up in the East Bay and earned a BFA in drama at Carnegie Mellon, concentrating on scenic design and studying architecture and business. The Art Directors Guild lists her work on World of Dance. The family confirmed the match to the designer.','kerry20','guild20')
+ add(38,'','From stage design to television','Kerry grew up in the East Bay. At Carnegie Mellon she studied scenic design, architecture and business. She went on to work in television as an art director. Her family confirmed the identification in her design portfolio.','kerry20','guild20')
 }
 
 // The same surname alone cannot establish how two cousins are related.
