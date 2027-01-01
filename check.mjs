@@ -22,6 +22,9 @@ if (!relatedPhotos(edmundBurke170).includes(burkePapers170[1])) throw Error('Mis
 if (!burkePapers170.every(a=>a.namedInRecord.includes(535)) || !burkePapers170[1].namedInRecord.includes(edmundBurke170)) throw Error('Burke document tags')
 if (photoPeople(burkeYearbook170).join() !== String(edmundBurke170) || !taggedPhotos(edmundBurke170).includes(burkeYearbook170) || relatedPhotos(edmundBurke170).includes(burkeYearbook170)) throw Error('Burke senior page tag')
 if (portraits[edmundBurke170]?.key !== burkeYearbook170.key || !portraits[edmundBurke170].windowStyle) throw Error('Missing Burke portrait')
+if (people[534].b !== '1953' || people[534].bp !== 'Worcester, Massachusetts' || !library[534][1].includes('26661445159')) throw Error('Robert Jr. identity')
+if (portraits[534]?.key!==robert172.officer.key || ![robert172.holyoke,robert172.officer].every(a=>photoPeople(a).join()==='534' && a.faceBox)) throw Error('Robert portraits')
+if (![robert172.bank,robert172.wedding,robert172.dogs,robert172.notice,burkePapers170[1]].every(a=>relatedPhotos(534).includes(a)&&!photoPeople(a).length&&a.namedInRecord.includes(534))) throw Error('Robert newspaper references')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})

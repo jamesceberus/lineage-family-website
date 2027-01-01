@@ -1534,6 +1534,25 @@ album.push(burkeYearbook170)
 yearbookPhotos.add(burkeYearbook170)
 portrait20(edmundBurke170,burkeYearbook170,466,1630,548,2560,3344)
 
+// Display a face in the profile tiles and keep the complete column in the viewer.
+const robert172=(()=>{
+ const jr=534
+ function clipping(slug,source,title,when,caption,extra={}){
+  const a={id:jr,also:[],key:album.length,source,file:'photos/research/Robert-Burke-'+slug+'.jpg',title,when,caption,...extra}
+  album.push(a)
+  return a
+ }
+ const holyoke=clipping('1981','burkeHolyoke172','Robert Burke · Holyoke','April 28, 1981','Robert appears at bottom left, below Forbes. The paragraph beside his portrait announces his appointment as manager at the Holyoke Shopping Center.',{faceBox:[38,1378,382,2448,1949]})
+ const officer=clipping('1984','burkeOfficer172','Robert Burke · Longmeadow','January 9, 1984','Robert is fourth down on the left, between Batalha and Daniels. The announcement of his promotion to branch officer appears in the first column.',{faceBox:[64,1853,400,2423,2987]})
+ portrait20(jr,officer,264,2053,400,2423,2987)
+ const record={contextOnly:true,namedInRecord:[jr]}
+ const wedding=clipping('wedding-1980','burkeWedding172','Mary Martha Joy and Robert Brendan Burke Jr.','July 15, 1980','The Daily Hampshire Gazette reports the June 21 ceremony at St. Brigid’s Church. Robert’s brother appears as Ned Burke of West Dennis.',{...record,namedInRecord:[jr,edmundBurke170],also:[edmundBurke170]})
+ const bank=clipping('Shawmut-1981','burkeBank172','Shawmut appoints Burke','April 13, 1981','The announcement identifies Robert’s wife as Martha Joy and gives his field of study at the University of Massachusetts.',record)
+ const dogs=clipping('dogs-1982','burkeDogs172','Dog biscuits at the drive-through','March 3, 1982','Robert described the regular visitors to his branch. The photographs show teller Tanya Orlando and Bob Whitehead with his beagle Fred. Robert is quoted in the article.',record)
+ const notice=clipping('Springfield-1993','burkeSpringfield172','Robert B. Burke Sr. · Springfield notice','April 4, 1993','The second column identifies the pilot’s son Robert Jr. of Longmeadow and his three siblings.',{id:532,also:[533,jr,48,535,edmundBurke170],contextOnly:true,namedInRecord:[532,533,jr,48,535,edmundBurke170]})
+ return {holyoke,officer,wedding,bank,dogs,notice}
+})()
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

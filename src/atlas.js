@@ -6,7 +6,7 @@ const atlasRoute=(()=>{
  const tiny=i=>name(i).replace(/,? (Jr\.?|Sr\.?|III|II)$/,'').split(/ +/).filter((w,j,l)=>!j||j===l.length-1).join(' ')
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  function storySources78(e){
-  if(e.refs.some(k=>typeof k==='string'&&k.endsWith('170')))return refs(e)
+  if(e.refs.some(k=>/17[023]$/.test(k)))return refs(e)
   if(e.refs.some(k=>/^(barb|jim).*169$/.test(k)))return refs(e)
   if(e.refs.some(k=>/16[678]$/.test(k)||k==='philipExam155'))return refs(e)
   if(e.refs.some(k=>/^karen.*14[45]$/.test(k)))return refs(e)
@@ -102,6 +102,11 @@ const atlasRoute=(()=>{
  function tagTile(a){
   const n=photoPeople(a).length
   const label=(a.title+' · '+a.when).replaceAll('"','&quot;')
+  if(a.faceBox){
+   const [x,y,size,w,h]=a.faceBox
+   return btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="" style="width:'+100*w/size+'%;height:'+100*h/size+'%;max-width:none;left:'+(-100*x/size)+'%;top:'+(-100*y/size)+'%">','class="tagTile" title="'+label+'" aria-label="'+label+'"')
+  }
+  if(a.namedInRecord)return btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
   return btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="">'+(n>1?'<span class="tagNumber">'+icon('people')+n+'</span>':''),'class="tagTile'+((burkePapers170.includes(a)||voyage168.includes(a)||[barbara169.home,barbara169.student,barbara169.news,barbara169.group].includes(a)||a.draftCard||a.yearbookPage||a===nqChildPhoto||a===nqRoster||billRecords125.includes(a)||sunClips127.includes(a)||sisterClips132.includes(a)||a===marciaHospital136||categories['Group photographs'](a))?' tagWide':'')+'" title="'+label+'" aria-label="'+label+(n>1?', '+n+' people tagged':'')+'"')
  }
  function tagGrid(list){return '<div class="tagGrid">'+list.map(tagTile).join('')+'</div>'}
@@ -175,7 +180,6 @@ const atlasRoute=(()=>{
   if(i===387){
    return '<section class="tagRelated"><h3>Michael at the microphone</h3><p>New York · April 21, 2015</p><audio controls preload="none" aria-label="Michael introduces himself and names Citigroup" style="display:block;width:100%;margin:0 0 12px" src="photos/research/purcell-intro.mp3"></audio><a class="alink" target="_blank" rel="noreferrer" href="'+library.audio118[1]+'">Hear the full question at 7:21</a><p>In the Reserve Bank of Australia recording, Michael introduces himself and asks about interest rates. Glenn Stevens replies at 7:47.</p><div class="tagHead"><h3>Luncheon photos</h3>'+btn('tab:Photos','View all '+lunchPhotos118.length,'class="tagOpen"')+'</div>'+tagGrid(lunchPhotos118.slice(0,3))+'<p>The photographs show the event. Michael has yet to be identified in them.</p></section>'
   }
-  if(i===534&&!pics.length)return ''
   if(i===land.nilda&&!pics.length)return '<div class="tagRelated"><h3>Family records</h3>'+btn('photo:'+greenStreet112.key,'<img src="'+greenStreet112.file+'" alt="Read Nilda’s family record and the 1950 census excerpts" style="display:block;width:100%;height:auto">','style="width:100%;padding:0"')+'<a class="alink" target="_blank" rel="noreferrer" href="'+greenStreet112.pdf+'">Nilda’s family record (PDF)</a><br><a class="alink" target="_blank" rel="noreferrer" href="'+library.nildaCensus112[1]+'">Original census · Lines 24–27</a></div>'
   if(i===rick92.rich)return '<div class="tagHead"><h3>Rick at Caldwell High</h3>'+btn('tab:Photos','View photos','class="tagOpen"')+'</div>'+tagGrid(pics)+'<div class="tagRelated"><h3>Family records</h3>'+tagGrid([savinoNotice92,sandyAlbum62['uberuaga-home']])+'</div>'
   if(otters89.some(a=>a.id===i))return (pics.length?'<div class="tagHead"><h3>Photos of '+photoName(i)+'</h3>'+btn('tab:Photos','View photos','class="tagOpen"')+'</div>'+tagGrid(pics):'')+riverstoneTeams(i)

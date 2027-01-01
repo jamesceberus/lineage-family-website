@@ -599,7 +599,9 @@ function worcesterRecords(){
  }
  const rob=relative('robert','Robert Brendan Burke','robert56','Lisa’s father',false,'27 Aug 1917','2 Apr 1993',['Robert B. Burke','Robert Burke'])
  const cyn=relative('cynthia','Cynthia Thoreen','cynthia56','Lisa’s mother',true,'7 May 1927','14 Nov 2016',['Cynthia Burke','Cynthia Thoreen Burke','Cynthia T. Burke'],'Thoreen')
- const jr=relative('robert-jr','Robert Brendan Burke Jr.','robert56','Lisa’s brother',false,'1952','',['Robert Burke Jr.','Robert B. Burke Jr.','Robert B Burke Jr'])
+ library.robertJr172=['Ancestry · Robert Brendan Burke Jr., family tree',base+'26661445159/facts']
+ const jr=relative('robert-jr','Robert Brendan Burke Jr.','robertJr172','Lisa’s brother',false,'1953','',['Robert Burke Jr.','Robert B. Burke Jr.','Robert B Burke Jr','Rob Burke'])
+ people[jr].bp='Worcester, Massachusetts'
  library.shelley170=['Ancestry · Shelley Burke, family tree',base+'400051124061/facts']
  const shelley=relative('shelley','Shelley Burke','shelley170','Lisa’s sister',true,'1958','',['Michelle Burke Gallagher','Michelle Gallagher','Shelley Gallagher','Shelly Burke'])
  const will=relative('william','William Herbert Burke','william56','Robert’s father',false,'1883','1957',['William H. Burke'])
@@ -628,9 +630,9 @@ function worcesterRecords(){
  Object.assign(people[will],{bp:'County Kerry, Ireland',dp:'Worcester, Massachusetts'})
  people[clara].bp='Fitchburg, Massachusetts'
  add([48,rob,cyn,jr],'1954','The Burkes on Cape Cod','Robert Brendan Burke and Cynthia Thoreen both grew up in Worcester. The family tree places their daughter Lisa’s birth in Hyannis.','robert56','cynthia56',48,'thoreen40','burke40')
- add(jr,'1952','The younger Robert Brendan Burke','The family tree records Robert Jr.’s birth in 1952. He shares his father’s full name. His father, born in 1917, is the Robert B. Burke in the Worcester census.','robert56','cynthia56','burke40')
+ add(jr,'1953','Robert Brendan Burke Jr. in Worcester','The Massachusetts birth index lists Robert Brendan Burke Jr. in Worcester in 1953 and points to volume 205, page 282. His full name, including Jr., appears in the index. The family tree estimates 1952.','burkeBirth172','robertJr172')
  add(jr,'1940','His parents in two Worcester households','Robert Jr.’s father was 22 and had completed two years of college. He lived with his parents, William and Clara, and six siblings on Pleasant Street. Elsewhere in Worcester, his future wife Cynthia Thoreen was 12 and had completed seventh grade.','burke40','thoreen40')
- add(jr,'1950','His mother and aunt in banking','Two years before Robert Jr. was born, his mother Cynthia and her sister Patricia each reported a 40-hour week at a bank. The census lists Cynthia in a stenographic department and Patricia in an office. Their father Carl sold cars.','thoreen50')
+ add(jr,'1950','His mother and aunt in banking','Before Robert began his banking career, his mother Cynthia and her sister Patricia each reported a 40-hour week at a bank. The census lists Cynthia in a stenographic department and Patricia in an office. Their father Carl sold cars.','thoreen50')
  add([48,cyn,pat,carol,carl,con],'1940','Cynthia and her sisters in Worcester','Cynthia was twelve when the census taker visited Carl and Constance Thoreen in April. She was in school, as were her sisters Patricia, ten, and Carol, seven. Carl sold automobiles.','thoreen40')
  add([48,cyn,pat,carol,chris,carl,con],'1950','Two sisters in banking','Ten years later, the census lists four Thoreen daughters. Cynthia, 22, worked in a bank’s stenographic department and Patricia, 20, in a bank office. Each reported a 40-hour week. Carol was 17 and the youngest, Christine, was still a baby. The record does not name the banks.','thoreen50')
  add([48,cyn,rob],'2016','Harwich Port and West Dennis','Robert’s family profile places him in West Dennis at his death in 1993. Cynthia’s places her in Harwich Port. Her West Harwich funeral notice gives May 7, 1927 and November 14, 2016, matching both dates on the family profile. Lisa wrote to her classmates about renovating a house in Harwich Port.','robert56','cynthia56','memorial56','csc12B')
@@ -2273,9 +2275,30 @@ const edmundBurke170=people.length
  add(shelley,'1958','Michelle, known as Shelley','Her family remembers her as Shelley Burke and confirms that she is Michelle Burke Gallagher. Two public record indexes give 1958 as her birth year. Her father’s obituary names her as Michelle Gallagher of Milton, Massachusetts.','shelley170','burkeNotice170')
  add(shelley,'21 Nov 1970','A puppet show for 150 children','Four twelve-year-olds from Paxton Center School staged their first puppet show at Paxton Congregational Church. Michelle Burke and her three classmates used puppets from Germany to perform Hansel and Gretel, Little Red Riding Hood and a story inspired by Sesame Street. They raised $54 for a Worcester charity. Her family confirms that Michelle was Shelley.','paxton170')
  add(father,'1972','From Paxton to West Dennis','Robert moved to Paxton in 1959 and to West Dennis in 1972. He worked as assistant manager of Hyannis Airport and ran an agency specializing in aircraft insurance.','burkeNotice170')
- add([father,mother,robert,lisa,shelley,i],'4 Apr 1993','The four Burke siblings','Robert B. Burke’s obituary names his wife, Cynthia Thoreen Burke, and his four children. Robert B. Burke lived in Longmeadow, Edmund Burke II in Brewster, Lisa F. Burke in New York City and Michelle Gallagher in Milton.','burkeNotice170')
+ add([father,mother,robert,lisa,shelley,i],'4 Apr 1993','The four Burke siblings','Two obituaries for the pilot Robert B. Burke name his wife, Cynthia Thoreen Burke, and their four children. The Springfield notice identifies Robert Jr. of Longmeadow alongside Edmund Burke II of Brewster, Lisa F. Burke of New York City and Michelle Gallagher of Milton.','burkeNotice170','burkeSpringfield172')
  add(shelley,'2011','A history event in Milton','Shelley served on the Forbes House Museum committee that planned a reenactment of Governor Thomas Hutchinson’s departure from Milton. Her family confirmed the identification in Milton Patch, which lists her as Shelley Gallagher.','milton170')
  add(i,'1978','An ambition to fly','In his senior yearbook, Edmund listed four years of gymnastics, recalled West Dennis Beach and gave his nicknames as Ned and Ed. His ambition was “To fly and retire at an early age.” His family confirms he became a pilot and identifies him on page 176, where the school spelled his name Edmond. His father’s obituary uses Edmund.','dyBurke170')
+}
+
+Object.assign(library,{
+ burkeBirth172:['Massachusetts birth index · 1951–55, image 223','https://www.ancestry.com/imageviewer/collections/3928/images/41263_2421406273_0362-00222?pid=5477266'],
+ burkeWedding172:['Daily Hampshire Gazette · July 15, 1980, p. 20','https://www.newspapers.com/image/833804789/'],
+ burkeBank172:['Transcript-Telegram · April 13, 1981, p. 10','https://www.newspapers.com/image/839597225/'],
+ burkeHolyoke172:['The Morning Union · April 28, 1981, p. 9','https://www.newspapers.com/image/1073855509/'],
+ burkeDogs172:['The Morning Union · March 3, 1982, p. 23','https://www.newspapers.com/image/1072330826/'],
+ burkeManager172:['Longmeadow branch manager · 1983','https://www.newspapers.com/image/1061108505/'],
+ burkeOfficer172:['The Morning Union · January 9, 1984, p. 9','https://www.newspapers.com/image/1078041721/'],
+ burkeSpringfield172:['Springfield · April 4, 1993, p. 34','https://www.newspapers.com/image/1067218218/'],
+ burkeGriffin172:['Griffin Connor Burke · Family notice, 2014','https://www.legacy.com/us/obituaries/fredericksburg/name/griffin-burke-obituary?id=17161922']
+})
+{
+ const jr=534
+ add(jr,'1978','A degree in comparative literature','After Cape Cod Community College, Robert earned a bachelor’s degree in comparative literature at the University of Massachusetts. He graduated in 1978 and joined Shawmut First Bank the following year.','burkeWedding172','burkeBank172')
+ add(jr,'21 Jun 1980','Mary Martha Joy and Robert Burke','Robert and Martha married at St. Brigid’s Church in Amherst. His brother Ned came from West Dennis to serve as an usher. After a reception at the Amherst College Alumni House, the couple left for Nantucket.','burkeWedding172')
+ add(jr,'Apr 1981','Managing the Holyoke branch','Shawmut named Robert manager of its Holyoke Shopping Center office. The local announcement identifies his wife as Martha Joy. Two weeks later, the Morning Union printed his portrait.','burkeBank172','burkeHolyoke172')
+ add(jr,'3 Mar 1982','A Great Dane at the drive-through','At Shawmut’s Longmeadow branch, the tellers kept dog biscuits by the window. Robert told reporter Penny Filosi about a Great Dane whose owner worked nearby. When the tellers called over the microphone, the dog came over on foot. He was tall enough to reach the window.','burkeDogs172')
+ add(jr,'9 Jan 1984','A promotion in Longmeadow','After managing the Longmeadow branch, Robert became a branch officer there. The Morning Union ran a second portrait with the announcement.','burkeManager172','burkeOfficer172')
+ add(jr,'2014','The Burkes in Virginia','Griffin Connor Burke’s obituary names his parents as Martha and Rob Burke of Spotsylvania County, Virginia, and his brother as Darby. Griffin was born in Springfield and moved to Virginia when he was nine.','burkeGriffin172','robertJr172')
 }
 
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
