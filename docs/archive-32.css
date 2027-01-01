@@ -1367,3 +1367,9 @@ svg.afan{width:100%;height:100%;overflow:visible}
 .reports174 button{font-size:14px;gap:7px}
 .reports174 img{width:39px;height:79px;object-fit:contain;flex:none}
 .army174 .award174:hover,.reports174 button:hover{background:#e2e8de}
+
+.jrService175{margin:18px 0}
+.jrService175 .tagGrid{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:12px}
+.jrService175 .tagGrid:first-of-type .tagTile:last-child{grid-column:1/-1;aspect-ratio:1.92}
+.jrService175 .tagGrid:last-of-type .tagTile{aspect-ratio:3/4}
+.jrService175 .alink{display:inline-block;margin:8px 0}

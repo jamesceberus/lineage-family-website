@@ -6,6 +6,7 @@ const atlasRoute=(()=>{
  const tiny=i=>name(i).replace(/,? (Jr\.?|Sr\.?|III|II)$/,'').split(/ +/).filter((w,j,l)=>!j||j===l.length-1).join(' ')
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  function storySources78(e){
+  if(e.refs.includes('jrVA175')||e.refs.includes('jrChart175'))return refs(e)
   if(e.refs.some(k=>/173$/.test(k))){
    const scans=Object.values(john173).filter(a=>e.refs.includes(a.source) && (a!==john173.barbara || e.refs[0]===a.source))
    return scans.map(a=>btn('photo:'+a.key,'Open scan · '+a.title,'class="alink"')).join('')+refs(e)
@@ -110,7 +111,7 @@ const atlasRoute=(()=>{
    const [x,y,size,w,h]=a.faceBox
    return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="" style="width:'+100*w/size+'%;height:'+100*h/size+'%;max-width:none;left:'+(-100*x/size)+'%;top:'+(-100*y/size)+'%">','class="tagTile" title="'+label+'" aria-label="'+label+'"')
   }
-  if(a.namedInRecord || a===john173.home)return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
+  if(a.namedInRecord || a===john173.home || jrService175.scans.includes(a))return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
   return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">'+(n>1?'<span class="tagNumber">'+icon('people')+n+'</span>':''),'class="tagTile'+((burkePapers170.includes(a)||voyage168.includes(a)||[barbara169.home,barbara169.student,barbara169.news,barbara169.group].includes(a)||a.draftCard||a.yearbookPage||a===nqChildPhoto||a===nqRoster||billRecords125.includes(a)||sunClips127.includes(a)||sisterClips132.includes(a)||a===marciaHospital136||categories['Group photographs'](a))?' tagWide':'')+'" title="'+label+'" aria-label="'+label+(n>1?', '+n+' people tagged':'')+'"')
  }
  function tagGrid(list){return '<div class="tagGrid">'+list.map(tagTile).join('')+'</div>'}
@@ -139,15 +140,23 @@ const atlasRoute=(()=>{
    '<a class="alink" href="'+card.pdf+'" target="_blank" rel="noreferrer">Printable collection (PDF) ↗</a></div>'+
    (full?'<h3>Morning reports · '+reports.length+'</h3><p>Washington, D.C. · Air Services Division<br>Dates follow the report headings. Open a scan for the entry and its source.</p><div class="reports174">'+rows+'</div>':'')+'</section>'
  }
+ function jrServicePanel175(){
+  const {scans,pdf}=jrService175
+  return '<section class="tagRelated jrService175"><h3>U.S. Air Force · Korean War era</h3>'+
+   '<p>Two columns from the engagement announcement and the wedding report that names John’s command.</p>'+tagGrid(scans.slice(0,3))+
+   '<p>Command chart · April 1952<br>John is not pictured in the chart.</p>'+tagGrid(scans.slice(3))+
+   '<a class="alink" href="'+pdf+'" target="_blank" rel="noreferrer">Service records and clippings (PDF) ↗</a></section>'
+ }
  function taggedPanel(i,pics,family){
   const teams=riverstoneTeams(i)
-  const together=familyShots(pics),other=relatedPhotos(i).filter(a=>!johnWar174.includes(a)&&!otters89.includes(a)&&a!==nqScenes[0]&&a!==nqScenes[1])
+  const together=familyShots(pics),other=relatedPhotos(i).filter(a=>!jrService175.scans.includes(a)&&!johnWar174.includes(a)&&!otters89.includes(a)&&a!==nqScenes[0]&&a!==nqScenes[1])
   const filters=together.length&&together.length<pics.length?'<div class="tagFilters">'+bar([['tagList:all','All · '+pics.length],['tagList:family','With family · '+together.length]],family?'tagList:family':'tagList:all')+'</div>':''
   const heading='<div class="tagHead"><h3>Photos of '+photoName(i)+'</h3>'+(pics.length?btn('album:'+i,'Open album','class="tagOpen"'):'')+'</div>'
   const grid=pics.length?filters+tagGrid(family?together:pics):'<p>No photos tagged for '+name(i)+' yet.</p>'
-  return (teams&&!pics.length?'':heading+grid)+teams+(i===1?johnServiceGallery(true):'')+(other.length?'<div class="tagRelated"><h3>Related items</h3>'+tagGrid(other)+'</div>':'')
+  return (teams&&!pics.length?'':heading+grid)+teams+(i===0?jrServicePanel175():i===1?johnServiceGallery(true):'')+(other.length?'<div class="tagRelated"><h3>Related items</h3>'+tagGrid(other)+'</div>':'')
  }
  function familyRecords114(i){
+  if(i===0)return '<section class="tagRelated jrService175"><h3>U.S. Air Force · Korean War era</h3><p>John’s VA record gives January 6, 1952, as his entry date. His wedding notice names the Air Research and Development Command.</p>'+btn('tab:Photos','View the clippings','class="tagOpen"')+' <a class="alink" target="_blank" rel="noreferrer" href="'+jrService175.pdf+'">Service records (PDF) ↗</a></section>'
   if(i===1)return johnServiceGallery(false)
   if(i===51)return '<div class="nqRecord">'+btn('photo:'+nqChildPhoto.key,'<img src="'+nqChildPhoto.file+'" alt="Eleanor McGuire as a child, number 37">','class="nqDetail"')+'<div><img class="nqKey" src="photos/research/eleanor-nq-key.jpg" alt="37. Eleanor McGuire"><p>At the far right of the childhood page, below number 31.</p>'+btn('photo:'+nqPages[0].key,'See full page and names','class="alink"')+'</div></div><a class="alink" target="_blank" rel="noreferrer" href="'+nqBook+'">North Quincy album, 1946–1948 (PDF)</a><div class="tagRelated"><h3>North Quincy · Class of 1948</h3>'+tagGrid([nqPages[1],nqScenes[1],nqScenes[0]])+'<p>Senior portraits, class snapshots and the drill team. Eleanor is named on the portrait page.</p><a class="alink" href="'+nqClass+'" target="_blank" rel="noreferrer">All 34 senior pages (PDF)</a></div>'
   if([46,66].includes(i))return '<div class="tagRelated"><a class="alink" href="'+sunAlbum127+'" target="_blank" rel="noreferrer">Janis and Marcia in The Quincy Sun, 1978–1981 (PDF)</a></div>'
@@ -427,7 +436,7 @@ const atlasRoute=(()=>{
   previousSelection=selection
   if(b.closest('#adraw')&&focus!==null){
    const full=photosOf(focus)
-   selection=johnWar174.includes(album[i])?johnWar174:b.closest('.riverstoneTeams')?otters89.filter(a=>a.id===focus&&a.contextOnly):(b.closest('.tagRelated')||album[i].contextOnly)?relatedPhotos(focus).filter(a=>!otters89.includes(a)&&!johnWar174.includes(a)):$('#adraw [data-a="tagList:family"][aria-pressed="true"]')?familyShots(full):full
+   selection=jrService175.scans.includes(album[i])?jrService175.scans:johnWar174.includes(album[i])?johnWar174:b.closest('.riverstoneTeams')?otters89.filter(a=>a.id===focus&&a.contextOnly):(b.closest('.tagRelated')||album[i].contextOnly)?relatedPhotos(focus).filter(a=>!otters89.includes(a)&&!johnWar174.includes(a)&&!jrService175.scans.includes(a)):$('#adraw [data-a="tagList:family"][aria-pressed="true"]')?familyShots(full):full
    if(!selection.includes(album[i]))selection=[album[i]]
   }
   light(i)

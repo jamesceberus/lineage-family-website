@@ -34,6 +34,9 @@ if (johnWar174.length!==27 || new Set(johnWar174.map(a=>library[a.source][1])).s
  !johnWar174.every(a=>relatedPhotos(1).includes(a)&&!photoPeople(a).length&&a.namedInRecord.join()==='1'&&a.pdf&&library[a.source][1].startsWith('https://catalog.archives.gov/id/')) ||
  !johnWar174.slice(1).every((a,i)=>a.thumb&&a.pdf.endsWith('#page='+(2+Math.floor(i/2)))) ||
  !factsFor(1).every(e=>e.refs.every(k=>library[k]?.[1]))) throw Error('John Sr. Army records')
+if (jrService175.scans.length!==5||!jrService175.scans.every((a,i)=>relatedPhotos(0).includes(a)&&!photoPeople(a).length&&library[a.source][1]&&
+ (i<3?a.namedInRecord?.includes(0):!a.namedInRecord)&&a.pdf===jrService175.pdf+'#page='+(i<3?3:4))||
+ !factsFor(0).some(e=>e.date==='6 Jan 1952'&&e.refs.includes('jrVA175'))) throw Error('John Jr. service file')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})

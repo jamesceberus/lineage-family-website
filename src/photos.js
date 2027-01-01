@@ -1602,6 +1602,25 @@ const johnStar174={
 }
 album.push(johnStar174)
 
+const jrService175=(()=>{
+ const path='photos/research/john-jr-air-force/'
+ const pdf=path+'John-Hennessy-Jr-Air-Force.pdf'
+ const items=[
+  ['detroit-1953-a','engagement164','Lt. John F. Hennessy Jr.','7 Jul 1953','The Detroit News calls Barbara McDonnell’s fiancé a lieutenant in the first column of “New York Troth.” The notice continues in the next scan.'],
+  ['detroit-1953-b','engagement164','The engagement notice continues','7 Jul 1953','The second column of “New York Troth” identifies Lieutenant Hennessy’s schools as Georgetown and MIT. Barbara and John planned an October wedding.'],
+  ['daily-news-1953','wedding164','John’s Air Force command','25 Oct 1953','The right column of the Daily News wedding report identifies the Air Research and Development Command. The same paragraph mentions the University Club and Delta Kappa Epsilon.'],
+  ['command-40','jrChart175','Air Research and Development Command','15 Apr 1952 · Page 40','Air Force Magazine illustrated the headquarters staff in Baltimore. This chart gives background on John’s command. It does not show John or identify his duty station.'],
+  ['command-41','jrCenters175','The command’s research centers','15 Apr 1952 · Page 41','The right half of the chart shows research and testing centers across the United States. The photographs identify command leaders. John does not appear on the chart.']
+ ]
+ const scans=items.map(([file,source,title,when,caption],i)=>{
+  const a={id:0,also:[],key:album.length,source,file:path+file+'.jpg',title,when,caption,contextOnly:true,pdf:pdf+'#page='+(i<3?3:4)}
+  if(i<3)a.namedInRecord=[0,15]
+  album.push(a)
+  return a
+ })
+ return {scans,pdf}
+})()
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

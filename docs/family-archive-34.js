@@ -1715,9 +1715,16 @@ Object.assign(library,{
  flight164:['New York passenger records · Pan American flight 115, June 10, 1960','https://www.ancestry.com/search/collections/1277/records/6993540'],
  globe164:['The Boston Globe · January 12, 1989, p. 43','https://www.newspapers.com/image/438620683/?terms=Hennessy']
 })
-add(0,'19 Jul 1946','Mail for Georgetown','The day after he turned eighteen, John registered for the draft in New York. He gave his birthplace as Far Rockaway, named his father as his contact and asked that his mail go to Georgetown University in Washington, D.C.','student164','jr68','georgetown49')
+add(0,'19 Jul 1946','Mail for Georgetown','The day after he turned eighteen, John registered for the draft. His card names a Washington, D.C., board and bears a later New York County stamp. He gave his birthplace as Far Rockaway, named his father as his contact and asked that his mail go to Georgetown University in Washington, D.C.','student164','jr68','georgetown49')
 add([0,15],'7 Jul 1953','An engagement announced in New York','The Detroit News reported Barbara McDonnell’s engagement to Lt. John F. Hennessy Jr. Its readers knew Barbara’s sister Anne as Mrs. Henry Ford II.','engagement164','wedding164')
-add(0,'1953','Engineering in the Air Force','The Daily News reported that John served in the U.S. Air Force’s Air Research and Development Command. It also identified him as a member of Delta Kappa Epsilon and the University Club. The engagement announcement calls him a lieutenant.','wedding164','engagement164')
+Object.assign(library,{
+ jrVA175:['Department of Veterans Affairs · BIRLS death file, John F. Hennessy, record 6553911','https://www.ancestry.com/search/collections/2441/records/6553911/'],
+ jrBirls175:['Reclaim The Records · VA BIRLS index, John F. Hennessy Jr.','https://www.birls.org/'],
+ jrChart175:['Air Force Magazine · May 1952, p. 40, command headquarters','https://www.airandspaceforces.com/app/uploads/2025/11/0552_May1952_LR.pdf#page=41'],
+ jrCenters175:['Air Force Magazine · May 1952, p. 41, research centers','https://www.airandspaceforces.com/app/uploads/2025/11/0552_May1952_LR.pdf#page=43']
+})
+add(0,'6 Jan 1952','Entering military service at twenty-three','The Department of Veterans Affairs recorded January 6, 1952, as John’s entry date. His birth and death dates match the family record. A later biography gives 1951–52 for his Air Force service. The VA index leaves the release date blank.','jrVA175','jrBirls175','john')
+add(0,'1953','Lieutenant Hennessy','When Barbara McDonnell and John announced their engagement, The Detroit News introduced him as Lt. John F. Hennessy Jr. The New York Daily News later identified his command as the U.S. Air Force’s Air Research and Development Command. Neither account gives his base or establishes that he served in Korea.','engagement164','wedding164','jrChart175','jrCenters175')
 add([0,15],'24 Oct 1953','John and Barbara marry','At eleven on Saturday morning, John and Barbara married at St. Ignatius Loyola on Park Avenue in Manhattan. Barbara carried her mother’s prayer book. Her sister Mary was maid of honor and her sister Margaret Mary was a bridesmaid. The family gathered at her parents’ home before a planned honeymoon in Panama and Jamaica. The next morning’s Daily News printed a photograph of the couple leaving church. The Manhattan marriage license index lists them under number 25669.','wedding164','barbLicense169','john','barbara')
 add([0,15],'1960','At home in New Canaan','After the birth of their first child, the couple moved to Norwalk and later to New Canaan, where they raised six children. On June 10, 1960, John arrived in New York on Pan American flight 115 from Brussels. His arrival card already gives New Canaan as his permanent home.','flight164','barbara')
 add(0,'9 Jan 1989','Remembered by his family','John died in New York City at sixty. The Boston Globe notice named John III, Kathleen, James, Kevin, Peter and David and his brother, Brother George Paul K. Hennessy, C.F.C. It announced a funeral Mass at the Church of Our Savior in Manhattan and burial at Gate of Heaven Cemetery.','globe164','jr68')
@@ -5691,6 +5698,25 @@ const johnStar174={
 }
 album.push(johnStar174)
 
+const jrService175=(()=>{
+ const path='photos/research/john-jr-air-force/'
+ const pdf=path+'John-Hennessy-Jr-Air-Force.pdf'
+ const items=[
+  ['detroit-1953-a','engagement164','Lt. John F. Hennessy Jr.','7 Jul 1953','The Detroit News calls Barbara McDonnell’s fiancé a lieutenant in the first column of “New York Troth.” The notice continues in the next scan.'],
+  ['detroit-1953-b','engagement164','The engagement notice continues','7 Jul 1953','The second column of “New York Troth” identifies Lieutenant Hennessy’s schools as Georgetown and MIT. Barbara and John planned an October wedding.'],
+  ['daily-news-1953','wedding164','John’s Air Force command','25 Oct 1953','The right column of the Daily News wedding report identifies the Air Research and Development Command. The same paragraph mentions the University Club and Delta Kappa Epsilon.'],
+  ['command-40','jrChart175','Air Research and Development Command','15 Apr 1952 · Page 40','Air Force Magazine illustrated the headquarters staff in Baltimore. This chart gives background on John’s command. It does not show John or identify his duty station.'],
+  ['command-41','jrCenters175','The command’s research centers','15 Apr 1952 · Page 41','The right half of the chart shows research and testing centers across the United States. The photographs identify command leaders. John does not appear on the chart.']
+ ]
+ const scans=items.map(([file,source,title,when,caption],i)=>{
+  const a={id:0,also:[],key:album.length,source,file:path+file+'.jpg',title,when,caption,contextOnly:true,pdf:pdf+'#page='+(i<3?3:4)}
+  if(i<3)a.namedInRecord=[0,15]
+  album.push(a)
+  return a
+ })
+ return {scans,pdf}
+})()
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -6703,6 +6729,7 @@ const atlasRoute=(()=>{
  const tiny=i=>name(i).replace(/,? (Jr\.?|Sr\.?|III|II)$/,'').split(/ +/).filter((w,j,l)=>!j||j===l.length-1).join(' ')
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  function storySources78(e){
+  if(e.refs.includes('jrVA175')||e.refs.includes('jrChart175'))return refs(e)
   if(e.refs.some(k=>/173$/.test(k))){
    const scans=Object.values(john173).filter(a=>e.refs.includes(a.source) && (a!==john173.barbara || e.refs[0]===a.source))
    return scans.map(a=>btn('photo:'+a.key,'Open scan · '+a.title,'class="alink"')).join('')+refs(e)
@@ -6807,7 +6834,7 @@ const atlasRoute=(()=>{
    const [x,y,size,w,h]=a.faceBox
    return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="" style="width:'+100*w/size+'%;height:'+100*h/size+'%;max-width:none;left:'+(-100*x/size)+'%;top:'+(-100*y/size)+'%">','class="tagTile" title="'+label+'" aria-label="'+label+'"')
   }
-  if(a.namedInRecord || a===john173.home)return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
+  if(a.namedInRecord || a===john173.home || jrService175.scans.includes(a))return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
   return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">'+(n>1?'<span class="tagNumber">'+icon('people')+n+'</span>':''),'class="tagTile'+((burkePapers170.includes(a)||voyage168.includes(a)||[barbara169.home,barbara169.student,barbara169.news,barbara169.group].includes(a)||a.draftCard||a.yearbookPage||a===nqChildPhoto||a===nqRoster||billRecords125.includes(a)||sunClips127.includes(a)||sisterClips132.includes(a)||a===marciaHospital136||categories['Group photographs'](a))?' tagWide':'')+'" title="'+label+'" aria-label="'+label+(n>1?', '+n+' people tagged':'')+'"')
  }
  function tagGrid(list){return '<div class="tagGrid">'+list.map(tagTile).join('')+'</div>'}
@@ -6836,15 +6863,23 @@ const atlasRoute=(()=>{
    '<a class="alink" href="'+card.pdf+'" target="_blank" rel="noreferrer">Printable collection (PDF) ↗</a></div>'+
    (full?'<h3>Morning reports · '+reports.length+'</h3><p>Washington, D.C. · Air Services Division<br>Dates follow the report headings. Open a scan for the entry and its source.</p><div class="reports174">'+rows+'</div>':'')+'</section>'
  }
+ function jrServicePanel175(){
+  const {scans,pdf}=jrService175
+  return '<section class="tagRelated jrService175"><h3>U.S. Air Force · Korean War era</h3>'+
+   '<p>Two columns from the engagement announcement and the wedding report that names John’s command.</p>'+tagGrid(scans.slice(0,3))+
+   '<p>Command chart · April 1952<br>John is not pictured in the chart.</p>'+tagGrid(scans.slice(3))+
+   '<a class="alink" href="'+pdf+'" target="_blank" rel="noreferrer">Service records and clippings (PDF) ↗</a></section>'
+ }
  function taggedPanel(i,pics,family){
   const teams=riverstoneTeams(i)
-  const together=familyShots(pics),other=relatedPhotos(i).filter(a=>!johnWar174.includes(a)&&!otters89.includes(a)&&a!==nqScenes[0]&&a!==nqScenes[1])
+  const together=familyShots(pics),other=relatedPhotos(i).filter(a=>!jrService175.scans.includes(a)&&!johnWar174.includes(a)&&!otters89.includes(a)&&a!==nqScenes[0]&&a!==nqScenes[1])
   const filters=together.length&&together.length<pics.length?'<div class="tagFilters">'+bar([['tagList:all','All · '+pics.length],['tagList:family','With family · '+together.length]],family?'tagList:family':'tagList:all')+'</div>':''
   const heading='<div class="tagHead"><h3>Photos of '+photoName(i)+'</h3>'+(pics.length?btn('album:'+i,'Open album','class="tagOpen"'):'')+'</div>'
   const grid=pics.length?filters+tagGrid(family?together:pics):'<p>No photos tagged for '+name(i)+' yet.</p>'
-  return (teams&&!pics.length?'':heading+grid)+teams+(i===1?johnServiceGallery(true):'')+(other.length?'<div class="tagRelated"><h3>Related items</h3>'+tagGrid(other)+'</div>':'')
+  return (teams&&!pics.length?'':heading+grid)+teams+(i===0?jrServicePanel175():i===1?johnServiceGallery(true):'')+(other.length?'<div class="tagRelated"><h3>Related items</h3>'+tagGrid(other)+'</div>':'')
  }
  function familyRecords114(i){
+  if(i===0)return '<section class="tagRelated jrService175"><h3>U.S. Air Force · Korean War era</h3><p>John’s VA record gives January 6, 1952, as his entry date. His wedding notice names the Air Research and Development Command.</p>'+btn('tab:Photos','View the clippings','class="tagOpen"')+' <a class="alink" target="_blank" rel="noreferrer" href="'+jrService175.pdf+'">Service records (PDF) ↗</a></section>'
   if(i===1)return johnServiceGallery(false)
   if(i===51)return '<div class="nqRecord">'+btn('photo:'+nqChildPhoto.key,'<img src="'+nqChildPhoto.file+'" alt="Eleanor McGuire as a child, number 37">','class="nqDetail"')+'<div><img class="nqKey" src="photos/research/eleanor-nq-key.jpg" alt="37. Eleanor McGuire"><p>At the far right of the childhood page, below number 31.</p>'+btn('photo:'+nqPages[0].key,'See full page and names','class="alink"')+'</div></div><a class="alink" target="_blank" rel="noreferrer" href="'+nqBook+'">North Quincy album, 1946–1948 (PDF)</a><div class="tagRelated"><h3>North Quincy · Class of 1948</h3>'+tagGrid([nqPages[1],nqScenes[1],nqScenes[0]])+'<p>Senior portraits, class snapshots and the drill team. Eleanor is named on the portrait page.</p><a class="alink" href="'+nqClass+'" target="_blank" rel="noreferrer">All 34 senior pages (PDF)</a></div>'
   if([46,66].includes(i))return '<div class="tagRelated"><a class="alink" href="'+sunAlbum127+'" target="_blank" rel="noreferrer">Janis and Marcia in The Quincy Sun, 1978–1981 (PDF)</a></div>'
@@ -7124,7 +7159,7 @@ const atlasRoute=(()=>{
   previousSelection=selection
   if(b.closest('#adraw')&&focus!==null){
    const full=photosOf(focus)
-   selection=johnWar174.includes(album[i])?johnWar174:b.closest('.riverstoneTeams')?otters89.filter(a=>a.id===focus&&a.contextOnly):(b.closest('.tagRelated')||album[i].contextOnly)?relatedPhotos(focus).filter(a=>!otters89.includes(a)&&!johnWar174.includes(a)):$('#adraw [data-a="tagList:family"][aria-pressed="true"]')?familyShots(full):full
+   selection=jrService175.scans.includes(album[i])?jrService175.scans:johnWar174.includes(album[i])?johnWar174:b.closest('.riverstoneTeams')?otters89.filter(a=>a.id===focus&&a.contextOnly):(b.closest('.tagRelated')||album[i].contextOnly)?relatedPhotos(focus).filter(a=>!otters89.includes(a)&&!johnWar174.includes(a)&&!jrService175.scans.includes(a)):$('#adraw [data-a="tagList:family"][aria-pressed="true"]')?familyShots(full):full
    if(!selection.includes(album[i]))selection=[album[i]]
   }
   light(i)
