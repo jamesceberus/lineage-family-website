@@ -6100,10 +6100,8 @@ function nameMatches(p,q){
  return q.replaceAll('-',' ').split(/\s+/).every(term=>name.includes(term))
 }
 function shareLink(button,hash){
- const link=new URL(location.href)
+ const link=new URL('https://jamesceberus.github.io/lineage-family-website/')
  link.hash=hash
- link.search=''
- if(link.protocol==='file:')link.href='https://lineage-family-archive-jh.spiritedorbit4.chatgpt.site/'+link.hash
  const fallback=()=>{
   show('<h2>Share this link</h2><p>Anyone with the link can view the public archive.</p><input id="publicURL" aria-label="Link to copy" readonly class="field">')
   $('#publicURL').value=link.href;$('#publicURL').select()

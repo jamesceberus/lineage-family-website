@@ -1,8 +1,8 @@
 # Lineage · Family archive
 
-[Explore the public family tree](https://lineage-family-archive-jh.spiritedorbit4.chatgpt.site/) · [Printable tree](docs/Our-Family-Tree.pdf)
+[Explore the public family tree](https://jamesceberus.github.io/lineage-family-website/) · [Printable tree](https://jamesceberus.github.io/lineage-family-website/Our-Family-Tree.pdf)
 
-This repository contains the website and its editable source. The initial import matches public release 130 with 673 family profiles, 453 images and 43 PDFs. It includes [Barbara McDonnell’s yearbook pages](docs/photos/research/Barbara-McDonnell-Tower.pdf) and the correction to [James Michael Hennessy’s birthplace](https://lineage-family-archive-jh.spiritedorbit4.chatgpt.site/?v=130#view-30).
+This repository contains the family archive and its editable source. Browse [James Michael Hennessy’s profile](https://jamesceberus.github.io/lineage-family-website/#view-30) or open [Barbara McDonnell’s yearbook pages](https://jamesceberus.github.io/lineage-family-website/photos/research/Barbara-McDonnell-Tower.pdf).
 
 ## Run the site
 
@@ -30,6 +30,6 @@ node check.mjs
 
 ## Hosting and privacy
 
-Serve the contents of `docs/` together. For GitHub Pages, the prepared publishing source is branch `main`, folder `/docs`. Publishing is a separate step. This repository does not automatically deploy to the existing site.
+GitHub Pages publishes the [live archive](https://jamesceberus.github.io/lineage-family-website/) from the `/docs` folder on `main`. After rebuilding and checking the site, commit the source and generated files together. Pushing the updated `docs/` to `main` triggers publication.
 
 Keep unpublished research, original private records, contact lists and credentials outside this repository. Preserve the existing no-index setting and review new material before publishing it.
