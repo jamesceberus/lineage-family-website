@@ -36,7 +36,10 @@ const atlasRoute=(()=>{
    const clip=billRecords125[3]
    return btn('photo:'+clip.key,'<img loading="lazy" style="object-fit:contain" src="'+clip.file+'" alt="Charlestown Police Line, four reports"><span>Enlarge the four reports</span>','class="bcProcession122"')+refs(e)
   }
-  if(e.refs.some(k=>k==='billDuty133'||k==='billAward133'||k==='billWagon134'))return e.refs.map(k=>direct(library[k][1],library[k][0])).join('<br>')
+  // The commendation also cites the funeral. Show each clipping with its own event.
+  const policeClip=billPolice177.find(a=>a.source===e.refs[0])
+  if(policeClip)return btn('photo:'+policeClip.key,'<img loading="lazy" src="'+policeClip.file+'" alt="'+policeClip.title+'"><span>Enlarge clipping · '+policeClip.when+'</span>','class="bcProcession122 policeClip177"')+refs(e)
+  if(e.refs.includes('billWagon134'))return e.refs.map(k=>direct(library[k][1],library[k][0])).join('<br>')
   if(e.refs.some(k=>k==='billRyan'||/^bill.*_125$/.test(k)))return refs(e)
   if(e.refs.some(k=>/123$/.test(k)&&typeof k==='string'))return refs(e)
   if(e.refs.includes('erinBC122'))return btn('photo:'+bcProcession122.key,'<img loading="lazy" alt="Boston College graduates on the stairs of Gasson Hall" src="'+bcProcession122.file+'"><span>Class procession · Erin is not individually identified</span>','class="bcProcession122"')+refs(e)
@@ -115,7 +118,7 @@ const atlasRoute=(()=>{
    const [x,y,size,w,h]=a.faceBox
    return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="" style="width:'+100*w/size+'%;height:'+100*h/size+'%;max-width:none;left:'+(-100*x/size)+'%;top:'+(-100*y/size)+'%">','class="tagTile" title="'+label+'" aria-label="'+label+'"')
   }
-  if(a.namedInRecord || a===john173.home || jrService175.scans.includes(a))return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
+  if(a.namedInRecord || billPolice177.includes(a) || a===john173.home || jrService175.scans.includes(a))return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
   return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">'+(n>1?'<span class="tagNumber">'+icon('people')+n+'</span>':''),'class="tagTile'+((burkePapers170.includes(a)||voyage168.includes(a)||[barbara169.home,barbara169.student,barbara169.news,barbara169.group].includes(a)||a.draftCard||a.yearbookPage||a===nqChildPhoto||a===nqRoster||billRecords125.includes(a)||sunClips127.includes(a)||sisterClips132.includes(a)||a===marciaHospital136||categories['Group photographs'](a))?' tagWide':'')+'" title="'+label+'" aria-label="'+label+(n>1?', '+n+' people tagged':'')+'"')
  }
  function tagGrid(list){return '<div class="tagGrid">'+list.map(tagTile).join('')+'</div>'}

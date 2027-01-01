@@ -1633,6 +1633,16 @@ const elaineRoadshow176=[
  return a
 })
 
+const billPolice177=[
+ ['billDuty133','1960-02-09-p8','Six Division 15 pallbearers','9 Feb 1960 · Page 8','The Boston Evening Globe lists William J. Ryan second among the six patrolmen who carried a fellow officer’s casket. His name, middle initial and Charlestown assignment make him a strong match for Bill.'],
+ ['billAward133','1963-12-24-p5','Six Commended for Police Work','24 Dec 1963 · Page 5','The last line names William Ryan of Division 15. He and Sgt. John L. Nolan were the two Charlestown officers commended. The name and division make this a likely match for Bill.']
+].map(([source,file,title,when,caption])=>{
+ const clip={id:50,also:[],key:album.length,contextOnly:true,source,title,when,caption,
+  file:'photos/research/bill-ryan-police/'+file+'.jpg'}
+ album.push(clip)
+ return clip
+})
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

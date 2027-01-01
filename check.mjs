@@ -41,6 +41,12 @@ if (elaineRoadshow176.length!==3 || !elaineRoadshow176.every(a=>relatedPhotos(47
  library[a.source][1].startsWith('https://www.newspapers.com/image/') &&
  factsFor(47).some(e=>e.refs.includes(a.source)&&e.refs.includes('roadFamily176'))) ||
  !factsFor(47).some(e=>e.date==='11 Oct 2020'&&e.refs.includes('norma'))) throw Error('Elaine newspaper references')
+for (const [date, page] of [['9 Feb 1960','428552521'],['24 Dec 1963','428192743']]) {
+ const event=factsFor(50).find(e=>e.date===date)
+ const clip=billPolice177.find(a=>a.source===event?.refs[0])
+ if (!clip || !relatedPhotos(50).includes(clip) || photoPeople(clip).length ||
+     !library[clip.source][1].endsWith('/image/'+page+'/')) throw Error('Bill Ryan clipping '+date)
+}
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})
