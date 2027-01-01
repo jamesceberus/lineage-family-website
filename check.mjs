@@ -52,6 +52,11 @@ if (people[540]!==patricia179 || patricia179.living || !patricia179.alias.includ
  portraits[patricia179.i].key!==patPhotos179[0].key || patPhotos179.length!==11 ||
  !patPhotos179.every((a,i)=>library[a.source]?.[1]?.startsWith('https://') && (i<5 ? photoPeople(a).join()==='540' : relatedPhotos(540).includes(a)&&!photoPeople(a).length)) ||
  !factsFor(540).every(e=>e.refs.every(k=>library[k]?.[1]))) throw Error('Patricia Thoreen family, photographs or sources')
+if (portraits[385]!==jones87[0] || jonesPhotos180.length!==12 ||
+ !jonesPhotos180.every(a=>library[a.source]?.[1]?.startsWith('https://') && factsFor(385).some(e=>e.refs.includes(a.source)) &&
+ (a.contextOnly ? relatedPhotos(385).includes(a)&&!photoPeople(a).length : photoPeople(a).join()==='385' && a.faceBox)) ||
+ jonesPhotos180.filter(a=>yearbookPhotos.has(a)).length!==8 ||
+ !factsFor(385).every(e=>e.refs.every(k=>library[k]?.[1]))) throw Error('Jeralyn Jones records or photo tags')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})

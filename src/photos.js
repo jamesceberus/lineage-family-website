@@ -1666,6 +1666,29 @@ const patPhotos179=[
 })
 portrait20(patricia179.i,patPhotos179[0],155,215,291,642,1300)
 
+const jonesAlbum180='photos/research/jeralyn-jones/Jeralyn-Jones-Dallas-and-Boise.pdf'
+const jonesPhotos180=[
+ ['Hillcrest-1978-portrait.jpg','jonesSenior180','Hillcrest senior portrait','Dallas · 1978','Jeralyn is third from the left in the middle row. The family confirmed the identification on this labeled senior page.',6,[830,1140,209,1277,1767]],
+ ['Hillcrest-1977-portrait.jpg','jonesJunior180','Hillcrest portrait','Dallas · 1977','Jeralyn is fourth from the left in the top row, immediately before Judy Jones.',6,[930,122,169,1275,1785]],
+ ['baton.png','jonesHalftime180','Baton twirler at halftime','Hillcrest · 1978','Photograph 4 on page 208. The caption on page 209 names Jeralyn Jones as Hillcrest’s halftime baton twirler.',4,[54,13,239,351,816]],
+ ['Hillcrest-1978-officers.jpg','jonesOfficers180','Panther Band officers','Hillcrest · 1978 · Page 206','In photograph 2 at upper right, Jeralyn stands second from the left. Page 207 identifies her as the band secretary.',5,[708,209,186,1277,1767]],
+ ['Hillcrest-1978-twirler.jpg','jonesHalftime180','Clarinets and halftime','Hillcrest · 1978 · Page 208','Jeralyn is fourth from the left in the back row of the clarinet section in photograph 2. She also appears in photograph 4 at bottom right. Page 209 gives both captions.',5,[752,250,115,1277,1767]],
+ ['Southwestern-1987.jpg','jonesMed180','Southwestern Medical School','Dallas · 1987 · Page 130','Jeralyn’s portrait is in the lower left above her printed name. The personal photographs at the top belong to Cindy Kelly’s entry.',1,[301,806,309,1136,1607]],
+ ['practice.jpg','jonesPractice180','A new psychiatry practice','Boise · 23 Aug 1992','The Sunday Idaho Statesman carried Jeralyn’s portrait alongside the announcement.',2,[479,60,225,735,704]],
+ ['award.jpg','jonesHonors180','Physician of the Year','Boise · 12 Nov 2013','The Idaho Statesman pictured Jeralyn in its report on her two awards.',3,[20,204,149,445,481]],
+ ['Hillcrest-1978-band.jpg','jonesBand180','The band officers’ names','Hillcrest · 1978 · Page 207','Caption 2 names Jeralyn as secretary. The officers are pictured on the facing page, 206.',5],
+ ['Hillcrest-1978-activities.jpg','jonesNames180','Clarinet and baton captions','Hillcrest · 1978 · Page 209','Read entries 2 and 4 for the photographs of Jeralyn on page 208.',4],
+ ['coffee.jpg','jonesBoise180','Browsing the magazine rack','Boise · 1 Aug 1993','The Idaho Statesman interviewed Jeralyn a year after the move from San Francisco.',2],
+ ['faculty.jpg','jonesHonors180','Outstanding Psychiatry Faculty award','Boise · 12 Nov 2013','The continuation of the Statesman article records the University of Washington award.',3]
+].map(([file,source,title,when,caption,page,faceBox])=>{
+ const a={id:385,also:[],key:album.length,source,title,when,caption,file:'photos/research/jeralyn-jones/'+file,pdf:jonesAlbum180+'#page='+page}
+ if(faceBox)a.faceBox=faceBox
+ else Object.assign(a,{contextOnly:true,namedInRecord:[385]})
+ album.push(a)
+ if(file.startsWith('Hillcrest')||file.startsWith('Southwestern')||file==='baton.png')yearbookPhotos.add(a)
+ return a
+})
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

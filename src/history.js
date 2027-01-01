@@ -881,7 +881,7 @@ add([385,375],'1991','Two paths to San Francisco','Jeralyn Jones and Steven Brow
 add(385,'1983–1987','From North Texas to medical school','Jeralyn earned a bachelor’s degree at North Texas in 1983 and a medical degree at the University of Texas Southwestern Medical School in 1987. She later served as medical director of UCSF’s Citywide Case Management program.','jonesUW87')
 add(385,'1999','Teaching family doctors','The Family Medicine Residency of Idaho hired Jeralyn as its first psychiatrist on the teaching faculty. She helped family doctors learn to care for patients with mental health needs. The program’s 2005 anniversary report lists her among the Boise faculty.','jonesEye87','jonesBoise87')
 add([385,375],'2007','Training psychiatrists in Idaho','Jeralyn helped launch a University of Washington program to bring more psychiatrists to Idaho. Residents spent two years in Seattle and two in Idaho. Steven taught psychotherapy in the Boise program and helped recruit supervisors for the residents.','jonesTrack87','jonesSt87','steveUW87')
-add(385,'2013','Physician of the Year','The Ada County Medical Society honored Jeralyn for leading the Idaho psychiatry program. When she stepped down as director in September 2015, the University of Washington credited her with securing state funding and recruiting residents.','jonesAward87','jonesSt87')
+add(385,'2013','Two honors for teaching and service','The Ada County Medical Society named Jeralyn Physician of the Year. The Idaho Statesman also reported that she received the University of Washington’s Outstanding Psychiatry Faculty award. When she stepped down as director in September 2015, the University of Washington credited her with securing state funding and recruiting residents.','jonesHonors180','jonesAward87','jonesSt87')
 add([385,375],'Jun 2021','A return to the Wood River Valley','When Jeralyn joined the St. Luke’s mental health clinic in Hailey, the local paper explained why her husband Steven knew the valley so well. He grew up there and was born in the Sun Valley Lodge when it served as the local hospital.','jonesEye87')
 
 library.sunvalley1983=["Sun Valley Community School · 1983 yearbook, printed page 21","https://www.flipsnack.com/9FCAA5AD75E/the-community-school-1983.html"]
@@ -2435,6 +2435,37 @@ const patricia179=people.find(p=>p.id==='worcester-patricia')
  add(pat,'Jul 1960','At home in the U.S. Women’s Open','Less than a week after winning the county title, Patricia played the U.S. Women’s Open at her home club, Worcester Country Club. The Telegram photographed her birdie attempt on the 18th green. She shot 86, 87, 92 and 89, finishing at 354.','patGreen179','patScores179','patGlobe179')
  add(pat,'1962–1979','Two names on the Townshend Cup list','Mass Golf lists Mrs. John Gager alongside Florence McClusky in 1962 and Patricia Gager alongside Marie McFadden in 1979. Patricia learned golf at 14 from Walter Cosgrove. Her obituary credits her with 30 club championships and three senior titles.','patFour179','patNotice179')
  add([pat,john,tracy,connie],'1 Apr 2010','The Thoreen sisters and Patricia’s daughters','Patricia died at 80. Her obituary names her daughters Tracy C. Dill and Constance T. Gager and her sisters Cynthia Burke, Christina Rinaldi and Carol Houk. It describes more than 30 years of golf at Holden Hills and her ties to Preservation Worcester and the Worcester Art Museum.','patNotice179','patDates179')
+}
+
+{
+ const yearbook=(name,scan)=>[name,'https://www.ancestry.com/imageviewer/collections/1265/images/'+scan]
+ const hill=(label,n)=>yearbook('Hillcrest High School · 1978, '+label,'sid_447_1978_'+String(n).padStart(4,'0'))
+ const paper=(date,id)=>['The Idaho Statesman · '+date,'https://www.newspapers.com/image/'+id+'/']
+ const session=(year,page,label)=>['Idaho Legislature · '+year+' '+label,'https://legislature.idaho.gov/wp-content/uploads/sessioninfo/'+year+'/standingcommittees/jfacmin.pdf#page='+page]
+ Object.assign(library,{
+  jonesJunior180:yearbook('Hillcrest High School · 1977, Dallas','sid_447_1977_0153'),
+  jonesSenior180:hill('senior portraits',98),
+  jonesOfficers180:hill('band officers, p. 206',210),
+  jonesBand180:hill('band officers’ names, p. 207',211),
+  jonesHalftime180:hill('clarinets and halftime, p. 208',212),
+  jonesNames180:hill('photograph captions, p. 209',213),
+  jonesMed180:yearbook('Southwestern Medical School · 1987, p. 130','i3932654-00133'),
+  jonesPractice180:paper('August 23, 1992, p. 6',916023220),
+  jonesBoise180:paper('August 1, 1993, p. 2',915494882),
+  jonesHonors180:paper('November 12, 2013, Business Insider, p. 7',692080701),
+  jonesAgenda180:session(2013,92,'committee agenda'),
+  jonesBudget180:session(2013,99,'residency funding request'),
+  jonesReturn180:session(2015,54,'committee agenda'),
+  jonesMinutes180:session(2015,57,'committee minutes'),
+  jonesRoster180:['University of Washington · Idaho WWAMI 2015 State Report, pp. 91–92','https://uwsom-web01.s.uw.edu/wp-content/uploads/2019/05/ID-WWAMI-Annual-Statewide-Report.pdf#page=107']
+ })
+ add(385,'1977–1978','Hillcrest High School in Dallas','The family identified Jeralyn in the Hillcrest yearbooks. In 1977 she appears fourth from the left in the top row. The next year, her senior portrait is third from the left in the middle row.','jonesSenior180','jonesJunior180')
+ add(385,'1978','The Panther Band at halftime','Jeralyn served as band secretary, played clarinet and twirled the baton at halftime. The Hillcrest yearbook shows her second from the left with the officers and fourth from the left in the back row of the clarinet section.','jonesHalftime180','jonesNames180','jonesOfficers180','jonesBand180')
+ add(385,'1987','A medical school portrait','Page 130 of the Southwestern Medical School yearbook pairs Jeralyn’s name with her graduation portrait. She earned her medical degree in Dallas that year.','jonesMed180','jonesUW87')
+ add(385,'23 Aug 1992','Opening a practice in Boise','Jeralyn announced her new psychiatry practice in the Sunday Idaho Statesman. Her photograph appeared beside a list of services that included short-term and Jungian psychotherapy.','jonesPractice180','jonesEye87')
+ add([385,375],'1 Aug 1993','What drew them to Boise','A reporter found Jeralyn browsing the environmental magazines at Coffee News Coffee News. She said that shops like this one helped her and Steven choose Boise when they moved from San Francisco in 1992.','jonesBoise180','jonesEye87')
+ add(385,'23 Jan 2013','Making the case for rural training','As program director, Jeralyn spoke to Idaho’s Joint Finance-Appropriations Committee about helping family doctors reach rural communities. The residency requested an additional $10,000, bringing its proposed annual funding to $121,400.','jonesBudget180','jonesAgenda180')
+ add(385,'26 Jan 2015','A return to the Idaho Legislature','Jeralyn returned to report on the residency’s mission, results and funding. The agenda lists Jeralyn Jones, while the minutes print her first name as Jerlyn. The university’s Idaho report also lists her among its Boise clinical faculty.','jonesReturn180','jonesMinutes180','jonesRoster180')
 }
 
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))

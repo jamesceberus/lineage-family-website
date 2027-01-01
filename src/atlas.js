@@ -67,6 +67,10 @@ const atlasRoute=(()=>{
   if(e.refs.includes('sarah92'))return direct(library.sarah92[1],'Sarah’s memorial and family video')
   if(e.title==='Richard in Rifle, Colorado')return direct(library.savinoFamily[1],'Read the 1984 clipping')
   if(e.refs.includes('sekretaPilot86'))return direct(library.sekretaPilot86[1],'99 News · September–October, page 23')
+  if(e.refs.some(k=>/^jones.*180$/.test(k))){
+   const scans=jonesPhotos180.filter(a=>e.refs.includes(a.source))
+   return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
+  }
   if(e.refs.includes('jonesEye87')&&e.date==='1991')return direct(library.jonesEye87[1],'Read how they met')
   if(e.refs.includes('jonesAward87'))return direct(library.jonesAward87[1],'Read the university tribute')
   if(e.refs.includes('sekreta5029'))return direct(library.sekreta5261[1],'Check the 1966 index')
@@ -263,6 +267,7 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    (i===385?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+jonesAlbum180+'">Jeralyn’s Dallas yearbooks and Boise newspaper clippings (PDF)</a></div>':'')+
     ([385,375].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+jones87[0].pdf+'">Jeralyn and Steven’s photographs (PDF)</a></div>':'')+
     (i===432?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+sekreta86[0].pdf+'">Kathleen’s seven USF photographs (PDF)</a></div>':'')+
     (i===41?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+hannah85[0].pdf+'">Hannah’s school photographs and family album (PDF)</a></div>':'')+
