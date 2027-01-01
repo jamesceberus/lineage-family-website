@@ -15,7 +15,7 @@ const branches6=`
 911 Margaret Mary McDonnell 1933-2018|756 Robert Joseph Murphy 1928-2021|755 Robert Joseph Murphy Jr. 1957|753 Margaret Mary Murphy 1958|754 Sheila Ann Murphy 1958|752 James F McDonnell Murphy 1960|751 Charlotte Tommins Murphy 1963|750 Lisa A Murphy 1972
 909 Sean P. McDonnell 1934-1968|739 Sandra Peabody Dixon 1939-2024|12513952177 Sean McDonnell 1963|12513953384 Michela McDonnell 1964|736 Alexandra McDonnell 1966
 1014 Paul Kevin Hennessy CFC 1932-2020
-1130 Mary Veronica Ryan 1921|1215 James William Larson 1920-2007|1522 James Larson 1953|1523 Tiffany Marie Larson 1960
+1130 Mary Veronica Ryan 1922-2020|1215 Godfrey James Larson 1920-2006|1522 James Larson 1953|1523 Tiffany Marie Larson 1960
 1129 Bridget Catherine Ryan 1922-2007|1216 John F. Rynne 1920|402577717012 John Rynne|402577717011 Francis Rynne|1525 Kathleen Rynne
 1131 Theresa Ryan 1926-2024|1214 David Hinkley 1925
 `

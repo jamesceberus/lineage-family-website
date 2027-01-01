@@ -154,7 +154,7 @@ const branches6=`
 911 Margaret Mary McDonnell 1933-2018|756 Robert Joseph Murphy 1928-2021|755 Robert Joseph Murphy Jr. 1957|753 Margaret Mary Murphy 1958|754 Sheila Ann Murphy 1958|752 James F McDonnell Murphy 1960|751 Charlotte Tommins Murphy 1963|750 Lisa A Murphy 1972
 909 Sean P. McDonnell 1934-1968|739 Sandra Peabody Dixon 1939-2024|12513952177 Sean McDonnell 1963|12513953384 Michela McDonnell 1964|736 Alexandra McDonnell 1966
 1014 Paul Kevin Hennessy CFC 1932-2020
-1130 Mary Veronica Ryan 1921|1215 James William Larson 1920-2007|1522 James Larson 1953|1523 Tiffany Marie Larson 1960
+1130 Mary Veronica Ryan 1922-2020|1215 Godfrey James Larson 1920-2006|1522 James Larson 1953|1523 Tiffany Marie Larson 1960
 1129 Bridget Catherine Ryan 1922-2007|1216 John F. Rynne 1920|402577717012 John Rynne|402577717011 Francis Rynne|1525 Kathleen Rynne
 1131 Theresa Ryan 1926-2024|1214 David Hinkley 1925
 `
@@ -699,11 +699,11 @@ function discoveries(){
  // A later partner's shared array must never acquire a previous marriage's children.
  people[rid(921)].children=[]
  const larson=rid(1215)
- Object.assign(people[mary],{d:'21 Jan 2020',living:false,alias:'Mary Ryan Larson'})
- Object.assign(people[larson],{alias:'Godfrey Jim Larson'})
+ Object.assign(people[mary],{b:'29 Aug 1922',bp:'Boston, Massachusetts',d:'21 Jan 2020',dp:'Lexington, Massachusetts',living:false,alias:'Mary Veronica Larson Mary Ryan Larson Mary (Ryan) Larson Mary V. Larson Mary Larson'})
+ Object.assign(people[larson],{name:'Godfrey James Larson',first:'Jim',alias:'Godfrey J. Larson Godfrey Larson Jim Larson James Larson Godfrey Jim Larson',b:'1920',bp:'Boston, Massachusetts',d:'12 Oct 2006',living:false})
  people[mary].children=[rid(1522)]
  people[larson].children=[rid(1522)]
- addPerson('beth','Elizabeth Devine',mary,once,'larson12',[mary])
+ addPerson('beth','Elizabeth Devine',mary,once,'larson12',[mary,larson])
  Object.assign(people[tiff],{name:'Tiffany Purington',alias:'Tiffany Marie Larson',kin:second,parents:[rid(1522)],b:'',line:mary})
  secondCousins.push(tiff);newCousins.push(tiff)
  x.tiff=tiff
@@ -714,10 +714,11 @@ function discoveries(){
   people[i].parents=[parent]
   people[parent].children.push(i)
  }
- replaceStory(mary,'Mary and her family in Burlington','Bill Ryan’s sister Mary worked as assistant town accountant in Burlington for more than 25 years. Her memorial names her husband as Godfrey “Jim” Larson and her children as Elizabeth Devine and James Larson. The imported tree calls her husband James William Larson.','larson12',[mary,larson,x.beth,rid(1522),50])
+ replaceStory(mary,'Mary Ryan Larson of Burlington','Bill Ryan’s older sister Mary married Godfrey James “Jim” Larson in Boston in 1940. They raised two children, Elizabeth and James. Mary spent more than 25 years in Burlington’s accounting office and later worked for Northeastern University. At home she gardened and made ceramics. With Jim she traveled as far as Japan, Thailand, Morocco and Australia.','larson12',[mary,larson,x.beth,rid(1522),50])
+ entries.find(e=>e.title==='Mary Ryan Larson of Burlington').refs.push('maryBride187','maryGroom187','maryTown187')
  note([mary,50,46,45,44,x.beth,rid(1522),...x.larsons],'','Five cousins on the Ryan side','Bill Ryan and Mary Larson were siblings. Bill’s daughter Janis and Mary’s children were first cousins. That makes Mary’s grandchildren Steven, James Mark and Keith Devine, Tiffany Purington and Christa Larson second cousins of Will and Jake. Mary’s notice names the five together. The family confirmed that Elizabeth Devine is the mother of Steven, James Mark and Keith, and James Larson is the father of Tiffany and Christa.','billRyan','larson12')
  note([tiff,mary,rid(1524),rid(1522)],'','Tiffany’s generation','The tree puts Tiffany Marie Larson beside Troy Purington one generation earlier. Mary’s obituary lists Tiffany Purington as a granddaughter. The family confirmed that Tiffany is James Larson’s daughter. Her birth year in the original tree needs verification.',tiff,'larson12')
- note([mary,larson],'?','Two names for Mary’s husband','Mary’s notice uses Godfrey “Jim” Larson. The tree uses James William Larson and gives Mary a birth year inconsistent with her reported age of 97 in January 2020. A marriage record would help resolve both names and dates.','larson12',larson,mary)
+ note([mary,larson],'?','When did the Larsons move to Burlington?','The family obituary puts the wedding and the move in 1951. Both marriage entries give Boston in 1940. The 1950 census puts the family in Wilmington, and a 1953 wedding report still describes Bill’s best man, Godfrey J. Larson Jr., as a Wilmington resident. The date of the move remains open.','larson12','maryBride187','maryGroom187','maryHome187','maryWedding187')
  Object.assign(people[terri],{name:'Theresa Genevieve Ryan',alias:'Terri Reed Hinckley Hinkley',b:'03 Sep 1929',d:'05 Sep 2024',living:false})
  Object.assign(people[rid(1214)],{name:'David Hinckley',alias:'David Hinkley',living:false})
  addPerson('reed','Crawford Reed',terri,'First husband','reed12')
@@ -1186,7 +1187,7 @@ const otherNames20={
  115:['Genevieve Bissell','Genevieve McDonnell Bissell'],117:['Ginny Enstad','Genevieve Enstad'],
  126:['Sheila Cooley','Sheila Collins','Sheila McDonnell Collins'],128:['Mary Murnane','Mary McDonnell Murnane'],
  134:['Margie Murphy','Margaret Murphy','Margaret McDonnell Murphy'],
- 148:['Mary Larson','Mary Ryan Larson'],157:['Theresa Reed','Theresa Reed-Hinckley'],
+ 148:['Mary Larson','Mary Ryan Larson','Mary V. Larson','Mary Veronica Larson','Mary (Ryan) Larson'],149:['Godfrey J. Larson','Jim Larson','James Larson'],157:['Theresa Reed','Theresa Reed-Hinckley'],
  290:['Catherine McQuail','Catherine Murray McQuail'],292:['Julia Cuddihy','Julia Murray Cuddihy'],
  307:['Jeanne Vanderbilt','Jeanne Murray Vanderbilt'],324:['Charlotte Niarchos','Charlotte Ford Niarchos'],
  377:['Darby Brown','Darby Fox','Darby C. Brown','Darby C Brown','Darby Brown Fox'],415:['Norma Serratto Landucci'],418:['Lauren Serratto','Lauren Luttig'],411:['Rose Serratto Cronan'],412:['Anne Serratto Ward']
@@ -4302,6 +4303,39 @@ add(155,'1967','The baseball co-captain in Room 119','His classmates compared Fr
 add(155,'1970 and 1972','Two U.S. Navy listings','Boston recorded Francis J. as “U S N” in January 1970 and again in January 1972. His previous address on the first roll matches his senior entry. His father John Francis appears on the next line as a policeman. The 1974–75 directory repeats the Navy listing even though the 1973 wedding notices report postal work. These records leave his service dates, rank and assignments open.','fran70186','fran72186')
 add([155,rynne124.deborah],'9 Jun 1973','Fran and Deborah marry in Canton','Deborah J. Donovan and Francis J. Rynne married at St. Gerard Majella Church. The officiant, the Rev. Paul Rynne, was likely Fran’s uncle. After a reception in Randolph and a trip to Bermuda, they settled in Canton. The Ledger names both English High and Newman Preparatory School. Both notices say Fran worked for the U.S. Post Office.','franLedger186','franGlobe186','johnPage151')
 
+Object.assign(library,{
+ maryBirth187:["Massachusetts birth index · Boston, 1922","https://www.ancestry.com/search/collections/3928/records/4433460"],
+ maryJim187:["Massachusetts birth index · Boston, 1920","https://www.ancestry.com/search/collections/3928/records/800794"],
+ maryRyan187:["1930 census · Boston, Ward 8, sheet 3A","https://www.ancestry.com/search/collections/6224/records/20384505"],
+ maryBride187:["Massachusetts marriage index · Ryan, 1940","https://www.ancestry.com/imageviewer/collections/2966/images/41263_2421406273_0206-00405"],
+ maryGroom187:["Massachusetts marriage index · Larson, 1940","https://www.ancestry.com/imageviewer/collections/2966/images/41263_2421406273_0203-00138"],
+ mary43187:["Boston list of residents · 1943","https://www.ancestry.com/search/collections/62752/records/11675512"],
+ mary44187:["Boston list of residents · 1944","https://www.ancestry.com/search/collections/62752/records/12215479"],
+ mary46187:["Boston list of residents · 1946","https://www.ancestry.com/search/collections/62752/records/13600859"],
+ maryHome187:["1950 census · Wilmington, sheet 10","https://www.ancestry.com/search/collections/62308/records/158938600"],
+ maryWedding187:["The Patriot Ledger · November 11, 1953, p. 10","https://www.newspapers.com/image/1344800622/"],
+ maryAudit187:["Burlington town report · 1973–74, p. 130","https://archive.org/details/annualreportofto1973burl/page/n275/mode/1up"],
+ maryFather187:["The Boston Globe · November 23, 1979, p. 48","https://www.newspapers.com/image/436849639/"],
+ maryMother187:["The Boston Globe · March 9, 1980, p. 59","https://www.newspapers.com/image/428215681/"],
+ maryTown187:["Burlington annual report · 2020, p. 8","https://www.burlington.org/Archive/ViewFile/Item/400#page=9"],
+ maryJimOb187:["The Boston Globe · October 13, 2006, p. 58","https://www.newspapers.com/image/443750931/"],
+ marySister187:["The Boston Globe · July 10, 2007, p. C7","https://www.newspapers.com/image/443880737/"],
+ maryOb187:["The Boston Globe · January 23, 2020, p. C7","https://www.newspapers.com/image/631270763/"]
+})
+add([148,149],'1920–1922','Two Boston birth entries','The Boston indexes give the names Godfrey James Larson in 1920 and Mary Veronica Ryan in 1922. Mary’s family recorded her birthday as August 29.','maryBirth187','maryJim187','larson12')
+add([148,52,53,152,50,157],'1930','Mary and her three younger siblings','Mary was seven when the census taker came to the Ryans’ home in Boston. Katharine, William and Teresa follow her on the page. Their father appears as Neal J. The four children and their parents’ birthplaces identify this as Cornelius and Catherine Ryan’s household.','maryRyan187','kayA121','kayB121')
+add([148,149],'1940','Mary Ryan marries Godfrey J. Larson','Both Massachusetts index entries point to the same Boston marriage record in 1940, volume 10, page 211. The indexes give the year only. That April, Mary had reported being single and working 48 hours in the previous week as a restaurant waitress.','maryBride187','maryGroom187','kayB121')
+add([148,149],'1943–1946','The electrician on Harrison Avenue','The 1943 list pairs Godfrey J. Larson, 23, with Mary, 20. A year later the same address has James, 24, and Mary, 21. Both entries describe him as an electrician. In 1946 the couple appear on Washington Street, where Godfrey worked as a chauffeur.','mary43187','mary44187','mary46187')
+add([148,149,343],'1950','A family of three in Wilmington','The census lists Godfrey and Mary Larson with their nine-year-old daughter Elizabeth. Godfrey drove a truck for a department store. The transcription gives Mary the middle initial T. The handwriting is unclear, and the ages and family names agree with the Larsons.','maryHome187','maryJimOb187')
+add([148,149,50,51],'11 Nov 1953','Bill Ryan’s best man','Bill married Eleanor McGuire at St. Ann’s Church in Wollaston. The Patriot Ledger names Godfrey J. Larson Jr. of Wilmington as best man. The name and town match Mary’s husband, Bill’s brother-in-law. The paper adds “Jr.” and does not name Mary.','maryWedding187','globeWedding129')
+add(148,'1974','A difficult audit at town hall','Burlington’s town accountant thanked Mrs. Larson and two colleagues for helping the office through an audit and an 18-month reporting period. Mary worked in that office during those years. The missing first name leaves the identification open.','maryAudit187','maryTown187','larson12')
+add([148,149],'23 Nov 1979','The name Jim used in Burlington','The Globe notice for Godfrey G. Larson calls his son Godfrey J. (Jim) Larson of Burlington. It connects the given name in the marriage index with the nickname Mary’s family used.','maryFather187')
+add([148,53,52,50,152,157],'9 Mar 1980','A daughter in Burlington','When Mary C. (Penney) Ryan died in Burlington, her Globe notice named her daughter Mrs. Mary V. Larson of Burlington alongside Kathleen, William and Theresa.','maryMother187')
+add(148,'1988','From town hall to Northeastern','Burlington recorded Mary’s retirement as assistant town accountant in 1988. After more than 25 years with the town, she worked part time for another decade in Northeastern University’s audiovisual department at Burlington High School.','maryTown187','larson12')
+add([148,149,343,150],'12 Oct 2006','Remembering Jim Larson','Jim’s Globe notice identifies his wife as Mary V. (Ryan) and their children as Elizabeth Devine and James Larson. It also records his retirement from Local 25. The family arranged a funeral Mass at St. Margaret’s in Burlington.','maryJimOb187')
+add([148,152],'10 Jul 2007','Mary in her sister’s obituary','Kathleen Rynne’s Globe notice places the three surviving Ryan siblings in Burlington, Osterville and Quincy. It names Mary first among them.','marySister187')
+add([148,149,343,150],'21 Jan 2020','Mary’s life and family','Mary died in Lexington at 97. Her family remembered her travels with Jim, her garden and the time she spent with her five grandchildren. The Globe notice names their children and Mary’s siblings, and gives Chestnut Hill Cemetery in Burlington as her burial place.','maryOb187','larson12')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
@@ -6183,6 +6217,33 @@ for(const a of franWedding186)a.related=[155]
 franWedding186[0].faceBox=[18,52,233,286,1626]
 franWedding186[1].faceBox=[25,38,236,295,856]
 
+const maryDir187='photos/research/mary-larson/',maryAlbum187=maryDir187+'Mary-Veronica-Ryan-Larson.pdf'
+const maryPhotos187=[
+ ["Mary.jpg","maryBirth187","Mary Veronica Ryan’s birth index","Massachusetts birth index · Boston, 1922","In the corrections and additions, follow the repeated given name Mary down to Veronica. The entry points to volume 220, page 26.",2,[148]],
+ ["Jim.jpg","maryJim187","Jim’s full name at birth","Massachusetts birth index · Boston, 1920","Godfrey James Larson appears in the Boston index for 1920, volume 1, page 14.",1,[149]],
+ ["1930.jpg","maryRyan187","Four Ryan children in Boston","1930 census · Boston, Ward 8, sheet 3A","Lines 41–46 list Neal J. and Catherine with Mary, Katharine B., William J. and Teresa. Mary is seven on line 43.",2,[52,53,148,152,50,157]],
+ ["Bride.jpg","maryBride187","Mary Ryan’s marriage entry","Massachusetts marriage index · Ryan, 1940","Near the bottom of the page, Mary follows Martin. Her Boston entry gives 1940, volume 10, page 211.",1,[148]],
+ ["Groom.jpg","maryGroom187","Godfrey J. Larson’s marriage entry","Massachusetts marriage index · Larson, 1940","Look below Gladys Gertrude for Godfrey J. The Boston year, volume and page agree with Mary Ryan’s entry.",1,[149]],
+ ["43.jpg","mary43187","The Larsons in 1943","Boston list of residents · 1943","Godfrey J. Larson, an electrician, and Mary appear together on Harrison Avenue.",3,[148,149]],
+ ["44.jpg","mary44187","The Larsons in 1944","Boston list of residents · 1944","The electrician at the same address appears as James. He and Mary are each one year older.",3,[148,149]],
+ ["46.jpg","mary46187","The Larsons in 1946","Boston list of residents · 1946","Godfrey and Mary now appear on Washington Street. The city lists his occupation as chauffeur.",3,[148,149]],
+ ["Census.jpg","maryHome187","Elizabeth with her parents","1950 census · Wilmington, sheet 10","Lines 18–20 show Godfrey, 30, Mary, 27, and Elizabeth, nine. The index reads Mary T., but the handwritten initial is unclear.",3,[148,149,343]],
+ ["wedding53.png","maryWedding187","Bill and Eleanor’s wedding","The Patriot Ledger · November 11, 1953, p. 10","The report names Godfrey J. Larson Jr. of Wilmington as best man. The name, town and family connection point to Jim. Mary is absent from the text. The original column is split in two here.",7,[50,51]],
+ ["report.jpg","maryAudit187","A thank-you from the town accountant","Burlington town report · 1973–74, p. 130","Patrick J. Mullin thanks Mrs. Larson and two colleagues. The dates and office fit Mary, but Mullin gives no first name.",4,[]],
+ ["father79.png","maryFather187","Godfrey and Jim in one notice","The Boston Globe · November 23, 1979, p. 48","The notice for Godfrey G. Larson identifies his son as Godfrey J. (Jim) Larson of Burlington.",7,[149]],
+ ["mother80.png","maryMother187","Mary’s mother, Mary C. Ryan","The Boston Globe · March 9, 1980, p. 59","The notice for Mary C. (Penney) Ryan names her daughter Mrs. Mary V. Larson of Burlington and the other three Ryan children.",6,[53,52,148,152,50,157]],
+ ["mem.png","maryTown187","Burlington remembers Mary","Burlington annual report · 2020, p. 8","Mary’s line at the foot of this excerpt gives her date of death, her position as assistant town accountant and her retirement year, 1988.",4,[148]],
+ ["jimob.png","maryJimOb187","Jim’s Globe obituary","The Boston Globe · October 13, 2006, p. 58","Jim’s notice names Mary V. (Ryan), Elizabeth Devine and James Larson. The last line records his membership in Local 25.",5,[149,148,343,150]],
+ ["sister07.png","marySister187","Mary in Kathleen’s notice","The Boston Globe · July 10, 2007, p. C7","Kathleen (Ryan) Rynne’s notice names her sisters Mary Larson of Burlington and Theresa Hinckley of Osterville and her brother William Ryan of Quincy.",6,[152,148,157,50,153,155]],
+ ["maryob.png","maryOb187","Mary’s Globe obituary","The Boston Globe · January 23, 2020, p. C7","Mary’s notice names her husband Jim, their children and grandchildren, and all three of her siblings. It gives Chestnut Hill Cemetery in Burlington as her burial place.",5,[148,149,343,150,50,157,152]]
+].map(([file,source,title,when,caption,page,ids])=>{
+ const a={id:148,also:[],key:album.length,source,title,when,caption,contextOnly:true,related:ids.filter(i=>i!==148),file:maryDir187+file,pdf:maryAlbum187+'#page='+page}
+ if(ids.length)a.namedInRecord=ids
+ if(source==='maryWedding187')a.related.push(149)
+ album.push(a)
+ return a
+})
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -7254,6 +7315,10 @@ const atlasRoute=(()=>{
   if(e.refs.includes('sarah92'))return direct(library.sarah92[1],'Sarah’s memorial and family video')
   if(e.title==='Richard in Rifle, Colorado')return direct(library.savinoFamily[1],'Read the 1984 clipping')
   if(e.refs.includes('sekretaPilot86'))return direct(library.sekretaPilot86[1],'99 News · September–October, page 23')
+  if(e.refs.some(k=>/^mary.*187$/.test(k))){
+   const scans=maryPhotos187.filter(a=>e.refs.includes(a.source))
+   return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
+  }
   if(e.refs.some(k=>/^fran.*186$/.test(k))){
    const scans=[...franPhotos186,...franWedding186].filter(a=>e.refs.includes(a.source))
    return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
@@ -7475,6 +7540,7 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    ([148,149].includes(i)?'<div class="tagRelated"><h3>Mary’s album</h3>'+direct(maryAlbum187,'The Ryans and Larsons (PDF)')+'</div>':'')+
     ([155,rynne124.deborah].includes(i)?'<div class="tagRelated"><h3>Fran’s album</h3>'+direct(franAlbum186,'From English High to Canton (PDF)')+'</div>':'')+
     (i===12?'<div class="tagRelated"><h3>Alice’s album</h3>'+direct(aliceAlbum185,'Highland, Port Jervis and Manhattan (PDF)')+'</div>':'')+
     (i===390?'<div class="tagRelated"><h3>Reverie’s album</h3>'+direct(reviAlbum183,'Boise, Wesleyan and Utah (PDF)')+'</div>':'')+

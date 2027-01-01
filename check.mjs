@@ -77,6 +77,9 @@ if(portraits[155].key!==franPhotos186[0].key || franPhotos186.length!==13 ||
  !franPhotos186.every((a,i)=>i<6?yearbookPhotos.has(a)&&photoPeople(a).join()==='155'&&a.faceBox:relatedPhotos(155).includes(a)&&!photoPeople(a).length) ||
  !franWedding186.every(a=>photoPeople(a).join()===String(rynne124.deborah)&&relatedPhotos(155).includes(a)) ||
  ![...franPhotos186,...franWedding186].every(a=>library[a.source]?.[1]?.startsWith('https://')&&factsFor(155).some(e=>e.refs.includes(a.source))))throw Error('Francis Rynne records and portraits')
+if(people[148].b!=='29 Aug 1922'||people[149].name!=='Godfrey James Larson'||familyIndex.beth!==343||
+ ![148,149].every(i=>[150,343].every(child=>people[i].children.includes(child)&&people[child].parents.includes(i)))||
+ maryPhotos187.length!==17||!maryPhotos187.every(a=>!photoPeople(a).length&&library[a.source]?.[1]?.startsWith('https://')&&factsFor(148).some(e=>e.refs.includes(a.source))))throw Error('Mary Ryan Larson family and records')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})

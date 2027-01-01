@@ -1840,6 +1840,33 @@ for(const a of franWedding186)a.related=[155]
 franWedding186[0].faceBox=[18,52,233,286,1626]
 franWedding186[1].faceBox=[25,38,236,295,856]
 
+const maryDir187='photos/research/mary-larson/',maryAlbum187=maryDir187+'Mary-Veronica-Ryan-Larson.pdf'
+const maryPhotos187=[
+ ["Mary.jpg","maryBirth187","Mary Veronica Ryan’s birth index","Massachusetts birth index · Boston, 1922","In the corrections and additions, follow the repeated given name Mary down to Veronica. The entry points to volume 220, page 26.",2,[148]],
+ ["Jim.jpg","maryJim187","Jim’s full name at birth","Massachusetts birth index · Boston, 1920","Godfrey James Larson appears in the Boston index for 1920, volume 1, page 14.",1,[149]],
+ ["1930.jpg","maryRyan187","Four Ryan children in Boston","1930 census · Boston, Ward 8, sheet 3A","Lines 41–46 list Neal J. and Catherine with Mary, Katharine B., William J. and Teresa. Mary is seven on line 43.",2,[52,53,148,152,50,157]],
+ ["Bride.jpg","maryBride187","Mary Ryan’s marriage entry","Massachusetts marriage index · Ryan, 1940","Near the bottom of the page, Mary follows Martin. Her Boston entry gives 1940, volume 10, page 211.",1,[148]],
+ ["Groom.jpg","maryGroom187","Godfrey J. Larson’s marriage entry","Massachusetts marriage index · Larson, 1940","Look below Gladys Gertrude for Godfrey J. The Boston year, volume and page agree with Mary Ryan’s entry.",1,[149]],
+ ["43.jpg","mary43187","The Larsons in 1943","Boston list of residents · 1943","Godfrey J. Larson, an electrician, and Mary appear together on Harrison Avenue.",3,[148,149]],
+ ["44.jpg","mary44187","The Larsons in 1944","Boston list of residents · 1944","The electrician at the same address appears as James. He and Mary are each one year older.",3,[148,149]],
+ ["46.jpg","mary46187","The Larsons in 1946","Boston list of residents · 1946","Godfrey and Mary now appear on Washington Street. The city lists his occupation as chauffeur.",3,[148,149]],
+ ["Census.jpg","maryHome187","Elizabeth with her parents","1950 census · Wilmington, sheet 10","Lines 18–20 show Godfrey, 30, Mary, 27, and Elizabeth, nine. The index reads Mary T., but the handwritten initial is unclear.",3,[148,149,343]],
+ ["wedding53.png","maryWedding187","Bill and Eleanor’s wedding","The Patriot Ledger · November 11, 1953, p. 10","The report names Godfrey J. Larson Jr. of Wilmington as best man. The name, town and family connection point to Jim. Mary is absent from the text. The original column is split in two here.",7,[50,51]],
+ ["report.jpg","maryAudit187","A thank-you from the town accountant","Burlington town report · 1973–74, p. 130","Patrick J. Mullin thanks Mrs. Larson and two colleagues. The dates and office fit Mary, but Mullin gives no first name.",4,[]],
+ ["father79.png","maryFather187","Godfrey and Jim in one notice","The Boston Globe · November 23, 1979, p. 48","The notice for Godfrey G. Larson identifies his son as Godfrey J. (Jim) Larson of Burlington.",7,[149]],
+ ["mother80.png","maryMother187","Mary’s mother, Mary C. Ryan","The Boston Globe · March 9, 1980, p. 59","The notice for Mary C. (Penney) Ryan names her daughter Mrs. Mary V. Larson of Burlington and the other three Ryan children.",6,[53,52,148,152,50,157]],
+ ["mem.png","maryTown187","Burlington remembers Mary","Burlington annual report · 2020, p. 8","Mary’s line at the foot of this excerpt gives her date of death, her position as assistant town accountant and her retirement year, 1988.",4,[148]],
+ ["jimob.png","maryJimOb187","Jim’s Globe obituary","The Boston Globe · October 13, 2006, p. 58","Jim’s notice names Mary V. (Ryan), Elizabeth Devine and James Larson. The last line records his membership in Local 25.",5,[149,148,343,150]],
+ ["sister07.png","marySister187","Mary in Kathleen’s notice","The Boston Globe · July 10, 2007, p. C7","Kathleen (Ryan) Rynne’s notice names her sisters Mary Larson of Burlington and Theresa Hinckley of Osterville and her brother William Ryan of Quincy.",6,[152,148,157,50,153,155]],
+ ["maryob.png","maryOb187","Mary’s Globe obituary","The Boston Globe · January 23, 2020, p. C7","Mary’s notice names her husband Jim, their children and grandchildren, and all three of her siblings. It gives Chestnut Hill Cemetery in Burlington as her burial place.",5,[148,149,343,150,50,157,152]]
+].map(([file,source,title,when,caption,page,ids])=>{
+ const a={id:148,also:[],key:album.length,source,title,when,caption,contextOnly:true,related:ids.filter(i=>i!==148),file:maryDir187+file,pdf:maryAlbum187+'#page='+page}
+ if(ids.length)a.namedInRecord=ids
+ if(source==='maryWedding187')a.related.push(149)
+ album.push(a)
+ return a
+})
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

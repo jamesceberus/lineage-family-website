@@ -2623,6 +2623,39 @@ add(155,'1967','The baseball co-captain in Room 119','His classmates compared Fr
 add(155,'1970 and 1972','Two U.S. Navy listings','Boston recorded Francis J. as “U S N” in January 1970 and again in January 1972. His previous address on the first roll matches his senior entry. His father John Francis appears on the next line as a policeman. The 1974–75 directory repeats the Navy listing even though the 1973 wedding notices report postal work. These records leave his service dates, rank and assignments open.','fran70186','fran72186')
 add([155,rynne124.deborah],'9 Jun 1973','Fran and Deborah marry in Canton','Deborah J. Donovan and Francis J. Rynne married at St. Gerard Majella Church. The officiant, the Rev. Paul Rynne, was likely Fran’s uncle. After a reception in Randolph and a trip to Bermuda, they settled in Canton. The Ledger names both English High and Newman Preparatory School. Both notices say Fran worked for the U.S. Post Office.','franLedger186','franGlobe186','johnPage151')
 
+Object.assign(library,{
+ maryBirth187:["Massachusetts birth index · Boston, 1922","https://www.ancestry.com/search/collections/3928/records/4433460"],
+ maryJim187:["Massachusetts birth index · Boston, 1920","https://www.ancestry.com/search/collections/3928/records/800794"],
+ maryRyan187:["1930 census · Boston, Ward 8, sheet 3A","https://www.ancestry.com/search/collections/6224/records/20384505"],
+ maryBride187:["Massachusetts marriage index · Ryan, 1940","https://www.ancestry.com/imageviewer/collections/2966/images/41263_2421406273_0206-00405"],
+ maryGroom187:["Massachusetts marriage index · Larson, 1940","https://www.ancestry.com/imageviewer/collections/2966/images/41263_2421406273_0203-00138"],
+ mary43187:["Boston list of residents · 1943","https://www.ancestry.com/search/collections/62752/records/11675512"],
+ mary44187:["Boston list of residents · 1944","https://www.ancestry.com/search/collections/62752/records/12215479"],
+ mary46187:["Boston list of residents · 1946","https://www.ancestry.com/search/collections/62752/records/13600859"],
+ maryHome187:["1950 census · Wilmington, sheet 10","https://www.ancestry.com/search/collections/62308/records/158938600"],
+ maryWedding187:["The Patriot Ledger · November 11, 1953, p. 10","https://www.newspapers.com/image/1344800622/"],
+ maryAudit187:["Burlington town report · 1973–74, p. 130","https://archive.org/details/annualreportofto1973burl/page/n275/mode/1up"],
+ maryFather187:["The Boston Globe · November 23, 1979, p. 48","https://www.newspapers.com/image/436849639/"],
+ maryMother187:["The Boston Globe · March 9, 1980, p. 59","https://www.newspapers.com/image/428215681/"],
+ maryTown187:["Burlington annual report · 2020, p. 8","https://www.burlington.org/Archive/ViewFile/Item/400#page=9"],
+ maryJimOb187:["The Boston Globe · October 13, 2006, p. 58","https://www.newspapers.com/image/443750931/"],
+ marySister187:["The Boston Globe · July 10, 2007, p. C7","https://www.newspapers.com/image/443880737/"],
+ maryOb187:["The Boston Globe · January 23, 2020, p. C7","https://www.newspapers.com/image/631270763/"]
+})
+add([148,149],'1920–1922','Two Boston birth entries','The Boston indexes give the names Godfrey James Larson in 1920 and Mary Veronica Ryan in 1922. Mary’s family recorded her birthday as August 29.','maryBirth187','maryJim187','larson12')
+add([148,52,53,152,50,157],'1930','Mary and her three younger siblings','Mary was seven when the census taker came to the Ryans’ home in Boston. Katharine, William and Teresa follow her on the page. Their father appears as Neal J. The four children and their parents’ birthplaces identify this as Cornelius and Catherine Ryan’s household.','maryRyan187','kayA121','kayB121')
+add([148,149],'1940','Mary Ryan marries Godfrey J. Larson','Both Massachusetts index entries point to the same Boston marriage record in 1940, volume 10, page 211. The indexes give the year only. That April, Mary had reported being single and working 48 hours in the previous week as a restaurant waitress.','maryBride187','maryGroom187','kayB121')
+add([148,149],'1943–1946','The electrician on Harrison Avenue','The 1943 list pairs Godfrey J. Larson, 23, with Mary, 20. A year later the same address has James, 24, and Mary, 21. Both entries describe him as an electrician. In 1946 the couple appear on Washington Street, where Godfrey worked as a chauffeur.','mary43187','mary44187','mary46187')
+add([148,149,343],'1950','A family of three in Wilmington','The census lists Godfrey and Mary Larson with their nine-year-old daughter Elizabeth. Godfrey drove a truck for a department store. The transcription gives Mary the middle initial T. The handwriting is unclear, and the ages and family names agree with the Larsons.','maryHome187','maryJimOb187')
+add([148,149,50,51],'11 Nov 1953','Bill Ryan’s best man','Bill married Eleanor McGuire at St. Ann’s Church in Wollaston. The Patriot Ledger names Godfrey J. Larson Jr. of Wilmington as best man. The name and town match Mary’s husband, Bill’s brother-in-law. The paper adds “Jr.” and does not name Mary.','maryWedding187','globeWedding129')
+add(148,'1974','A difficult audit at town hall','Burlington’s town accountant thanked Mrs. Larson and two colleagues for helping the office through an audit and an 18-month reporting period. Mary worked in that office during those years. The missing first name leaves the identification open.','maryAudit187','maryTown187','larson12')
+add([148,149],'23 Nov 1979','The name Jim used in Burlington','The Globe notice for Godfrey G. Larson calls his son Godfrey J. (Jim) Larson of Burlington. It connects the given name in the marriage index with the nickname Mary’s family used.','maryFather187')
+add([148,53,52,50,152,157],'9 Mar 1980','A daughter in Burlington','When Mary C. (Penney) Ryan died in Burlington, her Globe notice named her daughter Mrs. Mary V. Larson of Burlington alongside Kathleen, William and Theresa.','maryMother187')
+add(148,'1988','From town hall to Northeastern','Burlington recorded Mary’s retirement as assistant town accountant in 1988. After more than 25 years with the town, she worked part time for another decade in Northeastern University’s audiovisual department at Burlington High School.','maryTown187','larson12')
+add([148,149,343,150],'12 Oct 2006','Remembering Jim Larson','Jim’s Globe notice identifies his wife as Mary V. (Ryan) and their children as Elizabeth Devine and James Larson. It also records his retirement from Local 25. The family arranged a funeral Mass at St. Margaret’s in Burlington.','maryJimOb187')
+add([148,152],'10 Jul 2007','Mary in her sister’s obituary','Kathleen Rynne’s Globe notice places the three surviving Ryan siblings in Burlington, Osterville and Quincy. It names Mary first among them.','marySister187')
+add([148,149,343,150],'21 Jan 2020','Mary’s life and family','Mary died in Lexington at 97. Her family remembered her travels with Jim, her garden and the time she spent with her five grandchildren. The Globe notice names their children and Mary’s siblings, and gives Chestnut Hill Cemetery in Burlington as her burial place.','maryOb187','larson12')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')

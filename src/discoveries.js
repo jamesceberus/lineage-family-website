@@ -49,11 +49,11 @@ function discoveries(){
  // A later partner's shared array must never acquire a previous marriage's children.
  people[rid(921)].children=[]
  const larson=rid(1215)
- Object.assign(people[mary],{d:'21 Jan 2020',living:false,alias:'Mary Ryan Larson'})
- Object.assign(people[larson],{alias:'Godfrey Jim Larson'})
+ Object.assign(people[mary],{b:'29 Aug 1922',bp:'Boston, Massachusetts',d:'21 Jan 2020',dp:'Lexington, Massachusetts',living:false,alias:'Mary Veronica Larson Mary Ryan Larson Mary (Ryan) Larson Mary V. Larson Mary Larson'})
+ Object.assign(people[larson],{name:'Godfrey James Larson',first:'Jim',alias:'Godfrey J. Larson Godfrey Larson Jim Larson James Larson Godfrey Jim Larson',b:'1920',bp:'Boston, Massachusetts',d:'12 Oct 2006',living:false})
  people[mary].children=[rid(1522)]
  people[larson].children=[rid(1522)]
- addPerson('beth','Elizabeth Devine',mary,once,'larson12',[mary])
+ addPerson('beth','Elizabeth Devine',mary,once,'larson12',[mary,larson])
  Object.assign(people[tiff],{name:'Tiffany Purington',alias:'Tiffany Marie Larson',kin:second,parents:[rid(1522)],b:'',line:mary})
  secondCousins.push(tiff);newCousins.push(tiff)
  x.tiff=tiff
@@ -64,10 +64,11 @@ function discoveries(){
   people[i].parents=[parent]
   people[parent].children.push(i)
  }
- replaceStory(mary,'Mary and her family in Burlington','Bill Ryan’s sister Mary worked as assistant town accountant in Burlington for more than 25 years. Her memorial names her husband as Godfrey “Jim” Larson and her children as Elizabeth Devine and James Larson. The imported tree calls her husband James William Larson.','larson12',[mary,larson,x.beth,rid(1522),50])
+ replaceStory(mary,'Mary Ryan Larson of Burlington','Bill Ryan’s older sister Mary married Godfrey James “Jim” Larson in Boston in 1940. They raised two children, Elizabeth and James. Mary spent more than 25 years in Burlington’s accounting office and later worked for Northeastern University. At home she gardened and made ceramics. With Jim she traveled as far as Japan, Thailand, Morocco and Australia.','larson12',[mary,larson,x.beth,rid(1522),50])
+ entries.find(e=>e.title==='Mary Ryan Larson of Burlington').refs.push('maryBride187','maryGroom187','maryTown187')
  note([mary,50,46,45,44,x.beth,rid(1522),...x.larsons],'','Five cousins on the Ryan side','Bill Ryan and Mary Larson were siblings. Bill’s daughter Janis and Mary’s children were first cousins. That makes Mary’s grandchildren Steven, James Mark and Keith Devine, Tiffany Purington and Christa Larson second cousins of Will and Jake. Mary’s notice names the five together. The family confirmed that Elizabeth Devine is the mother of Steven, James Mark and Keith, and James Larson is the father of Tiffany and Christa.','billRyan','larson12')
  note([tiff,mary,rid(1524),rid(1522)],'','Tiffany’s generation','The tree puts Tiffany Marie Larson beside Troy Purington one generation earlier. Mary’s obituary lists Tiffany Purington as a granddaughter. The family confirmed that Tiffany is James Larson’s daughter. Her birth year in the original tree needs verification.',tiff,'larson12')
- note([mary,larson],'?','Two names for Mary’s husband','Mary’s notice uses Godfrey “Jim” Larson. The tree uses James William Larson and gives Mary a birth year inconsistent with her reported age of 97 in January 2020. A marriage record would help resolve both names and dates.','larson12',larson,mary)
+ note([mary,larson],'?','When did the Larsons move to Burlington?','The family obituary puts the wedding and the move in 1951. Both marriage entries give Boston in 1940. The 1950 census puts the family in Wilmington, and a 1953 wedding report still describes Bill’s best man, Godfrey J. Larson Jr., as a Wilmington resident. The date of the move remains open.','larson12','maryBride187','maryGroom187','maryHome187','maryWedding187')
  Object.assign(people[terri],{name:'Theresa Genevieve Ryan',alias:'Terri Reed Hinckley Hinkley',b:'03 Sep 1929',d:'05 Sep 2024',living:false})
  Object.assign(people[rid(1214)],{name:'David Hinckley',alias:'David Hinkley',living:false})
  addPerson('reed','Crawford Reed',terri,'First husband','reed12')
@@ -536,7 +537,7 @@ const otherNames20={
  115:['Genevieve Bissell','Genevieve McDonnell Bissell'],117:['Ginny Enstad','Genevieve Enstad'],
  126:['Sheila Cooley','Sheila Collins','Sheila McDonnell Collins'],128:['Mary Murnane','Mary McDonnell Murnane'],
  134:['Margie Murphy','Margaret Murphy','Margaret McDonnell Murphy'],
- 148:['Mary Larson','Mary Ryan Larson'],157:['Theresa Reed','Theresa Reed-Hinckley'],
+ 148:['Mary Larson','Mary Ryan Larson','Mary V. Larson','Mary Veronica Larson','Mary (Ryan) Larson'],149:['Godfrey J. Larson','Jim Larson','James Larson'],157:['Theresa Reed','Theresa Reed-Hinckley'],
  290:['Catherine McQuail','Catherine Murray McQuail'],292:['Julia Cuddihy','Julia Murray Cuddihy'],
  307:['Jeanne Vanderbilt','Jeanne Murray Vanderbilt'],324:['Charlotte Niarchos','Charlotte Ford Niarchos'],
  377:['Darby Brown','Darby Fox','Darby C. Brown','Darby C Brown','Darby Brown Fox'],415:['Norma Serratto Landucci'],418:['Lauren Serratto','Lauren Luttig'],411:['Rose Serratto Cronan'],412:['Anne Serratto Ward']
