@@ -1621,6 +1621,18 @@ const jrService175=(()=>{
  return {scans,pdf}
 })()
 
+const elaineRoadshow176=[
+ ['05_13','roadBridge176','An hour to reach the Bay Bridge','5 Feb 2016 · Page 13','Elaine Hennessy of Walnut Creek describes the drive home during Super Bowl week. The portrait is columnist Gary Richards. The exchange continues on page 18.'],
+ ['05_18','roadMore176','The Bay Bridge bus lane','5 Feb 2016 · Page 18','In the first two columns, Elaine Hennessy asks about a bus lane and a different way to reach the bridge.'],
+ ['10_13','roadTunnel176','At the Caldecott Tunnel','10 Feb 2016 · Page 13','A reader signing as Elaine Hennessy of Walnut Creek asks whom to call after seeing a driver change several lanes at once.']
+].map(([file,source,title,when,description])=>{
+ const a={id:47,also:[],key:album.length,contextOnly:true,source,title,when,
+  file:'photos/research/elaine-roadshow/Oakland_Tribune_2016_02_'+file+'.jpg',
+  caption:description+' The reader’s name and city match a family notice from 2010. The identification is likely.'}
+ album.push(a)
+ return a
+})
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

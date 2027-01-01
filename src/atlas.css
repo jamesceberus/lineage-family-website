@@ -398,3 +398,8 @@ svg.afan{width:100%;height:100%;overflow:visible}
 .jrService175 .tagGrid:first-of-type .tagTile:last-child{grid-column:1/-1;aspect-ratio:1.92}
 .jrService175 .tagGrid:last-of-type .tagTile{aspect-ratio:3/4}
 .jrService175 .alink{display:inline-block;margin:8px 0}
+
+.roadClips176{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:12px}
+.roadClips176 button{min-width:0}
+.roadClips176 img{height:145px;object-fit:cover;object-position:top}
+.tagTile img[src*="/elaine-roadshow/"]{object-position:top}

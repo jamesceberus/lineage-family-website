@@ -37,6 +37,10 @@ if (johnWar174.length!==27 || new Set(johnWar174.map(a=>library[a.source][1])).s
 if (jrService175.scans.length!==5||!jrService175.scans.every((a,i)=>relatedPhotos(0).includes(a)&&!photoPeople(a).length&&library[a.source][1]&&
  (i<3?a.namedInRecord?.includes(0):!a.namedInRecord)&&a.pdf===jrService175.pdf+'#page='+(i<3?3:4))||
  !factsFor(0).some(e=>e.date==='6 Jan 1952'&&e.refs.includes('jrVA175'))) throw Error('John Jr. service file')
+if (elaineRoadshow176.length!==3 || !elaineRoadshow176.every(a=>relatedPhotos(47).includes(a) && !photoPeople(a).length &&
+ library[a.source][1].startsWith('https://www.newspapers.com/image/') &&
+ factsFor(47).some(e=>e.refs.includes(a.source)&&e.refs.includes('roadFamily176'))) ||
+ !factsFor(47).some(e=>e.date==='11 Oct 2020'&&e.refs.includes('norma'))) throw Error('Elaine newspaper references')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})

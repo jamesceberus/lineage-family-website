@@ -4055,6 +4055,16 @@ add(0,'1973–1975','Reviewing federal building research','The National Bureau o
 add(0,'31 Aug 1975','Ron Ziegler joins the firm','When Richard Nixon’s former press secretary Ron Ziegler became managing director of international services, John explained what appealed to him about the hire. He valued Ziegler’s international experience and how much he had already done at a young age.','johnZiegler173')
 add([0,8,relative(1014).i,dorothy68.c],'27 Jun 1979','John and Paul in their stepfather’s obituary','Newsday named Dorothy as Charles McCarthy’s wife and John Hennessy Jr. and Paul Hennessy as his stepsons. Charles, a vice president at St. John’s University, also served as a trustee of Syska & Hennessy.','johnStep173')
 
+Object.assign(library,{
+ roadBridge176:['Oakland Tribune · February 5, 2016, p. 13','https://www.newspapers.com/image/929982211/'],
+ roadMore176:['Oakland Tribune · February 5, 2016, p. 18','https://www.newspapers.com/image/929982254/'],
+ roadTunnel176:['Oakland Tribune · February 10, 2016, p. 13','https://www.newspapers.com/image/929986580/'],
+ roadFamily176:['San Francisco Chronicle · Dennis Duggan McMahon, September 13, 2010, p. 32','https://www.newspapers.com/image/1250079374/']
+})
+add(47,'5 Feb 2016','An hour to reach the Bay Bridge','During Super Bowl week, a reader told Gary Richards that it had taken her an hour to reach the Bay Bridge from the Marina. She spent most of that hour on just five blocks of Harrison Street. The Oakland Tribune identified her as Elaine Hennessy of Walnut Creek. That name and city match a family notice from 2010, making this a likely identification.','roadBridge176','roadMore176','roadFamily176')
+add(47,'10 Feb 2016','A question at the Caldecott Tunnel','Five days later, the Tribune’s Mr. Roadshow column printed another question from Elaine Hennessy of Walnut Creek. She had seen a car weave across several lanes, noted its license plate and wondered whom to call. The name and city again suggest a match with Elaine.','roadTunnel176','roadFamily176')
+add(47,'11 Oct 2020','Basketball in the Landuccis’ backyard','In a note to Elaine, Rick, Paul and Linda after their mother died, Anthony Rodgers remembered basketball games in the backyard and the sound of the gate buzzer. He could still picture Norma at the kitchen ironing board. The family recalled that Norma herself had played basketball as a young woman.','norma')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
@@ -5717,6 +5727,18 @@ const jrService175=(()=>{
  return {scans,pdf}
 })()
 
+const elaineRoadshow176=[
+ ['05_13','roadBridge176','An hour to reach the Bay Bridge','5 Feb 2016 · Page 13','Elaine Hennessy of Walnut Creek describes the drive home during Super Bowl week. The portrait is columnist Gary Richards. The exchange continues on page 18.'],
+ ['05_18','roadMore176','The Bay Bridge bus lane','5 Feb 2016 · Page 18','In the first two columns, Elaine Hennessy asks about a bus lane and a different way to reach the bridge.'],
+ ['10_13','roadTunnel176','At the Caldecott Tunnel','10 Feb 2016 · Page 13','A reader signing as Elaine Hennessy of Walnut Creek asks whom to call after seeing a driver change several lanes at once.']
+].map(([file,source,title,when,description])=>{
+ const a={id:47,also:[],key:album.length,contextOnly:true,source,title,when,
+  file:'photos/research/elaine-roadshow/Oakland_Tribune_2016_02_'+file+'.jpg',
+  caption:description+' The reader’s name and city match a family notice from 2010. The identification is likely.'}
+ album.push(a)
+ return a
+})
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -6729,6 +6751,10 @@ const atlasRoute=(()=>{
  const tiny=i=>name(i).replace(/,? (Jr\.?|Sr\.?|III|II)$/,'').split(/ +/).filter((w,j,l)=>!j||j===l.length-1).join(' ')
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  function storySources78(e){
+  const roadshow=elaineRoadshow176.filter(a=>e.refs.includes(a.source))
+  if(roadshow.length)return '<div class="roadClips176">'+roadshow.map(a=>
+   btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="'+a.title+'"><span>Enlarge '+a.when.split(' · ')[1].toLowerCase()+'</span>','class="bcProcession122"')
+  ).join('')+'</div>'+refs(e)
   if(e.refs.includes('jrVA175')||e.refs.includes('jrChart175'))return refs(e)
   if(e.refs.some(k=>/173$/.test(k))){
    const scans=Object.values(john173).filter(a=>e.refs.includes(a.source) && (a!==john173.barbara || e.refs[0]===a.source))
@@ -7159,7 +7185,7 @@ const atlasRoute=(()=>{
   previousSelection=selection
   if(b.closest('#adraw')&&focus!==null){
    const full=photosOf(focus)
-   selection=jrService175.scans.includes(album[i])?jrService175.scans:johnWar174.includes(album[i])?johnWar174:b.closest('.riverstoneTeams')?otters89.filter(a=>a.id===focus&&a.contextOnly):(b.closest('.tagRelated')||album[i].contextOnly)?relatedPhotos(focus).filter(a=>!otters89.includes(a)&&!johnWar174.includes(a)&&!jrService175.scans.includes(a)):$('#adraw [data-a="tagList:family"][aria-pressed="true"]')?familyShots(full):full
+   selection=elaineRoadshow176.includes(album[i])?elaineRoadshow176:jrService175.scans.includes(album[i])?jrService175.scans:johnWar174.includes(album[i])?johnWar174:b.closest('.riverstoneTeams')?otters89.filter(a=>a.id===focus&&a.contextOnly):(b.closest('.tagRelated')||album[i].contextOnly)?relatedPhotos(focus).filter(a=>!otters89.includes(a)&&!johnWar174.includes(a)&&!jrService175.scans.includes(a)&&!elaineRoadshow176.includes(a)):$('#adraw [data-a="tagList:family"][aria-pressed="true"]')?familyShots(full):full
    if(!selection.includes(album[i]))selection=[album[i]]
   }
   light(i)
