@@ -1572,7 +1572,10 @@ const john173=(()=>{
  const carey=record('johnCarey173','The_Star_Ledger_1976_02_25_30','An appointment to Battery Park City','February 25, 1976','UPI reported Governor Hugh Carey’s appointment of John the previous day. A letter from the authority confirms he was serving by August 1977.')
  const kin=[8,relative(1014).i,dorothy68.c]
  const notice=record('johnStep173','Newsday_Suffolk_Edition__1979_06_27_41','Charles McCarthy’s obituary','June 27, 1979','Newsday identifies Dorothy, John and Paul in the paragraph listing Charles’s survivors. The article also connects Charles to Syska & Hennessy.',{also:kin,namedInRecord:[0,...kin]})
- return {deke,council,home,business,barbara,guild,panel,ziegler,carey,notice}
+ const senior=record('georgetown49','Georgetown-1949','John’s B.S. senior page','Georgetown · Ye Domesday Booke, 1949, p. 59','John is on the right in the middle row. The PDF also includes the Pathfinders and New York Club pages and the advertisement for his father’s firm. The club captions do not identify John individually.',{contextOnly:false,namedInRecord:null,yearbookPage:true,pdf:path+'Georgetown-1949.pdf'})
+ yearbookPhotos.add(senior)
+ georgetownPortrait.pdf=senior.pdf
+ return {deke,council,home,business,barbara,guild,panel,ziegler,carey,notice,senior}
 })()
 
 // A photo's archive owner may be connected to it without appearing in it.

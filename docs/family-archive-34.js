@@ -1724,7 +1724,7 @@ add(0,'9 Jan 1989','Remembered by his family','John died in New York City at six
 add(15,'1974','Back to school','After years spent raising her family, Barbara returned to school to study social work.','barbara')
 add(15,'1977','A second career in social work','The year her eldest son John graduated from Kenyon, Barbara earned her master’s in social work. She opened a private practice soon afterward.','barbara','barbKenyon169')
 add(15,'1996','Dr. Hennessy','Barbara earned a doctorate. Her family remembered how much she liked being called Dr. Hennessy.','barbara')
-add(0,'1949','Physics at Georgetown','John graduated from Georgetown University with a bachelor’s degree in physics. His senior yearbook lists the Physics Club, New York Club, Pathfinders, Sodality and intramural sports. His biographical entry names John F. Hennessy and Dorothy O’Grady as his parents.','john','georgetown49')
+add(0,'1949','Physics at Georgetown','John graduated from Georgetown University with a bachelor’s degree in physics. His senior entry lists the Physics Club, New York Club, Pathfinders, Sodality and intramural sports. The Pathfinders invited speakers to monthly dinners for seniors. The same yearbook carries an advertisement for Syska & Hennessy, his father’s firm.','john','georgetown49','georgetown173')
 add(0,'1951','From MIT to the family firm','John completed an engineering degree at MIT and joined Syska & Hennessy in New York, the engineering practice his father had helped start in 1928. The family identifies him in the front row of the Delta Kappa Epsilon photograph on page 124 of MIT’s 1951 yearbook. The 1950 roster lists a John R. Hennessy Jr. under 1953. That entry remains unresolved.','john','syska','johnDke173','johnDkeRoll173','wedding164')
 add(0,'1967','President of Syska & Hennessy','On January 5 the Daily News reported that John had been chosen as president of Syska & Hennessy. He had served as executive vice president. His biographical entry dates his appointment as chairman and chief executive to 1973.','john','johnPresident173')
 add(0,'24 Feb 1976','Governor Carey’s appointment','Governor Hugh Carey appointed John to the Battery Park City Authority at age 47. The next day’s report said Senate confirmation was pending. The authority listed him on its letter about Pier A in August 1977, and the Daily News still named him on the board in October 1980.','johnCarey173','battery','johnBoard173')
@@ -3981,6 +3981,7 @@ Object.assign(library,{
 }
 
 Object.assign(library,{
+ georgetown173:['Georgetown · Ye Domesday Booke, 1949, pp. 59, 176, 183 and scan 246','photos/research/JFH-Georgetown-1949.pdf'],
  johnCouncil173:['Stamford Advocate · April 30, 1959, p. 22','https://www.newspapers.com/image/1288936353/'],
  johnHouse173:['New Canaan Mid-Century Modern Houses · House 40, pp. 177–179','https://www.usmodernist.org/2009newcanaan.pdf#page=187'],
  johnJim173:['USModernist · The Eric Boissonnas House, with recollections from Jim Hennessy','https://www.usmodernist.org/pjohnson.htm#:~:text=The%20house%20and%2030%20acres'],
@@ -5617,7 +5618,10 @@ const john173=(()=>{
  const carey=record('johnCarey173','The_Star_Ledger_1976_02_25_30','An appointment to Battery Park City','February 25, 1976','UPI reported Governor Hugh Carey’s appointment of John the previous day. A letter from the authority confirms he was serving by August 1977.')
  const kin=[8,relative(1014).i,dorothy68.c]
  const notice=record('johnStep173','Newsday_Suffolk_Edition__1979_06_27_41','Charles McCarthy’s obituary','June 27, 1979','Newsday identifies Dorothy, John and Paul in the paragraph listing Charles’s survivors. The article also connects Charles to Syska & Hennessy.',{also:kin,namedInRecord:[0,...kin]})
- return {deke,council,home,business,barbara,guild,panel,ziegler,carey,notice}
+ const senior=record('georgetown49','Georgetown-1949','John’s B.S. senior page','Georgetown · Ye Domesday Booke, 1949, p. 59','John is on the right in the middle row. The PDF also includes the Pathfinders and New York Club pages and the advertisement for his father’s firm. The club captions do not identify John individually.',{contextOnly:false,namedInRecord:null,yearbookPage:true,pdf:path+'Georgetown-1949.pdf'})
+ yearbookPhotos.add(senior)
+ georgetownPortrait.pdf=senior.pdf
+ return {deke,council,home,business,barbara,guild,panel,ziegler,carey,notice,senior}
 })()
 
 // A photo's archive owner may be connected to it without appearing in it.
@@ -6633,7 +6637,7 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  function storySources78(e){
   if(e.refs.some(k=>/173$/.test(k))){
-   const scans=Object.values(john173).filter(a=>e.refs.includes(a.source) && (a!==john173.barbara || a.id===focus))
+   const scans=Object.values(john173).filter(a=>e.refs.includes(a.source) && (a!==john173.barbara || e.refs[0]===a.source))
    return scans.map(a=>btn('photo:'+a.key,'Open scan · '+a.title,'class="alink"')).join('')+refs(e)
   }
   if(e.refs.some(k=>typeof k==='string'&&k.endsWith('170')))return refs(e)

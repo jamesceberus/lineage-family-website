@@ -7,7 +7,7 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  function storySources78(e){
   if(e.refs.some(k=>/173$/.test(k))){
-   const scans=Object.values(john173).filter(a=>e.refs.includes(a.source) && (a!==john173.barbara || a.id===focus))
+   const scans=Object.values(john173).filter(a=>e.refs.includes(a.source) && (a!==john173.barbara || e.refs[0]===a.source))
    return scans.map(a=>btn('photo:'+a.key,'Open scan · '+a.title,'class="alink"')).join('')+refs(e)
   }
   if(e.refs.some(k=>typeof k==='string'&&k.endsWith('170')))return refs(e)
