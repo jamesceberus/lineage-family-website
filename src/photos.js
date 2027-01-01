@@ -1553,6 +1553,28 @@ const robert172=(()=>{
  return {holyoke,officer,wedding,bank,dogs,notice}
 })()
 
+const john173=(()=>{
+ const path='photos/research/JFH-'
+ function record(source,slug,title,when,caption,extra={}){
+  const a={id:0,also:[],key:album.length,source,file:path+slug+'.jpg',title,when,caption,contextOnly:true,namedInRecord:[0],...extra}
+  album.push(a)
+  return a
+ }
+ const deke=record('johnDke173','MIT-Technique-1951-p124','John with Delta Kappa Epsilon','MIT · Technique, 1951, p. 124','The family identifies John Francis Hennessy Jr. as the third man from the left in the front row of the Sigma Tau chapter. The caption reads “J. Hennesy.” His 1953 wedding notice confirms his fraternity membership. The 1950 chapter roster gives a different middle initial and class year, so that entry remains unresolved.',{contextOnly:false,namedInRecord:null,yearbookPage:true})
+ yearbookPhotos.add(deke)
+ const council=record('johnCouncil173','Stamford_Advocate_1959_04_30_22','MIT’s counselor in New Canaan','April 30, 1959','The Stamford Advocate announced John’s appointment to MIT’s Educational Council. He was the only member in the New Canaan area.')
+ const home=record('johnHouse173','Earls-House-p178','The Boissonnas House','New Canaan · Photograph undated','William Earls photographed the rear of the house that John bought in 1963. Photograph from the Philip Johnson Glass House, reproduced on page 178 of the architectural survey. The next page of the PDF names John as the buyer.',{namedInRecord:null,also:[15],pdf:path+'New-Canaan-House-40.pdf'})
+ const business=record('johnPresident173','Daily_News_1967_01_05_37','President of Syska & Hennessy','January 5, 1967','The announcement appears below the two portraits. The photographs show Keith Blinn and William Landa. John is named in the text.')
+ const barbara=record('barbaraHope173','Bridgeport_Telegram_1968_07_11_34','Barbara McDonnell Hennessy · Project HOPE','July 11, 1968','The Bridgeport Telegram identifies Barbara as Mrs. John F. Hennessy Jr. of Logan Road. She helped organize the junior premiere of Oliver! to benefit Project HOPE.',{id:15,contextOnly:false,namedInRecord:null,related:[0],faceBox:[76,82,888,1080,3668]})
+ const guild=record('johnGuild173','Connecticut_Post_1969_10_30_2','Silvermine Guild of Artists','October 30, 1969','John appears in the New Canaan trustee list between Mrs. Robert Colborn and Mrs. Henry Hopkin Jr.')
+ const panel=record('johnPanel173','NBS-p118','The technical evaluation panel','National Bureau of Standards · 1973–75','John is the second name on printed page 118. The PDF includes the panel description and the rosters for both fiscal years.',{pdf:path+'NBS-Technical-Evaluation-Panel.pdf'})
+ const ziegler=record('johnZiegler173','The_Cincinnati_Enquirer_1975_08_31_Page_1','A new director of international services','August 31, 1975','John described why the firm chose former White House press secretary Ron Ziegler.')
+ const carey=record('johnCarey173','The_Star_Ledger_1976_02_25_30','An appointment to Battery Park City','February 25, 1976','UPI reported Governor Hugh Carey’s appointment of John the previous day. A letter from the authority confirms he was serving by August 1977.')
+ const kin=[8,relative(1014).i,dorothy68.c]
+ const notice=record('johnStep173','Newsday_Suffolk_Edition__1979_06_27_41','Charles McCarthy’s obituary','June 27, 1979','Newsday identifies Dorothy, John and Paul in the paragraph listing Charles’s survivors. The article also connects Charles to Syska & Hennessy.',{also:kin,namedInRecord:[0,...kin]})
+ return {deke,council,home,business,barbara,guild,panel,ziegler,carey,notice}
+})()
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

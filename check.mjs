@@ -25,6 +25,9 @@ if (portraits[edmundBurke170]?.key !== burkeYearbook170.key || !portraits[edmund
 if (people[534].b !== '1953' || people[534].bp !== 'Worcester, Massachusetts' || !library[534][1].includes('26661445159')) throw Error('Robert Jr. identity')
 if (portraits[534]?.key!==robert172.officer.key || ![robert172.holyoke,robert172.officer].every(a=>photoPeople(a).join()==='534' && a.faceBox)) throw Error('Robert portraits')
 if (![robert172.bank,robert172.wedding,robert172.dogs,robert172.notice,burkePapers170[1]].every(a=>relatedPhotos(534).includes(a)&&!photoPeople(a).length&&a.namedInRecord.includes(534))) throw Error('Robert newspaper references')
+if (photoPeople(john173.deke).join()!=='0' || !yearbookPhotos.has(john173.deke) || photoPeople(john173.barbara).join()!=='15') throw Error('MIT and Barbara tags')
+if (!Object.values(john173).every(a=>library[a.source][1].startsWith('https://') && (a===john173.deke || relatedPhotos(0).includes(a) && (a===john173.barbara || !photoPeople(a).length)))) throw Error('John Jr. documents')
+if (![534,0,15].every(i=>factsFor(i).every(e=>e.refs.every(k=>library[k]?.[1])))) throw Error('Unresolved source')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})

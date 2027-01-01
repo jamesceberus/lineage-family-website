@@ -1725,9 +1725,9 @@ add(15,'1974','Back to school','After years spent raising her family, Barbara re
 add(15,'1977','A second career in social work','The year her eldest son John graduated from Kenyon, Barbara earned her master’s in social work. She opened a private practice soon afterward.','barbara','barbKenyon169')
 add(15,'1996','Dr. Hennessy','Barbara earned a doctorate. Her family remembered how much she liked being called Dr. Hennessy.','barbara')
 add(0,'1949','Physics at Georgetown','John graduated from Georgetown University with a bachelor’s degree in physics. His senior yearbook lists the Physics Club, New York Club, Pathfinders, Sodality and intramural sports. His biographical entry names John F. Hennessy and Dorothy O’Grady as his parents.','john','georgetown49')
-add(0,'1951','From MIT to the family firm','John completed an engineering degree at MIT and joined Syska & Hennessy in New York, the engineering practice his father had helped start in 1928.','john','syska')
-add(0,'1967','President of Syska & Hennessy','After serving as executive vice president, John became president of the consulting engineering firm. His biographical entry dates his appointment as chairman and chief executive to 1973.','john')
-add(0,'16 Aug 1977','Battery Park City’s board','A letter concerning landmark status for Pier A lists John F. Hennessy Jr. among the board members of the Battery Park City Authority. The letter identifies him by name and suffix.','battery')
+add(0,'1951','From MIT to the family firm','John completed an engineering degree at MIT and joined Syska & Hennessy in New York, the engineering practice his father had helped start in 1928. The family identifies him in the front row of the Delta Kappa Epsilon photograph on page 124 of MIT’s 1951 yearbook. The 1950 roster lists a John R. Hennessy Jr. under 1953. That entry remains unresolved.','john','syska','johnDke173','johnDkeRoll173','wedding164')
+add(0,'1967','President of Syska & Hennessy','On January 5 the Daily News reported that John had been chosen as president of Syska & Hennessy. He had served as executive vice president. His biographical entry dates his appointment as chairman and chief executive to 1973.','john','johnPresident173')
+add(0,'24 Feb 1976','Governor Carey’s appointment','Governor Hugh Carey appointed John to the Battery Park City Authority at age 47. The next day’s report said Senate confirmation was pending. The authority listed him on its letter about Pier A in August 1977, and the Daily News still named him on the board in October 1980.','johnCarey173','battery','johnBoard173')
 add(1,'1924','From the shipyard to MIT','A summer at Todd Shipyards convinced John that he preferred designing machinery to manual work. He earned his mechanical engineering degree at MIT and joined Clyde R. Place’s consulting office the following year.','syska')
 add([1,8],'30 Apr 1927','A wedding on Lexington Avenue','The family records Dorothy and John’s April 30 wedding at St. Vincent Ferrer Church on Lexington Avenue in Manhattan. The city index supplies the earlier license date.',1,8)
 add(1,'1928','Six drafting tables above Manhattan','John and Adolph G. Syska had met while working for Clyde R. Place. They opened their own office on the Graybar Building’s 29th floor in New York City. Their first room held six drafting tables.','syska')
@@ -3980,6 +3980,30 @@ Object.assign(library,{
  add(jr,'2014','The Burkes in Virginia','Griffin Connor Burke’s obituary names his parents as Martha and Rob Burke of Spotsylvania County, Virginia, and his brother as Darby. Griffin was born in Springfield and moved to Virginia when he was nine.','burkeGriffin172','robertJr172')
 }
 
+Object.assign(library,{
+ johnCouncil173:['Stamford Advocate · April 30, 1959, p. 22','https://www.newspapers.com/image/1288936353/'],
+ johnHouse173:['New Canaan Mid-Century Modern Houses · House 40, pp. 177–179','https://www.usmodernist.org/2009newcanaan.pdf#page=187'],
+ johnJim173:['USModernist · The Eric Boissonnas House, with recollections from Jim Hennessy','https://www.usmodernist.org/pjohnson.htm#:~:text=The%20house%20and%2030%20acres'],
+ johnTour173:['Stamford Advocate · May 19, 1967, p. 33','https://www.newspapers.com/image/1286033103/'],
+ johnPresident173:['Daily News · January 5, 1967, p. 37','https://www.newspapers.com/image/463591798/'],
+ barbaraHope173:['Bridgeport Telegram · July 11, 1968, p. 34','https://www.newspapers.com/image/1248325665/'],
+ johnGuild173:['The Bridgeport Post · October 30, 1969, p. 2','https://www.newspapers.com/image/1247757912/'],
+ johnPanel173:['National Bureau of Standards · Building Science Series 75, pp. 113, 117–120','https://nvlpubs.nist.gov/nistpubs/Legacy/BSS/nbsbuildingscience75.pdf#page=128'],
+ johnZiegler173:['The Cincinnati Enquirer · August 31, 1975, p. 1','https://www.newspapers.com/image/104535893/'],
+ johnCarey173:['The Star-Ledger · February 25, 1976, p. 30','https://www.newspapers.com/image/1111973097/'],
+ johnBoard173:['Daily News · October 17, 1980, p. 94','https://www.newspapers.com/image/485545143/'],
+ johnStep173:['Newsday · Suffolk edition, June 27, 1979, p. 41','https://www.newspapers.com/image/720012794/'],
+ johnDke173:['MIT · Technique, 1951, p. 124 (Ancestry)','https://www.ancestry.com/imageviewer/collections/1265/images/31916_B032766-00128'],
+ johnDkeRoll173:['MIT · Technique, 1950, p. 85 (Ancestry)','https://www.ancestry.com/imageviewer/collections/1265/images/31916_B032765-00089']
+})
+add(0,'30 Apr 1959','MIT’s counselor in New Canaan','Eight years after graduating, John became the only member of MIT’s Educational Council in the New Canaan area. He would work with schools and youth groups to advise students interested in science. The announcement places him on Canoe Hill Road.','johnCouncil173')
+add([0,15],'1963','A house built around music','John bought the Boissonnas House on Logan Road in New Canaan. Philip Johnson had designed its two-story living room around an organ with pipes beneath the floor. Jim Hennessy recalled that the family had no organ and filled in the grate. The house was on the 1967 Modern House tour. A pool went in during 1969, and the Gilbreaths bought the property in 1971.','johnHouse173','johnJim173','johnTour173','barbaraHope173')
+add(15,'11 Jul 1968','A children’s premiere of Oliver!','The Bridgeport Telegram pictured Barbara as Mrs. John F. Hennessy Jr. of Logan Road. She served on the committee for a December 20 screening at Loew’s State I in New York to benefit Project HOPE.','barbaraHope173')
+add(0,'30 Oct 1969','A trustee of the Silvermine Guild of Artists','After the guild’s annual meeting, the Bridgeport Post listed John among its trustees from New Canaan. The list included both newly elected trustees and members continuing their terms.','johnGuild173')
+add(0,'1973–1975','Reviewing federal building research','The National Bureau of Standards listed John on its technical evaluation panel for the 1973–74 and 1974–75 fiscal years. Both rosters identify him as president of Syska & Hennessy.','johnPanel173')
+add(0,'31 Aug 1975','Ron Ziegler joins the firm','When Richard Nixon’s former press secretary Ron Ziegler became managing director of international services, John explained what appealed to him about the hire. He valued Ziegler’s international experience and how much he had already done at a young age.','johnZiegler173')
+add([0,8,relative(1014).i,dorothy68.c],'27 Jun 1979','John and Paul in their stepfather’s obituary','Newsday named Dorothy as Charles McCarthy’s wife and John Hennessy Jr. and Paul Hennessy as his stepsons. Charles, a vice president at St. John’s University, also served as a trustee of Syska & Hennessy.','johnStep173')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
@@ -5574,6 +5598,28 @@ const robert172=(()=>{
  return {holyoke,officer,wedding,bank,dogs,notice}
 })()
 
+const john173=(()=>{
+ const path='photos/research/JFH-'
+ function record(source,slug,title,when,caption,extra={}){
+  const a={id:0,also:[],key:album.length,source,file:path+slug+'.jpg',title,when,caption,contextOnly:true,namedInRecord:[0],...extra}
+  album.push(a)
+  return a
+ }
+ const deke=record('johnDke173','MIT-Technique-1951-p124','John with Delta Kappa Epsilon','MIT · Technique, 1951, p. 124','The family identifies John Francis Hennessy Jr. as the third man from the left in the front row of the Sigma Tau chapter. The caption reads “J. Hennesy.” His 1953 wedding notice confirms his fraternity membership. The 1950 chapter roster gives a different middle initial and class year, so that entry remains unresolved.',{contextOnly:false,namedInRecord:null,yearbookPage:true})
+ yearbookPhotos.add(deke)
+ const council=record('johnCouncil173','Stamford_Advocate_1959_04_30_22','MIT’s counselor in New Canaan','April 30, 1959','The Stamford Advocate announced John’s appointment to MIT’s Educational Council. He was the only member in the New Canaan area.')
+ const home=record('johnHouse173','Earls-House-p178','The Boissonnas House','New Canaan · Photograph undated','William Earls photographed the rear of the house that John bought in 1963. Photograph from the Philip Johnson Glass House, reproduced on page 178 of the architectural survey. The next page of the PDF names John as the buyer.',{namedInRecord:null,also:[15],pdf:path+'New-Canaan-House-40.pdf'})
+ const business=record('johnPresident173','Daily_News_1967_01_05_37','President of Syska & Hennessy','January 5, 1967','The announcement appears below the two portraits. The photographs show Keith Blinn and William Landa. John is named in the text.')
+ const barbara=record('barbaraHope173','Bridgeport_Telegram_1968_07_11_34','Barbara McDonnell Hennessy · Project HOPE','July 11, 1968','The Bridgeport Telegram identifies Barbara as Mrs. John F. Hennessy Jr. of Logan Road. She helped organize the junior premiere of Oliver! to benefit Project HOPE.',{id:15,contextOnly:false,namedInRecord:null,related:[0],faceBox:[76,82,888,1080,3668]})
+ const guild=record('johnGuild173','Connecticut_Post_1969_10_30_2','Silvermine Guild of Artists','October 30, 1969','John appears in the New Canaan trustee list between Mrs. Robert Colborn and Mrs. Henry Hopkin Jr.')
+ const panel=record('johnPanel173','NBS-p118','The technical evaluation panel','National Bureau of Standards · 1973–75','John is the second name on printed page 118. The PDF includes the panel description and the rosters for both fiscal years.',{pdf:path+'NBS-Technical-Evaluation-Panel.pdf'})
+ const ziegler=record('johnZiegler173','The_Cincinnati_Enquirer_1975_08_31_Page_1','A new director of international services','August 31, 1975','John described why the firm chose former White House press secretary Ron Ziegler.')
+ const carey=record('johnCarey173','The_Star_Ledger_1976_02_25_30','An appointment to Battery Park City','February 25, 1976','UPI reported Governor Hugh Carey’s appointment of John the previous day. A letter from the authority confirms he was serving by August 1977.')
+ const kin=[8,relative(1014).i,dorothy68.c]
+ const notice=record('johnStep173','Newsday_Suffolk_Edition__1979_06_27_41','Charles McCarthy’s obituary','June 27, 1979','Newsday identifies Dorothy, John and Paul in the paragraph listing Charles’s survivors. The article also connects Charles to Syska & Hennessy.',{also:kin,namedInRecord:[0,...kin]})
+ return {deke,council,home,business,barbara,guild,panel,ziegler,carey,notice}
+})()
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -6586,7 +6632,11 @@ const atlasRoute=(()=>{
  const tiny=i=>name(i).replace(/,? (Jr\.?|Sr\.?|III|II)$/,'').split(/ +/).filter((w,j,l)=>!j||j===l.length-1).join(' ')
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  function storySources78(e){
-  if(e.refs.some(k=>/17[023]$/.test(k)))return refs(e)
+  if(e.refs.some(k=>/173$/.test(k))){
+   const scans=Object.values(john173).filter(a=>e.refs.includes(a.source) && (a!==john173.barbara || a.id===focus))
+   return scans.map(a=>btn('photo:'+a.key,'Open scan · '+a.title,'class="alink"')).join('')+refs(e)
+  }
+  if(e.refs.some(k=>typeof k==='string'&&k.endsWith('170')))return refs(e)
   if(e.refs.some(k=>/^(barb|jim).*169$/.test(k)))return refs(e)
   if(e.refs.some(k=>/16[678]$/.test(k)||k==='philipExam155'))return refs(e)
   if(e.refs.some(k=>/^karen.*14[45]$/.test(k)))return refs(e)
@@ -6686,7 +6736,7 @@ const atlasRoute=(()=>{
    const [x,y,size,w,h]=a.faceBox
    return btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="" style="width:'+100*w/size+'%;height:'+100*h/size+'%;max-width:none;left:'+(-100*x/size)+'%;top:'+(-100*y/size)+'%">','class="tagTile" title="'+label+'" aria-label="'+label+'"')
   }
-  if(a.namedInRecord)return btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
+  if(a.namedInRecord || a===john173.home)return btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
   return btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="">'+(n>1?'<span class="tagNumber">'+icon('people')+n+'</span>':''),'class="tagTile'+((burkePapers170.includes(a)||voyage168.includes(a)||[barbara169.home,barbara169.student,barbara169.news,barbara169.group].includes(a)||a.draftCard||a.yearbookPage||a===nqChildPhoto||a===nqRoster||billRecords125.includes(a)||sunClips127.includes(a)||sisterClips132.includes(a)||a===marciaHospital136||categories['Group photographs'](a))?' tagWide':'')+'" title="'+label+'" aria-label="'+label+(n>1?', '+n+' people tagged':'')+'"')
  }
  function tagGrid(list){return '<div class="tagGrid">'+list.map(tagTile).join('')+'</div>'}
@@ -6765,7 +6815,7 @@ const atlasRoute=(()=>{
   if(otters89.some(a=>a.id===i))return (pics.length?'<div class="tagHead"><h3>Photos of '+photoName(i)+'</h3>'+btn('tab:Photos','View photos','class="tagOpen"')+'</div>'+tagGrid(pics):'')+riverstoneTeams(i)
   if(!pics.length)return relatedPhotos(i).length?btn('tab:Photos','Related items · '+relatedPhotos(i).length,'class="alink"'):''
   const highlights={
-   0:[wedding164],
+   0:[wedding164,john173.deke],
    531:francis163.slice(0,2),
    31:[siblings162.john,johnAlbum75.portrait,johnAlbum75.swing],
    32:[siblings162.kath,siblings162.ribbon,kath79],
