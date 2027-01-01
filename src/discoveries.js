@@ -54,7 +54,7 @@ function discoveries(){
  people[mary].children=[rid(1522)]
  people[larson].children=[rid(1522)]
  addPerson('beth','Elizabeth Devine',mary,once,'larson12',[mary,larson])
- Object.assign(people[tiff],{name:'Tiffany Purington',alias:'Tiffany Marie Larson',kin:second,parents:[rid(1522)],b:'',line:mary})
+ Object.assign(people[tiff],{name:'Tiffany Purington',alias:'Tiffany Marie Larson Tiffany Larson Tiffany Marie Purington Tiffany M. Purington',kin:second,parents:[rid(1522)],b:'',line:mary})
  secondCousins.push(tiff);newCousins.push(tiff)
  x.tiff=tiff
  x.larsons=['Steven Devine','James Mark Devine','Keith Devine','Christa Larson'].map((name,j)=>addPerson('lar'+j,name,mary,second,'larson12'))
@@ -67,7 +67,7 @@ function discoveries(){
  replaceStory(mary,'Mary Ryan Larson of Burlington','Bill Ryan’s older sister Mary married Godfrey James “Jim” Larson in Boston in 1940. They raised two children, Elizabeth and James. Mary spent more than 25 years in Burlington’s accounting office and later worked for Northeastern University. At home she gardened and made ceramics. With Jim she traveled as far as Japan, Thailand, Morocco and Australia.','larson12',[mary,larson,x.beth,rid(1522),50])
  entries.find(e=>e.title==='Mary Ryan Larson of Burlington').refs.push('maryBride187','maryGroom187','maryTown187')
  note([mary,50,46,45,44,x.beth,rid(1522),...x.larsons],'','Five cousins on the Ryan side','Bill Ryan and Mary Larson were siblings. Bill’s daughter Janis and Mary’s children were first cousins. That makes Mary’s grandchildren Steven, James Mark and Keith Devine, Tiffany Purington and Christa Larson second cousins of Will and Jake. Mary’s notice names the five together. The family confirmed that Elizabeth Devine is the mother of Steven, James Mark and Keith, and James Larson is the father of Tiffany and Christa.','billRyan','larson12')
- note([tiff,mary,rid(1524),rid(1522)],'','Tiffany’s generation','The tree puts Tiffany Marie Larson beside Troy Purington one generation earlier. Mary’s obituary lists Tiffany Purington as a granddaughter. The family confirmed that Tiffany is James Larson’s daughter. Her birth year in the original tree needs verification.',tiff,'larson12')
+ note([tiff,mary,rid(1524),rid(1522)],'','The Larson sisters','Mary’s obituary names Tiffany Purington and Christa Larson as granddaughters. The family confirms that they are James Larson’s daughters. Tiffany’s Class of 2002 senior entry thanks Christa and their parents. Her birth year remains unverified.',tiff,'larson12')
  note([mary,larson],'?','When did the Larsons move to Burlington?','The family obituary puts the wedding and the move in 1951. Both marriage entries give Boston in 1940. The 1950 census puts the family in Wilmington, and a 1953 wedding report still describes Bill’s best man, Godfrey J. Larson Jr., as a Wilmington resident. The date of the move remains open.','larson12','maryBride187','maryGroom187','maryHome187','maryWedding187')
  Object.assign(people[terri],{name:'Theresa Genevieve Ryan',alias:'Terri Reed Hinckley Hinkley',b:'03 Sep 1929',d:'05 Sep 2024',living:false})
  Object.assign(people[rid(1214)],{name:'David Hinckley',alias:'David Hinkley',living:false})

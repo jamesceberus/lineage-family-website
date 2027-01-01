@@ -2700,6 +2700,39 @@ add(349,'8 Jun 1973','An Eastern Massachusetts lacrosse All-Star','The Globe lis
 add([349,350,351,348,157],'17 Jul 1988','The Reeds of Sudbury','Crawford’s Globe obituary names his three sons as Timothy C., David N. and Paul C. Tim was living in Stockton, California. Crawford helped found the Sudbury Youth Hockey League and coached for 15 years. The notice leaves open whether he coached his own sons.','timFather188')
 add([349,526],'2024','Tim and Lin in California','Theresa’s family remembered raising Tim, Dave and Paul in Sudbury. Her memorial places Tim and his wife Lin in California.','reed12')
 
+otherNames20[151]=['Tiffany Larson','Tiffany Marie Larson','Tiffany Marie Purington','Tiffany M. Purington']
+const haverhill189=(y,n)=>'https://www.ancestry.com/imageviewer/collections/1265/images/sid_9409_'+y+'_'+String(n).padStart(4,'0')
+const fitchburg189='https://www.fitchburgstate.edu/sites/default/files/documents/2024-11/Winter%20UG%20Grad.pdf#page='
+Object.assign(library,{
+ tifPortrait189:['Haverhill High School · Class of 2002, p. 121',haverhill189(2002,125)],
+ tifClub01189:['Haverhill High School · Clubs, 2001, p. 15',haverhill189(2001,19)],
+ tifClub02189:['Haverhill High School · Clubs, 2002, p. 15',haverhill189(2002,19)],
+ tifTeam01189:['Haverhill High School · Swimming and diving, 2001, p. 34',haverhill189(2001,38)],
+ tifTeam02189:['Haverhill High School · Swimming and diving, 2002, p. 34',haverhill189(2002,38)],
+ tifArchive189:['Haverhill High School · Yearbook archive','https://hhs.haverhill-ps.org/hhs-yearbook-archive'],
+ tifProgram189:['Fitchburg State University · Master of Education, p. 9',fitchburg189+'10'],
+ tifGrad189:['Fitchburg State University · Curriculum and Teaching, p. 10',fitchburg189+'11'],
+ tifList189:['Fitchburg State University · August degree list, p. 16',fitchburg189+'17'],
+ tifVideo189:['Fitchburg State University · Watch the ceremony from 1 h 03 min 33 s','https://www.youtube.com/watch?v=du36dGrZXl8&t=3813s'],
+ tifSchool189:['Cashman Elementary · School council minutes, April 17, 2025','https://resources.finalsite.net/images/v1752763362/schoolsamesburymagov/nb6k7tiqutpyonhgxity/CESSchoolCouncilMinutes4-17-25.pdf'],
+ tifCouncil189:['Cashman Elementary · School council','https://ces.amesburyma.gov/about-ces/ces-school-council'],
+ tifTeacher189:['Amesbury · FY2025 annual report, PDF p. 42','https://www.amesburyma.gov/ArchiveCenter/ViewFile/Item/450#page=42']
+})
+add([151,347],'2001','Two sisters in the same club','The Haverhill High School SADD photograph names Tiffany Larson in the second row and Christa Larson in the third. The following year Tiffany thanked Christa and their parents in her senior entry.','tifClub01189','tifArchive189')
+add(151,'2001–2002','Two years on the diving team','Tiffany’s senior entry lists diving in her junior and senior years. The swimming and diving captions put her in the second row in 2001 and the back row in 2002. The separate action photographs have no individual labels.','tifTeam01189','tifTeam02189')
+add(151,'2002','President of SADD','The 2002 club photograph names Tiffany Larson as president in the front row. Her senior entry records four years of membership. The back row lists Christina Larson, a different spelling from Christa in 2001.','tifClub02189')
+add(151,'2002','Tiffany Marie Larson at Haverhill High','Beside her portrait, Tiffany recalls Italy, summer days and time at the pool with friends. She lists tennis in her first two years and diving in her last two. The portrait and her message appear together at the lower right of page 121.','tifPortrait189','tifArchive189')
+add([151,159],'2008','The Purington name','The family tree records Tiffany’s marriage to Troy Marcus Purington in Lawrence on June 14, 2008. The date and place still need independent confirmation. Her grandfather’s 2006 notice names Tiffany Larson, and her grandmother’s 2020 notice names Tiffany Purington.',151,'maryJimOb187','maryOb187')
+add(151,'31 Aug 2024','A master’s degree in education','Fitchburg State University lists Tiffany M. Purington of Amesbury under Curriculum and Teaching in the Master of Education program. The degree list gives August 31 as the award date.','tifProgram189','tifGrad189','tifList189')
+add(151,'20 Dec 2024','Winter commencement at Fitchburg State','The university held its winter ceremony in December. The recording includes Tiffany’s name around 1 hour and 3 minutes, 40 seconds into the ceremony. The link starts a few seconds earlier.','tifVideo189')
+add(151,'17 Apr 2025','Teaching and serving on the school council','Amesbury’s annual report lists Tiffany as a Title I teacher. She also served as a parent representative on the Charles C. Cashman Elementary School Council. The minutes list her among those present on April 17.','tifSchool189','tifCouncil189','tifTeacher189')
+
+library.shelleyCleanup189=['Milton Patch · Milton High School Lacrosse Players Hold Spring Clean-up, April 12, 2012','https://patch.com/massachusetts/milton/milton-high-school-lacrosse-players-hold-spring-clean-up']
+library.brooksTeam189=['Milton Patch · Boys lacrosse season preview, 2011','https://patch.com/massachusetts/milton/milton-high-boys-lacrosse-hopes-to-achieve-success-wi44d30c7bc6']
+people[535].alias+=' Shelly Gallagher Michelle Burke'
+otherNames20[535]=[...new Set([...(otherNames20[535]||[]),'Shelley Gallagher','Shelly Gallagher','Michelle Burke','Michelle Gallagher','Michelle Burke Gallagher'])]
+add(535,'31 Mar 2012','Organizing a spring cleanup in Milton','Shelley helped coordinate work assignments for the Milton High boys’ lacrosse team. More than 50 players worked at over 30 properties and raised more than $2,000. Coach Ben Midura thanked her in the April 12 report, which spells her name Shelly Gallagher and identifies her as varsity player Brooks Gallagher’s mother. The family confirms the connection. Neither gallery photograph identifies Shelley.','shelleyCleanup189','brooksTeam189')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')

@@ -1856,9 +1856,9 @@ const maryPhotos187=[
  ["father79.png","maryFather187","Godfrey and Jim in one notice","The Boston Globe · November 23, 1979, p. 48","The notice for Godfrey G. Larson identifies his son as Godfrey J. (Jim) Larson of Burlington.",7,[godfreyLarson188,149]],
  ["mother80.png","maryMother187","Mary’s mother, Mary C. Ryan","The Boston Globe · March 9, 1980, p. 59","The notice for Mary C. (Penney) Ryan names her daughter Mrs. Mary V. Larson of Burlington and the other three Ryan children.",6,[53,52,148,152,50,157]],
  ["mem.png","maryTown187","Burlington remembers Mary","Burlington annual report · 2020, p. 8","Mary’s line at the foot of this excerpt gives her date of death, her position as assistant town accountant and her retirement year, 1988.",4,[148]],
- ["jimob.png","maryJimOb187","Jim’s Globe obituary","The Boston Globe · October 13, 2006, p. 58","Jim’s notice names Mary V. (Ryan), Elizabeth Devine and James Larson. The last line records his membership in Local 25.",5,[149,148,343,150]],
+ ["jimob.png","maryJimOb187","Jim’s Globe obituary","The Boston Globe · October 13, 2006, p. 58","Jim’s notice names Mary V. (Ryan), Elizabeth Devine and James Larson. The last line records his membership in Local 25.",5,[149,148,343,150,151,347]],
  ["sister07.png","marySister187","Mary in Kathleen’s notice","The Boston Globe · July 10, 2007, p. C7","Kathleen (Ryan) Rynne’s notice names her sisters Mary Larson of Burlington and Theresa Hinckley of Osterville and her brother William Ryan of Quincy.",6,[152,148,157,50,153,155]],
- ["maryob.png","maryOb187","Mary’s Globe obituary","The Boston Globe · January 23, 2020, p. C7","Mary’s notice names her husband Jim, their children and grandchildren, and all three of her siblings. It gives Chestnut Hill Cemetery in Burlington as her burial place.",5,[148,149,343,150,50,157,152]]
+ ["maryob.png","maryOb187","Mary’s Globe obituary","The Boston Globe · January 23, 2020, p. C7","Mary’s notice names her husband Jim, their children and grandchildren, and all three of her siblings. It gives Chestnut Hill Cemetery in Burlington as her burial place.",5,[148,149,343,150,50,157,152,151,347]]
 ].map(([file,source,title,when,caption,page,ids])=>{
  const a={id:148,also:[],key:album.length,source,title,when,caption,contextOnly:true,related:ids.filter(i=>i!==148),file:maryDir187+file,pdf:maryAlbum187+'#page='+page}
  if(ids.length)a.namedInRecord=ids
@@ -1894,6 +1894,23 @@ for(const a of timPhotos188){
  if(a.source==='timFather188'){a.namedInRecord=[348,157,349,350,351];a.related=[348,157,350,351]}
 }
 portrait20(349,timPhotos188[0],193,234,361,387,566)
+
+const tifDir189='photos/research/tiffany-purington/',tifAlbum189=tifDir189+'Tiffany-Larson-Purington.pdf'
+const tifPhotos189=profileRecords184(151,tifDir189,tifAlbum189,[
+ ['portrait.jpg','tifPortrait189','Tiffany Marie Larson’s senior portrait','Haverhill High School · Class of 2002','The portrait appears beside Tiffany’s name on page 121.',1,'yearbook'],
+ ['entry.jpg','tifPortrait189','Tiffany’s senior message','Haverhill High School · Class of 2002','The entry pairs Tiffany’s portrait with her activities and a thank-you to her parents and Christa.',1,'yearbook'],
+ ['senior-page.jpg','tifPortrait189','The full senior page','Haverhill High School · 2002, p. 121','Tiffany’s entry is the last one at bottom right. Her name and activities appear to the left of her portrait.',1,'yearbook'],
+ ['clubs-2001.jpg','tifClub01189','Tiffany and Christa in SADD','Haverhill High School · 2001, p. 15','The lower right caption names Tiffany in the second row and Christa in the third row.',2,'group'],
+ ['clubs-2002.jpg','tifClub02189','SADD officers and members','Haverhill High School · 2002, p. 15','The lower left caption lists Tiffany Larson as president in the first row.',2,'group'],
+ ['swim-2001.jpg','tifTeam01189','The 2001 swimming and diving team','Haverhill High School · 2001, p. 34','The caption beneath the lower team photograph lists Tiffany in the second row.',3,'group'],
+ ['swim-2002.jpg','tifTeam02189','The 2002 swimming and diving team','Haverhill High School · 2002, p. 34','The team caption lists Tiffany fourth in the back row. The individual action photographs are unlabeled.',3,'group'],
+ ['education.jpg','tifGrad189','Curriculum and Teaching','Fitchburg State University · 2024','Two excerpts from the winter program pair the degree heading on printed page 9 with Tiffany’s name and hometown on page 10.',5],
+ ['degree-list.jpg','tifList189','Degrees awarded on August 31','Fitchburg State University · 2024','The date heading and Tiffany’s entry both come from printed page 16 of the winter commencement program.',5],
+ ['cashman.jpg','tifSchool189','Cashman school council minutes','Amesbury · April 17, 2025','The attendance list records Tiffany Purington as a parent representative.',5]
+])
+for(const a of tifPhotos189)if(a.groupRecord)yearbookPhotos.add(a)
+tifPhotos189[3].related=[347]
+portrait20(151,tifPhotos189[0],283,300,546,565,639)
 
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.

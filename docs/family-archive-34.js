@@ -704,7 +704,7 @@ function discoveries(){
  people[mary].children=[rid(1522)]
  people[larson].children=[rid(1522)]
  addPerson('beth','Elizabeth Devine',mary,once,'larson12',[mary,larson])
- Object.assign(people[tiff],{name:'Tiffany Purington',alias:'Tiffany Marie Larson',kin:second,parents:[rid(1522)],b:'',line:mary})
+ Object.assign(people[tiff],{name:'Tiffany Purington',alias:'Tiffany Marie Larson Tiffany Larson Tiffany Marie Purington Tiffany M. Purington',kin:second,parents:[rid(1522)],b:'',line:mary})
  secondCousins.push(tiff);newCousins.push(tiff)
  x.tiff=tiff
  x.larsons=['Steven Devine','James Mark Devine','Keith Devine','Christa Larson'].map((name,j)=>addPerson('lar'+j,name,mary,second,'larson12'))
@@ -717,7 +717,7 @@ function discoveries(){
  replaceStory(mary,'Mary Ryan Larson of Burlington','Bill Ryan’s older sister Mary married Godfrey James “Jim” Larson in Boston in 1940. They raised two children, Elizabeth and James. Mary spent more than 25 years in Burlington’s accounting office and later worked for Northeastern University. At home she gardened and made ceramics. With Jim she traveled as far as Japan, Thailand, Morocco and Australia.','larson12',[mary,larson,x.beth,rid(1522),50])
  entries.find(e=>e.title==='Mary Ryan Larson of Burlington').refs.push('maryBride187','maryGroom187','maryTown187')
  note([mary,50,46,45,44,x.beth,rid(1522),...x.larsons],'','Five cousins on the Ryan side','Bill Ryan and Mary Larson were siblings. Bill’s daughter Janis and Mary’s children were first cousins. That makes Mary’s grandchildren Steven, James Mark and Keith Devine, Tiffany Purington and Christa Larson second cousins of Will and Jake. Mary’s notice names the five together. The family confirmed that Elizabeth Devine is the mother of Steven, James Mark and Keith, and James Larson is the father of Tiffany and Christa.','billRyan','larson12')
- note([tiff,mary,rid(1524),rid(1522)],'','Tiffany’s generation','The tree puts Tiffany Marie Larson beside Troy Purington one generation earlier. Mary’s obituary lists Tiffany Purington as a granddaughter. The family confirmed that Tiffany is James Larson’s daughter. Her birth year in the original tree needs verification.',tiff,'larson12')
+ note([tiff,mary,rid(1524),rid(1522)],'','The Larson sisters','Mary’s obituary names Tiffany Purington and Christa Larson as granddaughters. The family confirms that they are James Larson’s daughters. Tiffany’s Class of 2002 senior entry thanks Christa and their parents. Her birth year remains unverified.',tiff,'larson12')
  note([mary,larson],'?','When did the Larsons move to Burlington?','The family obituary puts the wedding and the move in 1951. Both marriage entries give Boston in 1940. The 1950 census puts the family in Wilmington, and a 1953 wedding report still describes Bill’s best man, Godfrey J. Larson Jr., as a Wilmington resident. The date of the move remains open.','larson12','maryBride187','maryGroom187','maryHome187','maryWedding187')
  Object.assign(people[terri],{name:'Theresa Genevieve Ryan',alias:'Terri Reed Hinckley Hinkley',b:'03 Sep 1929',d:'05 Sep 2024',living:false})
  Object.assign(people[rid(1214)],{name:'David Hinckley',alias:'David Hinkley',living:false})
@@ -4380,6 +4380,39 @@ add(349,'8 Jun 1973','An Eastern Massachusetts lacrosse All-Star','The Globe lis
 add([349,350,351,348,157],'17 Jul 1988','The Reeds of Sudbury','Crawford’s Globe obituary names his three sons as Timothy C., David N. and Paul C. Tim was living in Stockton, California. Crawford helped found the Sudbury Youth Hockey League and coached for 15 years. The notice leaves open whether he coached his own sons.','timFather188')
 add([349,526],'2024','Tim and Lin in California','Theresa’s family remembered raising Tim, Dave and Paul in Sudbury. Her memorial places Tim and his wife Lin in California.','reed12')
 
+otherNames20[151]=['Tiffany Larson','Tiffany Marie Larson','Tiffany Marie Purington','Tiffany M. Purington']
+const haverhill189=(y,n)=>'https://www.ancestry.com/imageviewer/collections/1265/images/sid_9409_'+y+'_'+String(n).padStart(4,'0')
+const fitchburg189='https://www.fitchburgstate.edu/sites/default/files/documents/2024-11/Winter%20UG%20Grad.pdf#page='
+Object.assign(library,{
+ tifPortrait189:['Haverhill High School · Class of 2002, p. 121',haverhill189(2002,125)],
+ tifClub01189:['Haverhill High School · Clubs, 2001, p. 15',haverhill189(2001,19)],
+ tifClub02189:['Haverhill High School · Clubs, 2002, p. 15',haverhill189(2002,19)],
+ tifTeam01189:['Haverhill High School · Swimming and diving, 2001, p. 34',haverhill189(2001,38)],
+ tifTeam02189:['Haverhill High School · Swimming and diving, 2002, p. 34',haverhill189(2002,38)],
+ tifArchive189:['Haverhill High School · Yearbook archive','https://hhs.haverhill-ps.org/hhs-yearbook-archive'],
+ tifProgram189:['Fitchburg State University · Master of Education, p. 9',fitchburg189+'10'],
+ tifGrad189:['Fitchburg State University · Curriculum and Teaching, p. 10',fitchburg189+'11'],
+ tifList189:['Fitchburg State University · August degree list, p. 16',fitchburg189+'17'],
+ tifVideo189:['Fitchburg State University · Watch the ceremony from 1 h 03 min 33 s','https://www.youtube.com/watch?v=du36dGrZXl8&t=3813s'],
+ tifSchool189:['Cashman Elementary · School council minutes, April 17, 2025','https://resources.finalsite.net/images/v1752763362/schoolsamesburymagov/nb6k7tiqutpyonhgxity/CESSchoolCouncilMinutes4-17-25.pdf'],
+ tifCouncil189:['Cashman Elementary · School council','https://ces.amesburyma.gov/about-ces/ces-school-council'],
+ tifTeacher189:['Amesbury · FY2025 annual report, PDF p. 42','https://www.amesburyma.gov/ArchiveCenter/ViewFile/Item/450#page=42']
+})
+add([151,347],'2001','Two sisters in the same club','The Haverhill High School SADD photograph names Tiffany Larson in the second row and Christa Larson in the third. The following year Tiffany thanked Christa and their parents in her senior entry.','tifClub01189','tifArchive189')
+add(151,'2001–2002','Two years on the diving team','Tiffany’s senior entry lists diving in her junior and senior years. The swimming and diving captions put her in the second row in 2001 and the back row in 2002. The separate action photographs have no individual labels.','tifTeam01189','tifTeam02189')
+add(151,'2002','President of SADD','The 2002 club photograph names Tiffany Larson as president in the front row. Her senior entry records four years of membership. The back row lists Christina Larson, a different spelling from Christa in 2001.','tifClub02189')
+add(151,'2002','Tiffany Marie Larson at Haverhill High','Beside her portrait, Tiffany recalls Italy, summer days and time at the pool with friends. She lists tennis in her first two years and diving in her last two. The portrait and her message appear together at the lower right of page 121.','tifPortrait189','tifArchive189')
+add([151,159],'2008','The Purington name','The family tree records Tiffany’s marriage to Troy Marcus Purington in Lawrence on June 14, 2008. The date and place still need independent confirmation. Her grandfather’s 2006 notice names Tiffany Larson, and her grandmother’s 2020 notice names Tiffany Purington.',151,'maryJimOb187','maryOb187')
+add(151,'31 Aug 2024','A master’s degree in education','Fitchburg State University lists Tiffany M. Purington of Amesbury under Curriculum and Teaching in the Master of Education program. The degree list gives August 31 as the award date.','tifProgram189','tifGrad189','tifList189')
+add(151,'20 Dec 2024','Winter commencement at Fitchburg State','The university held its winter ceremony in December. The recording includes Tiffany’s name around 1 hour and 3 minutes, 40 seconds into the ceremony. The link starts a few seconds earlier.','tifVideo189')
+add(151,'17 Apr 2025','Teaching and serving on the school council','Amesbury’s annual report lists Tiffany as a Title I teacher. She also served as a parent representative on the Charles C. Cashman Elementary School Council. The minutes list her among those present on April 17.','tifSchool189','tifCouncil189','tifTeacher189')
+
+library.shelleyCleanup189=['Milton Patch · Milton High School Lacrosse Players Hold Spring Clean-up, April 12, 2012','https://patch.com/massachusetts/milton/milton-high-school-lacrosse-players-hold-spring-clean-up']
+library.brooksTeam189=['Milton Patch · Boys lacrosse season preview, 2011','https://patch.com/massachusetts/milton/milton-high-boys-lacrosse-hopes-to-achieve-success-wi44d30c7bc6']
+people[535].alias+=' Shelly Gallagher Michelle Burke'
+otherNames20[535]=[...new Set([...(otherNames20[535]||[]),'Shelley Gallagher','Shelly Gallagher','Michelle Burke','Michelle Gallagher','Michelle Burke Gallagher'])]
+add(535,'31 Mar 2012','Organizing a spring cleanup in Milton','Shelley helped coordinate work assignments for the Milton High boys’ lacrosse team. More than 50 players worked at over 30 properties and raised more than $2,000. Coach Ben Midura thanked her in the April 12 report, which spells her name Shelly Gallagher and identifies her as varsity player Brooks Gallagher’s mother. The family confirms the connection. Neither gallery photograph identifies Shelley.','shelleyCleanup189','brooksTeam189')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
@@ -6277,9 +6310,9 @@ const maryPhotos187=[
  ["father79.png","maryFather187","Godfrey and Jim in one notice","The Boston Globe · November 23, 1979, p. 48","The notice for Godfrey G. Larson identifies his son as Godfrey J. (Jim) Larson of Burlington.",7,[godfreyLarson188,149]],
  ["mother80.png","maryMother187","Mary’s mother, Mary C. Ryan","The Boston Globe · March 9, 1980, p. 59","The notice for Mary C. (Penney) Ryan names her daughter Mrs. Mary V. Larson of Burlington and the other three Ryan children.",6,[53,52,148,152,50,157]],
  ["mem.png","maryTown187","Burlington remembers Mary","Burlington annual report · 2020, p. 8","Mary’s line at the foot of this excerpt gives her date of death, her position as assistant town accountant and her retirement year, 1988.",4,[148]],
- ["jimob.png","maryJimOb187","Jim’s Globe obituary","The Boston Globe · October 13, 2006, p. 58","Jim’s notice names Mary V. (Ryan), Elizabeth Devine and James Larson. The last line records his membership in Local 25.",5,[149,148,343,150]],
+ ["jimob.png","maryJimOb187","Jim’s Globe obituary","The Boston Globe · October 13, 2006, p. 58","Jim’s notice names Mary V. (Ryan), Elizabeth Devine and James Larson. The last line records his membership in Local 25.",5,[149,148,343,150,151,347]],
  ["sister07.png","marySister187","Mary in Kathleen’s notice","The Boston Globe · July 10, 2007, p. C7","Kathleen (Ryan) Rynne’s notice names her sisters Mary Larson of Burlington and Theresa Hinckley of Osterville and her brother William Ryan of Quincy.",6,[152,148,157,50,153,155]],
- ["maryob.png","maryOb187","Mary’s Globe obituary","The Boston Globe · January 23, 2020, p. C7","Mary’s notice names her husband Jim, their children and grandchildren, and all three of her siblings. It gives Chestnut Hill Cemetery in Burlington as her burial place.",5,[148,149,343,150,50,157,152]]
+ ["maryob.png","maryOb187","Mary’s Globe obituary","The Boston Globe · January 23, 2020, p. C7","Mary’s notice names her husband Jim, their children and grandchildren, and all three of her siblings. It gives Chestnut Hill Cemetery in Burlington as her burial place.",5,[148,149,343,150,50,157,152,151,347]]
 ].map(([file,source,title,when,caption,page,ids])=>{
  const a={id:148,also:[],key:album.length,source,title,when,caption,contextOnly:true,related:ids.filter(i=>i!==148),file:maryDir187+file,pdf:maryAlbum187+'#page='+page}
  if(ids.length)a.namedInRecord=ids
@@ -6315,6 +6348,23 @@ for(const a of timPhotos188){
  if(a.source==='timFather188'){a.namedInRecord=[348,157,349,350,351];a.related=[348,157,350,351]}
 }
 portrait20(349,timPhotos188[0],193,234,361,387,566)
+
+const tifDir189='photos/research/tiffany-purington/',tifAlbum189=tifDir189+'Tiffany-Larson-Purington.pdf'
+const tifPhotos189=profileRecords184(151,tifDir189,tifAlbum189,[
+ ['portrait.jpg','tifPortrait189','Tiffany Marie Larson’s senior portrait','Haverhill High School · Class of 2002','The portrait appears beside Tiffany’s name on page 121.',1,'yearbook'],
+ ['entry.jpg','tifPortrait189','Tiffany’s senior message','Haverhill High School · Class of 2002','The entry pairs Tiffany’s portrait with her activities and a thank-you to her parents and Christa.',1,'yearbook'],
+ ['senior-page.jpg','tifPortrait189','The full senior page','Haverhill High School · 2002, p. 121','Tiffany’s entry is the last one at bottom right. Her name and activities appear to the left of her portrait.',1,'yearbook'],
+ ['clubs-2001.jpg','tifClub01189','Tiffany and Christa in SADD','Haverhill High School · 2001, p. 15','The lower right caption names Tiffany in the second row and Christa in the third row.',2,'group'],
+ ['clubs-2002.jpg','tifClub02189','SADD officers and members','Haverhill High School · 2002, p. 15','The lower left caption lists Tiffany Larson as president in the first row.',2,'group'],
+ ['swim-2001.jpg','tifTeam01189','The 2001 swimming and diving team','Haverhill High School · 2001, p. 34','The caption beneath the lower team photograph lists Tiffany in the second row.',3,'group'],
+ ['swim-2002.jpg','tifTeam02189','The 2002 swimming and diving team','Haverhill High School · 2002, p. 34','The team caption lists Tiffany fourth in the back row. The individual action photographs are unlabeled.',3,'group'],
+ ['education.jpg','tifGrad189','Curriculum and Teaching','Fitchburg State University · 2024','Two excerpts from the winter program pair the degree heading on printed page 9 with Tiffany’s name and hometown on page 10.',5],
+ ['degree-list.jpg','tifList189','Degrees awarded on August 31','Fitchburg State University · 2024','The date heading and Tiffany’s entry both come from printed page 16 of the winter commencement program.',5],
+ ['cashman.jpg','tifSchool189','Cashman school council minutes','Amesbury · April 17, 2025','The attendance list records Tiffany Purington as a parent representative.',5]
+])
+for(const a of tifPhotos189)if(a.groupRecord)yearbookPhotos.add(a)
+tifPhotos189[3].related=[347]
+portrait20(151,tifPhotos189[0],283,300,546,565,639)
 
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
@@ -7327,6 +7377,10 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
+  if(e.refs.some(k=>/^tif.*189$/.test(k))){
+   const items=tifPhotos189.filter(a=>e.refs.includes(a.source))
+   return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')+'<br>').join('')+refs(e)
+  }
   if(e.refs.some(k=>/^tim.*188$/.test(k))){
    const items=timPhotos188.filter(a=>e.refs.includes(a.source))
    return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')+'<br>').join('')+refs(e)
@@ -7619,6 +7673,7 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    (i===151?'<div class="tagRelated"><h3>Tiffany’s album</h3>'+direct(tifAlbum189,'From Haverhill High to Fitchburg State (PDF)')+'</div>':'')+
     ([349,350].includes(i)?'<div class="tagRelated"><h3>Tim’s album</h3>'+direct(timAlbum188,'Hockey and lacrosse at Lincoln-Sudbury (PDF)')+'</div>':'')+
     ([148,149].includes(i)?'<div class="tagRelated"><h3>Mary’s album</h3>'+direct(maryAlbum187,'The Ryans and Larsons (PDF)')+'</div>':'')+
     ([155,rynne124.deborah].includes(i)?'<div class="tagRelated"><h3>Fran’s album</h3>'+direct(franAlbum186,'From English High to Canton (PDF)')+'</div>':'')+

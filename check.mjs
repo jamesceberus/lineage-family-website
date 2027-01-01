@@ -89,6 +89,11 @@ if(people[349].name!=='Timothy C. Reed'||people[349].partner!==526||portraits[34
  timPhotos188.length!==17||!timPhotos188.every((a,i)=>library[a.source]?.[1]?.startsWith('https://')&&factsFor(349).some(e=>e.refs.includes(a.source))&&
  (i<4?yearbookPhotos.has(a)&&photoPeople(a).join()==='349':!photoPeople(a).length&&relatedPhotos(349).includes(a)))||
  !relatedPhotos(350).includes(timPhotos188[14])||!relatedPhotos(348).includes(timPhotos188[16]))throw Error('Reed family, photographs or records')
+if(people[151].b||people[151].parents.join()!=='150'||people[151].partner!==159||portraits[151].key!==tifPhotos189[0].key||
+ tifPhotos189.length!==10||!tifPhotos189.every((a,i)=>library[a.source]?.[1]?.startsWith('https://')&&factsFor(151).some(e=>e.refs.includes(a.source))&&
+ (i<3?yearbookPhotos.has(a)&&photoPeople(a).join()==='151':!photoPeople(a).length&&relatedPhotos(151).includes(a)))||
+ !relatedPhotos(347).includes(tifPhotos189[3])||!['maryJimOb187','maryOb187'].every(k=>relatedPhotos(151).some(a=>a.source===k))||
+ !factsFor(535).some(e=>e.refs.includes('shelleyCleanup189')&&e.body.includes('Brooks Gallagher')))throw Error('Tiffany Larson Purington or Shelley Gallagher records')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})
