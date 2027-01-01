@@ -1523,15 +1523,16 @@ const barbara169=(()=>{
 
 // Newspaper text belongs in related records, outside the portrait and face indexes.
 const burkePapers170=[
- {id:535,also:[],file:'photos/research/Shelley-Burke-Paxton-1970.jpg',source:'paxton170',title:'The Paxton puppet show',when:'November 22, 1970',caption:'The second paragraph names Michelle Burke. The four classmates gave their first show the day before this report appeared.'},
+ {id:535,also:[],file:'photos/research/Shelley-Burke-Paxton-1970.jpg',source:'paxton170',title:'The Paxton puppet show',when:'November 22, 1970',caption:'The family confirms that Michelle Burke in the second paragraph is Shelley. The four classmates gave their first show the day before this report appeared.'},
  {id:532,also:[533,534,48,535,edmundBurke170],file:'photos/research/Robert-B-Burke-Worcester-1993.jpg',source:'burkeNotice170',title:'Robert B. Burke’s obituary',when:'April 4, 1993',caption:'The second paragraph names Robert’s wife Cynthia and all four children. Shelley appears here as Michelle Gallagher of Milton.'}
 ]
-for(const item of burkePapers170)album.push(Object.assign(item,{key:album.length,contextOnly:true}))
+for(const item of burkePapers170)album.push(Object.assign(item,{key:album.length,contextOnly:true,namedInRecord:[item.id,...item.also]}))
 
-// The printed name differs from the obituary. Keep the page untagged.
-const burkeYearbook170={id:edmundBurke170,also:[],key:album.length,source:'dyBurke170',file:'photos/research/Burke-Dennis-Yarmouth-1978.jpg',title:'Edmond Burke · Likely match',when:'Dennis-Yarmouth Regional High School · 1978',caption:'The middle portrait on the left is labeled Edmond Burke. His ambition appears on the last line beside the photograph. The family believes this is Edmund Burke II.',yearbookPage:true,contextOnly:true}
+// The family identified the middle portrait on the left. Preserve the printed spelling in the caption.
+const burkeYearbook170={id:edmundBurke170,also:[],key:album.length,source:'dyBurke170',file:'photos/research/Burke-Dennis-Yarmouth-1978.jpg',title:'Edmund Burke II · Senior portrait',when:'Dennis-Yarmouth Regional High School · 1978',caption:'The family identified Edmund Burke II in the middle portrait on the left, labeled “Edmond Burke.” His ambition to fly appears on the last line beside the photograph.',yearbookPage:true}
 album.push(burkeYearbook170)
 yearbookPhotos.add(burkeYearbook170)
+portrait20(edmundBurke170,burkeYearbook170,466,1630,548,2560,3344)
 
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.

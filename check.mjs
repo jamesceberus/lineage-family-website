@@ -19,7 +19,9 @@ if (people[535].id !== 'worcester-shelley' || !people[535].alias.includes('Miche
 if (people[edmundBurke170].parents.join() !== '532' || !people[532].children.includes(edmundBurke170)) throw Error('Burke parent link')
 if (!burkePapers170.every(a=>relatedPhotos(535).includes(a)&&!photoPeople(a).length&&library[a.source][1].startsWith('https://www.newspapers.com/image/'))) throw Error('Burke newspaper records')
 if (!relatedPhotos(edmundBurke170).includes(burkePapers170[1])) throw Error('Missing Burke obituary')
-if (!relatedPhotos(edmundBurke170).includes(burkeYearbook170) || photoPeople(burkeYearbook170).length) throw Error('Unconfirmed portrait must stay untagged')
+if (!burkePapers170.every(a=>a.namedInRecord.includes(535)) || !burkePapers170[1].namedInRecord.includes(edmundBurke170)) throw Error('Burke document tags')
+if (photoPeople(burkeYearbook170).join() !== String(edmundBurke170) || !taggedPhotos(edmundBurke170).includes(burkeYearbook170) || relatedPhotos(edmundBurke170).includes(burkeYearbook170)) throw Error('Burke senior page tag')
+if (portraits[edmundBurke170]?.key !== burkeYearbook170.key || !portraits[edmundBurke170].windowStyle) throw Error('Missing Burke portrait')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})

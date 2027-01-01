@@ -3950,11 +3950,11 @@ const edmundBurke170=people.length
  people[father].children.push(i)
  library[i]=library.burkeNotice170
  add(shelley,'1958','Michelle, known as Shelley','Her family remembers her as Shelley Burke and confirms that she is Michelle Burke Gallagher. Two public record indexes give 1958 as her birth year. Her father’s obituary names her as Michelle Gallagher of Milton, Massachusetts.','shelley170','burkeNotice170')
- add(shelley,'21 Nov 1970','A puppet show for 150 children','Four twelve-year-olds from Paxton Center School staged their first puppet show at Paxton Congregational Church. Michelle Burke and her three classmates used puppets from Germany to perform Hansel and Gretel, Little Red Riding Hood and a story inspired by Sesame Street. They raised $54 for a Worcester charity. The name, age and town fit Shelley, and her family believes this was her.','paxton170')
+ add(shelley,'21 Nov 1970','A puppet show for 150 children','Four twelve-year-olds from Paxton Center School staged their first puppet show at Paxton Congregational Church. Michelle Burke and her three classmates used puppets from Germany to perform Hansel and Gretel, Little Red Riding Hood and a story inspired by Sesame Street. They raised $54 for a Worcester charity. Her family confirms that Michelle was Shelley.','paxton170')
  add(father,'1972','From Paxton to West Dennis','Robert moved to Paxton in 1959 and to West Dennis in 1972. He worked as assistant manager of Hyannis Airport and ran an agency specializing in aircraft insurance.','burkeNotice170')
  add([father,mother,robert,lisa,shelley,i],'4 Apr 1993','The four Burke siblings','Robert B. Burke’s obituary names his wife, Cynthia Thoreen Burke, and his four children. Robert B. Burke lived in Longmeadow, Edmund Burke II in Brewster, Lisa F. Burke in New York City and Michelle Gallagher in Milton.','burkeNotice170')
- add(shelley,'2011','A history event in Milton','Milton Patch lists a Shelley Gallagher on the Forbes House Museum committee that planned a reenactment of Governor Thomas Hutchinson’s departure. The name and town match Shelley. The article gives no family details to confirm the identification.','milton170')
- add(i,'1978','An ambition to fly','The family remembers Edmund as a pilot. On page 176 of the Dennis-Yarmouth yearbook, a senior named Edmond Burke lists gymnastics all four years and writes that his ambition is “To fly and retire at an early age.” He gives his nicknames as Ned and Ed and remembers West Dennis Beach. His age, Cape Cod ties and interest in flying make this a likely match. His father’s obituary spells the name Edmund.','dyBurke170')
+ add(shelley,'2011','A history event in Milton','Shelley served on the Forbes House Museum committee that planned a reenactment of Governor Thomas Hutchinson’s departure from Milton. Her family confirmed the identification in Milton Patch, which lists her as Shelley Gallagher.','milton170')
+ add(i,'1978','An ambition to fly','In his senior yearbook, Edmund listed four years of gymnastics, recalled West Dennis Beach and gave his nicknames as Ned and Ed. His ambition was “To fly and retire at an early age.” His family confirms he became a pilot and identifies him on page 176, where the school spelled his name Edmond. His father’s obituary uses Edmund.','dyBurke170')
 }
 
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
@@ -5521,15 +5521,16 @@ const barbara169=(()=>{
 
 // Newspaper text belongs in related records, outside the portrait and face indexes.
 const burkePapers170=[
- {id:535,also:[],file:'photos/research/Shelley-Burke-Paxton-1970.jpg',source:'paxton170',title:'The Paxton puppet show',when:'November 22, 1970',caption:'The second paragraph names Michelle Burke. The four classmates gave their first show the day before this report appeared.'},
+ {id:535,also:[],file:'photos/research/Shelley-Burke-Paxton-1970.jpg',source:'paxton170',title:'The Paxton puppet show',when:'November 22, 1970',caption:'The family confirms that Michelle Burke in the second paragraph is Shelley. The four classmates gave their first show the day before this report appeared.'},
  {id:532,also:[533,534,48,535,edmundBurke170],file:'photos/research/Robert-B-Burke-Worcester-1993.jpg',source:'burkeNotice170',title:'Robert B. Burke’s obituary',when:'April 4, 1993',caption:'The second paragraph names Robert’s wife Cynthia and all four children. Shelley appears here as Michelle Gallagher of Milton.'}
 ]
-for(const item of burkePapers170)album.push(Object.assign(item,{key:album.length,contextOnly:true}))
+for(const item of burkePapers170)album.push(Object.assign(item,{key:album.length,contextOnly:true,namedInRecord:[item.id,...item.also]}))
 
-// The printed name differs from the obituary. Keep the page untagged.
-const burkeYearbook170={id:edmundBurke170,also:[],key:album.length,source:'dyBurke170',file:'photos/research/Burke-Dennis-Yarmouth-1978.jpg',title:'Edmond Burke · Likely match',when:'Dennis-Yarmouth Regional High School · 1978',caption:'The middle portrait on the left is labeled Edmond Burke. His ambition appears on the last line beside the photograph. The family believes this is Edmund Burke II.',yearbookPage:true,contextOnly:true}
+// The family identified the middle portrait on the left. Preserve the printed spelling in the caption.
+const burkeYearbook170={id:edmundBurke170,also:[],key:album.length,source:'dyBurke170',file:'photos/research/Burke-Dennis-Yarmouth-1978.jpg',title:'Edmund Burke II · Senior portrait',when:'Dennis-Yarmouth Regional High School · 1978',caption:'The family identified Edmund Burke II in the middle portrait on the left, labeled “Edmond Burke.” His ambition to fly appears on the last line beside the photograph.',yearbookPage:true}
 album.push(burkeYearbook170)
 yearbookPhotos.add(burkeYearbook170)
+portrait20(edmundBurke170,burkeYearbook170,466,1630,548,2560,3344)
 
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
@@ -6689,7 +6690,7 @@ const atlasRoute=(()=>{
  function tagPreview(i,pics){
   if(i===edmundBurke170){
    const a=burkeYearbook170
-   return '<div class="tagHead"><h3>Class of 1978 · Likely match</h3>'+btn('tab:Photos','All records','class="tagOpen"')+'</div>'+
+   return '<div class="tagHead"><h3>Edmund · Class of 1978</h3>'+btn('tab:Photos','All records','class="tagOpen"')+'</div>'+
     btn('photo:'+a.key,'<img src="'+a.file+'" alt="Dennis-Yarmouth senior page with Edmond Burke at middle left"><span>Open page 176 · Dennis-Yarmouth Regional High School</span>','class="bcProcession122"')+
     btn('photo:'+burkePapers170[1].key,'Read Robert B. Burke’s obituary','class="alink"')
   }
@@ -6964,6 +6965,7 @@ const atlasRoute=(()=>{
   light(i)
  }
  function namesInPhoto(a){
+  if(a.namedInRecord)return '<h3>Named in this record</h3>'+a.namedInRecord.map(i=>pill(i)).join('')
   const ids=photoPeople(a)
   if(!ids.length)return '<h3>Related profile</h3>'+pill(a.id)
   return '<h3>In this photo</h3>'+ids.map(i=>btn('tagged:'+i,face(i)+'<span>'+name(i)+'<small>'+photoCount(taggedPhotos(i).length)+'</small></span>','class="arow"')).join('')

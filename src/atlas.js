@@ -142,7 +142,7 @@ const atlasRoute=(()=>{
  function tagPreview(i,pics){
   if(i===edmundBurke170){
    const a=burkeYearbook170
-   return '<div class="tagHead"><h3>Class of 1978 · Likely match</h3>'+btn('tab:Photos','All records','class="tagOpen"')+'</div>'+
+   return '<div class="tagHead"><h3>Edmund · Class of 1978</h3>'+btn('tab:Photos','All records','class="tagOpen"')+'</div>'+
     btn('photo:'+a.key,'<img src="'+a.file+'" alt="Dennis-Yarmouth senior page with Edmond Burke at middle left"><span>Open page 176 · Dennis-Yarmouth Regional High School</span>','class="bcProcession122"')+
     btn('photo:'+burkePapers170[1].key,'Read Robert B. Burke’s obituary','class="alink"')
   }
@@ -417,6 +417,7 @@ const atlasRoute=(()=>{
   light(i)
  }
  function namesInPhoto(a){
+  if(a.namedInRecord)return '<h3>Named in this record</h3>'+a.namedInRecord.map(i=>pill(i)).join('')
   const ids=photoPeople(a)
   if(!ids.length)return '<h3>Related profile</h3>'+pill(a.id)
   return '<h3>In this photo</h3>'+ids.map(i=>btn('tagged:'+i,face(i)+'<span>'+name(i)+'<small>'+photoCount(taggedPhotos(i).length)+'</small></span>','class="arow"')).join('')
