@@ -61,6 +61,10 @@ if (portraits[38]?.source!=='kerry20' || kerryPhotos181.length!==16 ||
  !kerryPhotos181.every((a,i)=>library[a.source]?.[1]?.startsWith('https://') && factsFor(38).some(e=>e.refs.includes(a.source)) &&
  (i===0 ? photoPeople(a).join()==='38' && a.faceBox : relatedPhotos(38).includes(a)&&!photoPeople(a).length)) ||
  !factsFor(38).every(e=>e.refs.every(k=>library[k]?.[1]))) throw Error('Kerry Hennessy records or photo tags')
+if (people[389].name!=='Finn Brown' || portraits[389]?.key!==finnPhotos182[0].key || finnPhotos182.length!==7 ||
+ !finnPhotos182.every((a,i)=>library[a.source]?.[1]?.startsWith('https://') && factsFor(389).some(e=>e.refs.includes(a.source)) &&
+ (i<2 ? photoPeople(a).join()==='389' : relatedPhotos(389).includes(a)&&!photoPeople(a).length)) ||
+ !factsFor(389).every(e=>e.refs.every(k=>library[k]?.[1]))) throw Error('Finn Brown sources and photographs')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})

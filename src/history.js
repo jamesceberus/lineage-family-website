@@ -2500,6 +2500,30 @@ add(38,'2015', 'Carnegie Mellon and the Television Academy', 'Kerry finished her
 add(38,'', 'America’s Got Talent', 'The design teams for seasons 13 and 15 both credited Kerry as an assistant art director. Her Art Directors Guild portfolio also lists art direction for Is It Cake?, The Masked Singer, The Masked Dancer and World of Dance.', 'kerryAGT13181', 'kerryAGT15181', 'guild20')
 add(38,'2025', 'Designing the 75th Emmy Awards broadcast', 'The Art Directors Guild’s 2025 awards program names Kerry and Alana Billingsley as the two art directors for the 75th Emmy Awards broadcast. The Guild nominated the production in its variety special category.', 'kerryEmmy181', 'kerryStage181')
 
+people[389].alias='Finnian Brown, Finnian C. Brown'
+Object.assign(library,{
+ finnYC182:["Y Combinator · Aqua Voice founders", "https://www.ycombinator.com/companies/aqua-voice"],
+ finnFounders182:["Fondo · The Aqua Voice launch", "https://fondo.com/blog/aquavoice-launches"],
+ finnTreasure182:["Boise State · 2013 Frank Church Debates, entries", "https://forensicstournament.net/treasurevalleyfrankchurch/13/entries"],
+ finnState14182:["Idaho state debate · March 2014, p. 42", "https://idhsaa.org/asset/document/70-2013-14Champ.pdf#page=3"],
+ finnWhitman182:["Whitman College · 2014 tournament entries", "https://forensicstournament.net/WhitmanHSTournament/14/entries"],
+ finnState15182:["Idaho state debate · March 2015, p. 3", "https://idhsaa.org/asset/document/70-15-16%20State%20Champions.pdf#page=3"],
+ finnCouncil182:["The Harvard Crimson · September 14, 2015", "https://www.thecrimson.com/article/2015/9/14/136-declare-uc-candidacy/"],
+ finnThesis182:["Harvard Economics · Thesis register, p. 27", "https://www.economics.harvard.edu/sites/g/files/omnuum5991/files/2026-08/ArchivedThesis1999_2026.pdf#page=27"],
+ finnLaunch182:["Aqua Voice · March 26, 2024 launch announcement", "https://news.ycombinator.com/item?id=39828686"],
+ finnDesktop182:["Finn Brown · December 11, 2024 release", "https://news.ycombinator.com/item?id=42388173"],
+ finnDemo182:["Aqua Voice · Desktop demonstration", "https://www.youtube.com/watch?v=yFtMQdLwLGA"],
+ finnAvalon182:["Aqua Voice · Avalon technical report", "https://app.aquavoice.com/research/avalon-model-card.pdf"],
+ finnWriting182:["Aqua Voice · Finnian Brown’s articles", "https://aquavoice.com/blog/author/finnian-brown"]
+})
+add(389,'','Finn and his father','Steven helped Finn set up Dragon Dictation in sixth grade so he could write school papers by voice. By college, Finn was keeping his own tests of how accurately the software transcribed his words. He and Jack McIntire shared that story when they introduced Aqua Voice.','finnLaunch182','brown')
+add(389,'Jan 2013','Debating for Boise High','In the rookie policy division of the Frank Church Debates at Boise State, Finn paired with Luke Radice. In fall 2014, Whitman College listed Finn for both open policy debate and impromptu speaking.','finnTreasure182','finnWhitman182')
+add(389,'2014–2015','Third in Idaho, twice','Finn Brown and Drew Meyers of Boise High tied for third in Class A policy debate at Borah High School. A year later, the same pair tied for third again at Madison High School.','finnState14182','finnState15182')
+add(389,'14 Sep 2015','A freshman campaign at Harvard','The Harvard Crimson listed Finnian C. Brown, Class of 2019, among the Elm Yard candidates for the Undergraduate Council.','finnCouncil182')
+add(389,'2019','The Panic of 1873','Finn studied how banks’ behavior affected economic output during the Panic of 1873. Harvard’s economics department lists Jeremy Stein as his thesis adviser.','finnThesis182')
+add(389,'26 Mar 2024','Building Aqua Voice','Finn and Jack McIntire co-founded Aqua Voice and joined Y Combinator’s Winter 2024 group. Their first editor let writers dictate a passage, correct a word or turn a paragraph into a list by speaking. Y Combinator lists Finn as CEO and Jack as CTO.','finnYC182','finnFounders182','finnLaunch182')
+add(389,'11 Dec 2024','Dictating across apps','Finn announced a desktop version of Aqua Voice that let writers dictate into different applications. He and Jack also co-wrote the technical report on Avalon, their speech recognition model.','finnDesktop182','finnDemo182','finnAvalon182','finnWriting182')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')

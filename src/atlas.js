@@ -67,6 +67,10 @@ const atlasRoute=(()=>{
   if(e.refs.includes('sarah92'))return direct(library.sarah92[1],'Sarah’s memorial and family video')
   if(e.title==='Richard in Rifle, Colorado')return direct(library.savinoFamily[1],'Read the 1984 clipping')
   if(e.refs.includes('sekretaPilot86'))return direct(library.sekretaPilot86[1],'99 News · September–October, page 23')
+  if(e.refs.some(k=>/^finn.*182$/.test(k))){
+   const scans=finnPhotos182.filter(a=>e.refs.includes(a.source))
+   return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
+  }
   if(e.refs.some(k=>/^kerry.*181$/.test(k))){
    const scans=kerryPhotos181.filter(a=>e.refs.includes(a.source))
    return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
@@ -271,6 +275,7 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    (i===389?'<div class="tagRelated"><h3>Finn’s albums</h3><a class="alink" target="_blank" rel="noreferrer" href="'+finnAlbum182+'">Boise, Harvard and Aqua Voice (PDF)</a><br><a class="alink" target="_blank" rel="noreferrer" href="'+finnPages182+'">Family obituary, debate results and thesis register (PDF)</a></div>':'')+
     (i===38?'<div class="tagRelated"><h3>Kerry’s albums</h3><a class="alink" target="_blank" rel="noreferrer" href="'+kerryDesign181+'">From Bentley to the Emmy Awards (PDF)</a><br><a class="alink" target="_blank" rel="noreferrer" href="'+kerryCMU181+'">Carnegie Mellon stage designs (PDF)</a></div>':'')+
     (i===385?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+jonesAlbum180+'">Jeralyn’s Dallas yearbooks and Boise newspaper clippings (PDF)</a></div>':'')+
     ([385,375].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+jones87[0].pdf+'">Jeralyn and Steven’s photographs (PDF)</a></div>':'')+

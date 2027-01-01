@@ -1719,6 +1719,26 @@ const kerryPhotos181=[
  return a
 })
 
+const finnDir182='photos/research/finn-brown/'
+const finnAlbum182=finnDir182+'Finn-Brown-Boise-Harvard-Aqua.pdf'
+const finnPages182=finnDir182+'Finn-Brown-Original-Pages.pdf'
+const finnPhotos182=[
+ ['Finnian-Brown-Y-Combinator','finnYC182','Finnian Brown','Y Combinator · Winter 2024 cohort','Y Combinator’s founder directory identifies Finn as CEO of Aqua Voice and a member of Harvard’s Class of 2019.',1,'portrait'],
+ ['Finn-Brown-Aqua-Voice-Founders','finnFounders182','The Aqua Voice founders','Y Combinator','Finn Brown and Jack McIntire outside Y Combinator. Fondo names both founders without specifying who is on each side.',4,'group'],
+ ['Jack-Brown-2023','brown','Jack Brown’s fifteen grandchildren','Wood River Weekly · 13 Dec 2023','The middle column names Finn and Reverie together. The portrait shows their grandfather Jack.',1],
+ ['Boise-2014','finnState14182','Boise High at Borah','14–15 Mar 2014 · Page 42','The left column lists Finn and Drew Meyers in a tie for third in Class A policy debate.',2],
+ ['Boise-2015','finnState15182','Boise High at Madison','13–14 Mar 2015 · Page 3','A year later, the same pair shared third place again. Look under Policy on the left.',3],
+ ['Thesis-2019','finnThesis182','Finn’s economics thesis','Harvard · 2019','The Reverse Pit of Doom: The Effect of Bank Behavior on Output during the Panic of 1873. Jeremy Stein advised Finn.',4],
+ ['Harvard-2019','finnThesis182','Harvard’s thesis register','Economics · Page 27','The sixth entry pairs Finnian Brown with his adviser and thesis title.',4]
+].map(([file,source,title,when,caption,page,kind])=>{
+ const a={id:389,also:[],key:album.length,source,title,when,caption,file:finnDir182+file+'.jpg',pdf:(kind?finnAlbum182:finnPages182)+'#page='+page}
+ if(kind==='portrait')a.faceBox=[36,17,128,200,200]
+ if(!kind)Object.assign(a,{contextOnly:true,namedInRecord:[389]})
+ album.push(a)
+ return a
+})
+portrait20(389,finnPhotos182[0],100,81,128,200,200)
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
