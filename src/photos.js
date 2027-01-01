@@ -50,14 +50,14 @@ function photosPage(){
  <div class="plateTag"><button class="secondary" data-page="plates">${icon('book')} Golden Clan illustration guide</button></div><div class="albumFilters" role="group" aria-label="Filter photographs">${Object.keys(categories).map(k=>`<button aria-pressed="${k===albumFilter}" data-collection="${k}">${k==='Landucci'?'Landucci &amp; Serratto':k}</button>`).join('')}</div>
  ${['Landucci','All photos'].includes(albumFilter)?watch35(null):''}
  <div class="photoGrid">${photos.map(a=>`<button class="print ${a.wide||''}" data-photo="${a.key}">
- <span class="printImage"><img class="pic${a.key}" src="${a.file}" alt="" loading="lazy"></span>
+ <span class="printImage"><img class="pic${a.key}" src="${a.thumb||a.file}" alt="" loading="lazy"></span>
  <span class="printText"><span class="serif">${a.title}</span><small>${a.when}</small></span></button>`).join('')}</div></div>`
 }
 function photoStrip(p){
  const tagged=taggedPhotos(p.i),related=relatedPhotos(p.i),group=[...tagged,...related]
  if(!group.length)return plateTag(p.i)
  const hint=portraits[p.i]?.focus?'<button class="portraitSource20" data-photo="'+portraits[p.i].key+'" data-album-person="'+p.i+'">'+icon('photos')+' View original photograph</button>':''
- const strip=items=>`<div class="film">${items.map(a=>`<button data-photo="${a.key}" data-album-person="${p.i}" aria-label="Enlarge ${a.title}, ${a.when}"><img class="pic${a.key}" alt="" src="${a.file}"><span>${icon('photos')} ${a.when}</span></button>`).join('')}</div>`
+ const strip=items=>`<div class="film">${items.map(a=>`<button data-photo="${a.key}" data-album-person="${p.i}" aria-label="Enlarge ${a.title}, ${a.when}"><img class="pic${a.key}" alt="" src="${a.thumb||a.file}"><span>${icon('photos')} ${a.when}</span></button>`).join('')}</div>`
  return hint+plateTag(p.i)+(tagged.length?'<button class="secondary classicTags" data-tagged="'+p.i+'">'+icon('photos')+' Photos of '+photoName(p.i)+' ('+tagged.length+')</button>'+strip(tagged):'')+(related.length?'<h3>Related items</h3>'+strip(related):'')
 }
 function viewPhoto(key,fromPerson){
@@ -1577,6 +1577,30 @@ const john173=(()=>{
  georgetownPortrait.pdf=senior.pdf
  return {deke,council,home,business,barbara,guild,panel,ziegler,carey,notice,senior}
 })()
+
+const johnWar174=(()=>{
+ const path='photos/research/john-hennessy-wwii/'
+ const pdf=path+'John-Hennessy-Army-Reports.pdf'
+ const documents=[{
+  source:'johnLegion174',file:path+'legion-of-merit.jpg',pdf,
+  title:'Legion of Merit · Award index card',when:'10 Sep 1946',
+  caption:'The card names Lt. Col. John F. Hennessey, O-909203. His officer number links this spelling to John F. Hennessy in the Air Services Division reports. The card gives the date and number of the order. The full citation remains unlocated.'
+ },...johnReports174.map(({source,date,when,title,caption},i)=>({
+  source,when,title,caption,file:path+date+'.webp',thumb:path+date+'-small.webp',pdf:pdf+'#page='+(2+Math.floor(i/2))
+ }))]
+ return documents.map(item=>{
+  const a={...item,id:1,also:[],key:album.length,contextOnly:true,namedInRecord:[1]}
+  album.push(a)
+  return a
+ })
+})()
+
+const johnStar174={
+ id:1,also:[],key:album.length,source:'johnStar174',file:'photos/research/john-hennessy-wwii/1956-11-24-standard-star.jpg',
+ title:'John F. Hennessy · Iona College trustee',when:'Published 24 Nov 1956',faceBox:[0,47,631,631,3818],
+ caption:'The Standard-Star printed this photograph when Iona College named John a lay trustee. The profile identifies him as president of Syska and Hennessy and reports his wartime service and Legion of Merit. The newspaper does not date the portrait.'
+}
+album.push(johnStar174)
 
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.

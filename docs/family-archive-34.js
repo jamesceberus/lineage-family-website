@@ -1731,7 +1731,50 @@ add(0,'24 Feb 1976','Governor Carey’s appointment','Governor Hugh Carey appoin
 add(1,'1924','From the shipyard to MIT','A summer at Todd Shipyards convinced John that he preferred designing machinery to manual work. He earned his mechanical engineering degree at MIT and joined Clyde R. Place’s consulting office the following year.','syska')
 add([1,8],'30 Apr 1927','A wedding on Lexington Avenue','The family records Dorothy and John’s April 30 wedding at St. Vincent Ferrer Church on Lexington Avenue in Manhattan. The city index supplies the earlier license date.',1,8)
 add(1,'1928','Six drafting tables above Manhattan','John and Adolph G. Syska had met while working for Clyde R. Place. They opened their own office on the Graybar Building’s 29th floor in New York City. Their first room held six drafting tables.','syska')
-add(1,'','Engineering during World War II','John joined the Army Air Forces as a major and took charge of a construction office for the Rubber Reserve Corporation. His partner ran the business while John served.','syska')
+// Army Air Forces, Air Services Division. NARA groups frames in blocks of 1,000.
+const johnReports174=[
+ ["1943-10-23", "23 Oct 1943", 494, 1111, 453655848, "New York duty", "The October 23 report lists John F. Hennessy as a lieutenant colonel at Army Air Forces headquarters in Washington. He left for temporary duty in New York on October 22."],
+ ["1943-10-26", "26 Oct 1943", 494, 1122, 453655848, "Back from New York", "John returned to regular duty after the New York assignment. Both reports cite the headquarters letter order of October 21."],
+ ["1943-11-05", "5 Nov 1943", 470, 1485, 456468147, "The original entry", "The November 5 report groups John with an entry for Chicago on November 4. The next morning’s report corrects his destination to New York."],
+ ["1943-11-06", "6 Nov 1943", 470, 1486, 456468147, "New York, after all", "The clerk corrected the previous report. Lt. Col. J. F. Hennessy went to New York and other stops. The Chicago entry was an error."],
+ ["1943-11-08", "8 Nov 1943", 470, 1494, 456468147, "The corrected trip ends", "The return entry for J. F. Hennessy confirms New York and cites a November 3 headquarters order. The same officer number appears on all three reports."],
+ ["1943-11-25", "25 Nov 1943", 470, 1551, 456468147, "Three days of leave", "John’s line records three days of leave under Special Orders No. 274. The report gives no destination."],
+ ["1943-11-29", "29 Nov 1943", 470, 1558, 456468147, "Back on duty", "The November 29 report records John’s return to duty on November 28 following three days of leave."],
+ ["1943-12-02", "2 Dec 1943", 478, 1653, 459173555, "New York in December", "John left for temporary duty in New York and other stops on December 1. Headquarters issued the travel order that day."],
+ ["1943-12-07", "7 Dec 1943", 478, 1666, 459173555, "Return on December 5", "The Air Services Division recorded John’s return from New York on December 5 in its December 7 report."],
+ ["1943-12-20", "20 Dec 1943", 478, 1695, 459173555, "December travel orders", "John appears on a second December assignment to New York and other stops. The entry cites a December 17 headquarters order."],
+ ["1943-12-27", "27 Dec 1943", 478, 1710, 459173555, "December 26 return", "John returned from New York on December 26. The next line changes his status to “SIQ,” the Army’s abbreviation for sick in quarters."],
+ ["1943-12-31", "31 Dec 1943", 478, 1721, 459173555, "The last report of 1943", "The report lists John’s return to regular duty on December 30. The clerk wrote “SIQ to D” below his name."],
+ ["1944-01-05", "5 Jan 1944", 476, 1633, 461569102, "Orders for St. Louis", "John and Lt. Col. Axel E. Johnson appear together under a January 3 headquarters order. They left for St. Louis and other stops on January 4."],
+ ["1944-01-15", "15 Jan 1944", 476, 1643, 461569102, "Return from St. Louis", "The report records John’s return to regular duty on January 14. His name and officer number are on the line above the clerk’s correction."],
+ ["1944-01-29", "29 Jan 1944", 476, 1658, 461569102, "Two days of leave", "John took two days of leave under a January 27 special order. The branch assignment just above his line belongs to Capt. Valentine G. O’Connell."],
+ ["1944-02-01", "1 Feb 1944", 416, 1567, 463854075, "The January leave ends", "John returned to duty on January 31. The February 1 report cites the same January 27 special order that authorized his leave."],
+ ["1944-03-16", "16 Mar 1944", 465, 1985, 466174162, "March orders for New York", "The March 16 report lists John for temporary duty in New York under a March 13 headquarters letter order."],
+ ["1944-03-20", "20 Mar 1944", 465, 1995, 466174162, "Back at headquarters", "The Air Services Division lists his return from New York under the same March 13 order."],
+ ["1944-04-06", "6 Apr 1944", 450, 297, 468701464, "Orders for Philadelphia", "John went on temporary duty to Philadelphia and other stops under an April 3 headquarters order."],
+ ["1944-04-10", "10 Apr 1944", 450, 305, 468701464, "Return from Philadelphia", "The April 10 report lists his return from Philadelphia. His officer number and the April 3 order connect the two entries."],
+ ["1944-05-18", "18 May 1944", 451, 1990, 474100589, "Philadelphia again", "Another travel order, dated May 15, sent John to Philadelphia and other stops. His name is the final entry on the page."],
+ ["1944-05-22", "22 May 1944", 451, 1999, 474100589, "The second trip ends", "John returned from the Philadelphia assignment. The report cites the May 15 order."],
+ ["1944-05-26", "26 May 1944", 451, 2008, 474101590, "Houston orders", "John and Col. David G. Lingle are listed on separate lines for temporary duty to Houston, Texas, and other stops on May 25. Both entries cite a May 20 order."],
+ ["1944-06-12", "12 Jun 1944", 408, 1901, 477584324, "Return from Houston", "The middle initial is difficult to read. The name Hennessy, number O-909203 and May 20 order connect this return to John’s Houston assignment."],
+ ["1944-06-23", "23 Jun 1944", 408, 1937, 477584324, "Ashland, Kentucky", "The Washington report lists John F. Hennessy leaving on June 22 for temporary duty in Ashland, Kentucky, and other stops."],
+ ["1944-06-26", "26 Jun 1944", 408, 1946, 477584324, "Return from Ashland", "The June 26 report lists the return from Ashland on its second page. The middle initial looks like E, but the officer number, rank and destination match the June 23 report."]
+].map(([date,when,roll,frame,naid,title,caption])=>{
+ const source='aaf-'+date
+ library[source]=['National Archives · Morning report, '+when+' · Roll '+roll+', frame '+frame,'https://catalog.archives.gov/id/'+naid+'?objectPage='+((frame-1)%1000+1)]
+ return {source,date,when,title,caption}
+})
+Object.assign(library,{
+ johnVA174:['Department of Veterans Affairs · John F. Hennessy, BIRLS death file','https://www.ancestry.com/search/collections/2441/records/7432156'],
+ johnLegion174:['National Archives · Legion of Merit index card, image 203','https://catalog.archives.gov/id/148215070?objectPage=203'],
+ johnStar174:['The Standard-Star · November 24, 1956, p. 11','https://www.newspapers.com/image/926008738/'],
+ johnFuel174:['Federal Records of World War II · Vol. II, §292, Air Services Division','https://www.ibiblio.org/hyperwar/ATO/FRWW2-II/FRWW2-2.html#:~:text=The%20third%20branch%20of%20the%20Air%20Services%20Division'],
+ johnLingle174:['Air Force Historical Study No. 106 · Petroleum subcommittee, p. 65','https://www.ibiblio.org/hyperwar/AAF/AAFHS/AAFHS-106.pdf#page=136']
+})
+add(1,'17 Jun 1942','From his engineering office to the Army','Three days after turning forty, John entered military service. He joined the Army Air Forces as a major and headed a Rubber Reserve construction office that helped oversee nearly $600 million in construction. Adolph Syska ran their firm while John served.','johnVA174','syska')
+add(1,'23 Oct 1943','A lieutenant colonel in Washington','The Air Services Division recorded John’s trip to New York under officer number O-909203. Its morning reports track his departures, returns and days of leave. In November a clerk listed Chicago as his destination. The next morning the division corrected the entry to New York.','aaf-1943-10-23','aaf-1943-11-05','aaf-1943-11-06')
+add(1,'25 May 1944','Orders for Houston','John and Col. David G. Lingle left on temporary duty to Houston under the same May 20 order. An Air Force history identifies Lingle as a chairman of the petroleum subcommittee. The report does not say what the two men did in Texas.','aaf-1944-05-26','aaf-1944-06-12','johnLingle174')
+add(1,'10 Sep 1946','The Legion of Merit','John’s firm credited his work in the Aviation Petroleum Branch, which helped plan fuel supplies for military aircraft. His award card cites General Orders No. 96 of Army Air Forces headquarters. The clerk spelled his name Hennessey, but the rank and officer number O-909203 match the wartime reports under Hennessy.','johnLegion174','aaf-1943-10-23','syska','johnFuel174','johnStar174')
 add(1,'1962','Keeping the Frick’s paintings cool','When John wrote about his work at the Frick Collection, he remembered a problem from the 1930s. Chilled air would drop straight to the floor. His team hid specially designed nozzles behind the gallery grilles to carry the air across the room.','syska46')
 add(1,'1963','An engineering honor','The New York Association of Consulting Engineers awarded John its first founders medal. His firm also credits him with helping to develop New York City’s building code.','syska')
 add([8,9,12],'1910','The O’Gradys in Manhattan','John Joseph O’Grady, Alice Kinnelly and their daughter Dorothy all have Manhattan residence entries for 1910. John and Dorothy’s entries specify Ward 12. Their profiles also place them in Manhattan in 1915.',9,12,8)
@@ -4096,14 +4139,14 @@ function photosPage(){
  <div class="plateTag"><button class="secondary" data-page="plates">${icon('book')} Golden Clan illustration guide</button></div><div class="albumFilters" role="group" aria-label="Filter photographs">${Object.keys(categories).map(k=>`<button aria-pressed="${k===albumFilter}" data-collection="${k}">${k==='Landucci'?'Landucci &amp; Serratto':k}</button>`).join('')}</div>
  ${['Landucci','All photos'].includes(albumFilter)?watch35(null):''}
  <div class="photoGrid">${photos.map(a=>`<button class="print ${a.wide||''}" data-photo="${a.key}">
- <span class="printImage"><img class="pic${a.key}" src="${a.file}" alt="" loading="lazy"></span>
+ <span class="printImage"><img class="pic${a.key}" src="${a.thumb||a.file}" alt="" loading="lazy"></span>
  <span class="printText"><span class="serif">${a.title}</span><small>${a.when}</small></span></button>`).join('')}</div></div>`
 }
 function photoStrip(p){
  const tagged=taggedPhotos(p.i),related=relatedPhotos(p.i),group=[...tagged,...related]
  if(!group.length)return plateTag(p.i)
  const hint=portraits[p.i]?.focus?'<button class="portraitSource20" data-photo="'+portraits[p.i].key+'" data-album-person="'+p.i+'">'+icon('photos')+' View original photograph</button>':''
- const strip=items=>`<div class="film">${items.map(a=>`<button data-photo="${a.key}" data-album-person="${p.i}" aria-label="Enlarge ${a.title}, ${a.when}"><img class="pic${a.key}" alt="" src="${a.file}"><span>${icon('photos')} ${a.when}</span></button>`).join('')}</div>`
+ const strip=items=>`<div class="film">${items.map(a=>`<button data-photo="${a.key}" data-album-person="${p.i}" aria-label="Enlarge ${a.title}, ${a.when}"><img class="pic${a.key}" alt="" src="${a.thumb||a.file}"><span>${icon('photos')} ${a.when}</span></button>`).join('')}</div>`
  return hint+plateTag(p.i)+(tagged.length?'<button class="secondary classicTags" data-tagged="'+p.i+'">'+icon('photos')+' Photos of '+photoName(p.i)+' ('+tagged.length+')</button>'+strip(tagged):'')+(related.length?'<h3>Related items</h3>'+strip(related):'')
 }
 function viewPhoto(key,fromPerson){
@@ -5624,6 +5667,30 @@ const john173=(()=>{
  return {deke,council,home,business,barbara,guild,panel,ziegler,carey,notice,senior}
 })()
 
+const johnWar174=(()=>{
+ const path='photos/research/john-hennessy-wwii/'
+ const pdf=path+'John-Hennessy-Army-Reports.pdf'
+ const documents=[{
+  source:'johnLegion174',file:path+'legion-of-merit.jpg',pdf,
+  title:'Legion of Merit · Award index card',when:'10 Sep 1946',
+  caption:'The card names Lt. Col. John F. Hennessey, O-909203. His officer number links this spelling to John F. Hennessy in the Air Services Division reports. The card gives the date and number of the order. The full citation remains unlocated.'
+ },...johnReports174.map(({source,date,when,title,caption},i)=>({
+  source,when,title,caption,file:path+date+'.webp',thumb:path+date+'-small.webp',pdf:pdf+'#page='+(2+Math.floor(i/2))
+ }))]
+ return documents.map(item=>{
+  const a={...item,id:1,also:[],key:album.length,contextOnly:true,namedInRecord:[1]}
+  album.push(a)
+  return a
+ })
+})()
+
+const johnStar174={
+ id:1,also:[],key:album.length,source:'johnStar174',file:'photos/research/john-hennessy-wwii/1956-11-24-standard-star.jpg',
+ title:'John F. Hennessy · Iona College trustee',when:'Published 24 Nov 1956',faceBox:[0,47,631,631,3818],
+ caption:'The Standard-Star printed this photograph when Iona College named John a lay trustee. The profile identifies him as president of Syska and Hennessy and reports his wartime service and Legion of Merit. The newspaper does not date the portrait.'
+}
+album.push(johnStar174)
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -6717,7 +6784,7 @@ const atlasRoute=(()=>{
  const act=(id,body,extra='')=>btn('person:'+id,body,extra)
  const pill=(i,role='')=>act(i,face(i)+'<span>'+name(i)+'<small>'+[role,subtitle(i)].filter(Boolean).join(' · ')+'</small></span><b>›</b>','class="arow"')
  const bar=(list,active)=>list.map(([id,label])=>btn(id,label,id===active?'aria-pressed="true"':'')).join('')
- const film=a=>btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="'+a.title.replaceAll('"','&quot;')+'">','class="afilm"')
+ const film=a=>btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="'+a.title.replaceAll('"','&quot;')+'">','class="afilm"')
  const menu=(id,options)=>'<div class="apop" id="'+id+'" hidden>'+options+'</div>'
  const glyph=(id,label)=>btn(id,icon(id==='reset'?'fit':id),'aria-label="'+label+'" title="'+label+'"')
  const go=target=>{if(location.hash==='#'+target)route(target);else location.hash=target}
@@ -6738,10 +6805,10 @@ const atlasRoute=(()=>{
   const label=(a.title+' · '+a.when).replaceAll('"','&quot;')
   if(a.faceBox){
    const [x,y,size,w,h]=a.faceBox
-   return btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="" style="width:'+100*w/size+'%;height:'+100*h/size+'%;max-width:none;left:'+(-100*x/size)+'%;top:'+(-100*y/size)+'%">','class="tagTile" title="'+label+'" aria-label="'+label+'"')
+   return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="" style="width:'+100*w/size+'%;height:'+100*h/size+'%;max-width:none;left:'+(-100*x/size)+'%;top:'+(-100*y/size)+'%">','class="tagTile" title="'+label+'" aria-label="'+label+'"')
   }
-  if(a.namedInRecord || a===john173.home)return btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
-  return btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="">'+(n>1?'<span class="tagNumber">'+icon('people')+n+'</span>':''),'class="tagTile'+((burkePapers170.includes(a)||voyage168.includes(a)||[barbara169.home,barbara169.student,barbara169.news,barbara169.group].includes(a)||a.draftCard||a.yearbookPage||a===nqChildPhoto||a===nqRoster||billRecords125.includes(a)||sunClips127.includes(a)||sisterClips132.includes(a)||a===marciaHospital136||categories['Group photographs'](a))?' tagWide':'')+'" title="'+label+'" aria-label="'+label+(n>1?', '+n+' people tagged':'')+'"')
+  if(a.namedInRecord || a===john173.home)return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
+  return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">'+(n>1?'<span class="tagNumber">'+icon('people')+n+'</span>':''),'class="tagTile'+((burkePapers170.includes(a)||voyage168.includes(a)||[barbara169.home,barbara169.student,barbara169.news,barbara169.group].includes(a)||a.draftCard||a.yearbookPage||a===nqChildPhoto||a===nqRoster||billRecords125.includes(a)||sunClips127.includes(a)||sisterClips132.includes(a)||a===marciaHospital136||categories['Group photographs'](a))?' tagWide':'')+'" title="'+label+'" aria-label="'+label+(n>1?', '+n+' people tagged':'')+'"')
  }
  function tagGrid(list){return '<div class="tagGrid">'+list.map(tagTile).join('')+'</div>'}
  function riverstoneTeams(i){
@@ -6760,15 +6827,25 @@ const atlasRoute=(()=>{
   const yearbooks=i===land.philMc?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+philSI103[0].pdf+'">Philip’s four St. Ignatius portraits, 1994–1997 (PDF)</a></div>':''
   return [land.philMc,land.kristen].includes(i)?yearbooks+'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+kristenPortrait102.pdf+'">Philip and Kristen’s family album (PDF)</a></div>':''
  }
+ function johnServiceGallery(full){
+  const [card,...reports]=johnWar174
+  const rows=reports.map(a=>btn('photo:'+a.key,'<img loading="lazy" src="'+a.thumb+'" alt=""><span><small>'+a.when+'</small>'+a.title+'</span>')).join('')
+  return '<section class="tagRelated army174"><h3>Army Air Forces · 1943–46</h3>'+
+   btn('photo:'+card.key,'<img src="'+card.file+'" alt=""><span><small>10 Sep 1946</small>Legion of Merit<br>O-909203</span>','class="award174"')+
+   '<div class="serviceLinks174">'+(full?'':btn('tab:Photos','View all '+reports.length+' reports','class="tagOpen"'))+
+   '<a class="alink" href="'+card.pdf+'" target="_blank" rel="noreferrer">Printable collection (PDF) ↗</a></div>'+
+   (full?'<h3>Morning reports · '+reports.length+'</h3><p>Washington, D.C. · Air Services Division<br>Dates follow the report headings. Open a scan for the entry and its source.</p><div class="reports174">'+rows+'</div>':'')+'</section>'
+ }
  function taggedPanel(i,pics,family){
   const teams=riverstoneTeams(i)
-  const together=familyShots(pics),other=relatedPhotos(i).filter(a=>!otters89.includes(a)&&a!==nqScenes[0]&&a!==nqScenes[1])
+  const together=familyShots(pics),other=relatedPhotos(i).filter(a=>!johnWar174.includes(a)&&!otters89.includes(a)&&a!==nqScenes[0]&&a!==nqScenes[1])
   const filters=together.length&&together.length<pics.length?'<div class="tagFilters">'+bar([['tagList:all','All · '+pics.length],['tagList:family','With family · '+together.length]],family?'tagList:family':'tagList:all')+'</div>':''
   const heading='<div class="tagHead"><h3>Photos of '+photoName(i)+'</h3>'+(pics.length?btn('album:'+i,'Open album','class="tagOpen"'):'')+'</div>'
   const grid=pics.length?filters+tagGrid(family?together:pics):'<p>No photos tagged for '+name(i)+' yet.</p>'
-  return (teams&&!pics.length?'':heading+grid)+teams+(other.length?'<div class="tagRelated"><h3>Related items</h3>'+tagGrid(other)+'</div>':'')
+  return (teams&&!pics.length?'':heading+grid)+teams+(i===1?johnServiceGallery(true):'')+(other.length?'<div class="tagRelated"><h3>Related items</h3>'+tagGrid(other)+'</div>':'')
  }
  function familyRecords114(i){
+  if(i===1)return johnServiceGallery(false)
   if(i===51)return '<div class="nqRecord">'+btn('photo:'+nqChildPhoto.key,'<img src="'+nqChildPhoto.file+'" alt="Eleanor McGuire as a child, number 37">','class="nqDetail"')+'<div><img class="nqKey" src="photos/research/eleanor-nq-key.jpg" alt="37. Eleanor McGuire"><p>At the far right of the childhood page, below number 31.</p>'+btn('photo:'+nqPages[0].key,'See full page and names','class="alink"')+'</div></div><a class="alink" target="_blank" rel="noreferrer" href="'+nqBook+'">North Quincy album, 1946–1948 (PDF)</a><div class="tagRelated"><h3>North Quincy · Class of 1948</h3>'+tagGrid([nqPages[1],nqScenes[1],nqScenes[0]])+'<p>Senior portraits, class snapshots and the drill team. Eleanor is named on the portrait page.</p><a class="alink" href="'+nqClass+'" target="_blank" rel="noreferrer">All 34 senior pages (PDF)</a></div>'
   if([46,66].includes(i))return '<div class="tagRelated"><a class="alink" href="'+sunAlbum127+'" target="_blank" rel="noreferrer">Janis and Marcia in The Quincy Sun, 1978–1981 (PDF)</a></div>'
   if(i===534){
@@ -6836,7 +6913,7 @@ const atlasRoute=(()=>{
   const p=people[i],pics=photosOf(i),path=kinPath(center,i)
   const leads=factsFor(i).filter(e=>issues.includes(e)&&e.showInStory)
   const folio=factsFor(i).filter(e=>!issues.includes(e)).sort((a,b)=>cleanDate(a.date)-cleanDate(b.date))
-  const sources=[...new Set([p.source,i,...(draftCards166.get(i)||[]).map(a=>a.source),...folio.flatMap(e=>e.refs),...leads.flatMap(e=>e.refs)].filter(k=>library[k]?.[1]?.startsWith('https:')||library[k]?.[1]?.startsWith(kayRecord121)))]
+  const sources=[...new Set([p.source,i,...(i===1?johnWar174.map(a=>a.source):[]),...(draftCards166.get(i)||[]).map(a=>a.source),...folio.flatMap(e=>e.refs),...leads.flatMap(e=>e.refs)].filter(k=>library[k]?.[1]?.startsWith('https:')||library[k]?.[1]?.startsWith(kayRecord121)))]
   const title='<div class="aperson">'+face(i)+'<div><h2>'+name(i)+'</h2><small>'+[subtitle(i),p.bp?.split(',')[0]].filter(Boolean).join(' · ')+'</small></div></div>'
   const actions='<div class="aactions">'+btn('center:'+i,icon('tree')+' Show in tree')+btn('classic:'+i,'Full profile')+btn('share:'+i,icon('share'),'aria-label="Copy profile link" title="Copy profile link"')+'</div>'
   let content=''
@@ -7036,7 +7113,7 @@ const atlasRoute=(()=>{
   const personal=mode==='album'
   selection=personal?photosOf(who):books?schoolPhotos:album
   $('#aseg').innerHTML=bar([['gallery','Gallery'],['yearbooks','Yearbooks'],['index','Index'],['films','Videos']],mode)
-  $('#apaper').innerHTML=(personal?'<div class="albumTitle">'+btn('bio:'+who,face(who)+'<span>'+name(who)+'<small>'+photoCount(selection.length)+' · View profile</small></span>')+'</div>':'')+(personal&&!selection.length?'<p class="tagEmpty">No photos tagged yet.</p>':'')+'<div id="agallery" class="'+(index?'alist':books||personal?'ayearbooks':'')+'">'+selection.map(a=>btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt=""><span>'+a.title+'<small>'+a.when+'</small></span>','title="'+a.title.replaceAll('"','&quot;')+'"')).join('')+'</div>'
+  $('#apaper').innerHTML=(personal?'<div class="albumTitle">'+btn('bio:'+who,face(who)+'<span>'+name(who)+'<small>'+photoCount(selection.length)+' · View profile</small></span>')+'</div>':'')+(personal&&!selection.length?'<p class="tagEmpty">No photos tagged yet.</p>':'')+'<div id="agallery" class="'+(index?'alist':books||personal?'ayearbooks':'')+'">'+selection.map(a=>btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt=""><span>'+a.title+'<small>'+a.when+'</small></span>','title="'+a.title.replaceAll('"','&quot;')+'"')).join('')+'</div>'
   $('#apaper').scrollTop=0
  }
  function advancePhoto(step){
@@ -7047,7 +7124,7 @@ const atlasRoute=(()=>{
   previousSelection=selection
   if(b.closest('#adraw')&&focus!==null){
    const full=photosOf(focus)
-   selection=b.closest('.riverstoneTeams')?otters89.filter(a=>a.id===focus&&a.contextOnly):(b.closest('.tagRelated')||album[i].contextOnly)?relatedPhotos(focus).filter(a=>!otters89.includes(a)):$('#adraw [data-a="tagList:family"][aria-pressed="true"]')?familyShots(full):full
+   selection=johnWar174.includes(album[i])?johnWar174:b.closest('.riverstoneTeams')?otters89.filter(a=>a.id===focus&&a.contextOnly):(b.closest('.tagRelated')||album[i].contextOnly)?relatedPhotos(focus).filter(a=>!otters89.includes(a)&&!johnWar174.includes(a)):$('#adraw [data-a="tagList:family"][aria-pressed="true"]')?familyShots(full):full
    if(!selection.includes(album[i]))selection=[album[i]]
   }
   light(i)

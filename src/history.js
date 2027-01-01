@@ -52,7 +52,50 @@ add(0,'24 Feb 1976','Governor Carey’s appointment','Governor Hugh Carey appoin
 add(1,'1924','From the shipyard to MIT','A summer at Todd Shipyards convinced John that he preferred designing machinery to manual work. He earned his mechanical engineering degree at MIT and joined Clyde R. Place’s consulting office the following year.','syska')
 add([1,8],'30 Apr 1927','A wedding on Lexington Avenue','The family records Dorothy and John’s April 30 wedding at St. Vincent Ferrer Church on Lexington Avenue in Manhattan. The city index supplies the earlier license date.',1,8)
 add(1,'1928','Six drafting tables above Manhattan','John and Adolph G. Syska had met while working for Clyde R. Place. They opened their own office on the Graybar Building’s 29th floor in New York City. Their first room held six drafting tables.','syska')
-add(1,'','Engineering during World War II','John joined the Army Air Forces as a major and took charge of a construction office for the Rubber Reserve Corporation. His partner ran the business while John served.','syska')
+// Army Air Forces, Air Services Division. NARA groups frames in blocks of 1,000.
+const johnReports174=[
+ ["1943-10-23", "23 Oct 1943", 494, 1111, 453655848, "New York duty", "The October 23 report lists John F. Hennessy as a lieutenant colonel at Army Air Forces headquarters in Washington. He left for temporary duty in New York on October 22."],
+ ["1943-10-26", "26 Oct 1943", 494, 1122, 453655848, "Back from New York", "John returned to regular duty after the New York assignment. Both reports cite the headquarters letter order of October 21."],
+ ["1943-11-05", "5 Nov 1943", 470, 1485, 456468147, "The original entry", "The November 5 report groups John with an entry for Chicago on November 4. The next morning’s report corrects his destination to New York."],
+ ["1943-11-06", "6 Nov 1943", 470, 1486, 456468147, "New York, after all", "The clerk corrected the previous report. Lt. Col. J. F. Hennessy went to New York and other stops. The Chicago entry was an error."],
+ ["1943-11-08", "8 Nov 1943", 470, 1494, 456468147, "The corrected trip ends", "The return entry for J. F. Hennessy confirms New York and cites a November 3 headquarters order. The same officer number appears on all three reports."],
+ ["1943-11-25", "25 Nov 1943", 470, 1551, 456468147, "Three days of leave", "John’s line records three days of leave under Special Orders No. 274. The report gives no destination."],
+ ["1943-11-29", "29 Nov 1943", 470, 1558, 456468147, "Back on duty", "The November 29 report records John’s return to duty on November 28 following three days of leave."],
+ ["1943-12-02", "2 Dec 1943", 478, 1653, 459173555, "New York in December", "John left for temporary duty in New York and other stops on December 1. Headquarters issued the travel order that day."],
+ ["1943-12-07", "7 Dec 1943", 478, 1666, 459173555, "Return on December 5", "The Air Services Division recorded John’s return from New York on December 5 in its December 7 report."],
+ ["1943-12-20", "20 Dec 1943", 478, 1695, 459173555, "December travel orders", "John appears on a second December assignment to New York and other stops. The entry cites a December 17 headquarters order."],
+ ["1943-12-27", "27 Dec 1943", 478, 1710, 459173555, "December 26 return", "John returned from New York on December 26. The next line changes his status to “SIQ,” the Army’s abbreviation for sick in quarters."],
+ ["1943-12-31", "31 Dec 1943", 478, 1721, 459173555, "The last report of 1943", "The report lists John’s return to regular duty on December 30. The clerk wrote “SIQ to D” below his name."],
+ ["1944-01-05", "5 Jan 1944", 476, 1633, 461569102, "Orders for St. Louis", "John and Lt. Col. Axel E. Johnson appear together under a January 3 headquarters order. They left for St. Louis and other stops on January 4."],
+ ["1944-01-15", "15 Jan 1944", 476, 1643, 461569102, "Return from St. Louis", "The report records John’s return to regular duty on January 14. His name and officer number are on the line above the clerk’s correction."],
+ ["1944-01-29", "29 Jan 1944", 476, 1658, 461569102, "Two days of leave", "John took two days of leave under a January 27 special order. The branch assignment just above his line belongs to Capt. Valentine G. O’Connell."],
+ ["1944-02-01", "1 Feb 1944", 416, 1567, 463854075, "The January leave ends", "John returned to duty on January 31. The February 1 report cites the same January 27 special order that authorized his leave."],
+ ["1944-03-16", "16 Mar 1944", 465, 1985, 466174162, "March orders for New York", "The March 16 report lists John for temporary duty in New York under a March 13 headquarters letter order."],
+ ["1944-03-20", "20 Mar 1944", 465, 1995, 466174162, "Back at headquarters", "The Air Services Division lists his return from New York under the same March 13 order."],
+ ["1944-04-06", "6 Apr 1944", 450, 297, 468701464, "Orders for Philadelphia", "John went on temporary duty to Philadelphia and other stops under an April 3 headquarters order."],
+ ["1944-04-10", "10 Apr 1944", 450, 305, 468701464, "Return from Philadelphia", "The April 10 report lists his return from Philadelphia. His officer number and the April 3 order connect the two entries."],
+ ["1944-05-18", "18 May 1944", 451, 1990, 474100589, "Philadelphia again", "Another travel order, dated May 15, sent John to Philadelphia and other stops. His name is the final entry on the page."],
+ ["1944-05-22", "22 May 1944", 451, 1999, 474100589, "The second trip ends", "John returned from the Philadelphia assignment. The report cites the May 15 order."],
+ ["1944-05-26", "26 May 1944", 451, 2008, 474101590, "Houston orders", "John and Col. David G. Lingle are listed on separate lines for temporary duty to Houston, Texas, and other stops on May 25. Both entries cite a May 20 order."],
+ ["1944-06-12", "12 Jun 1944", 408, 1901, 477584324, "Return from Houston", "The middle initial is difficult to read. The name Hennessy, number O-909203 and May 20 order connect this return to John’s Houston assignment."],
+ ["1944-06-23", "23 Jun 1944", 408, 1937, 477584324, "Ashland, Kentucky", "The Washington report lists John F. Hennessy leaving on June 22 for temporary duty in Ashland, Kentucky, and other stops."],
+ ["1944-06-26", "26 Jun 1944", 408, 1946, 477584324, "Return from Ashland", "The June 26 report lists the return from Ashland on its second page. The middle initial looks like E, but the officer number, rank and destination match the June 23 report."]
+].map(([date,when,roll,frame,naid,title,caption])=>{
+ const source='aaf-'+date
+ library[source]=['National Archives · Morning report, '+when+' · Roll '+roll+', frame '+frame,'https://catalog.archives.gov/id/'+naid+'?objectPage='+((frame-1)%1000+1)]
+ return {source,date,when,title,caption}
+})
+Object.assign(library,{
+ johnVA174:['Department of Veterans Affairs · John F. Hennessy, BIRLS death file','https://www.ancestry.com/search/collections/2441/records/7432156'],
+ johnLegion174:['National Archives · Legion of Merit index card, image 203','https://catalog.archives.gov/id/148215070?objectPage=203'],
+ johnStar174:['The Standard-Star · November 24, 1956, p. 11','https://www.newspapers.com/image/926008738/'],
+ johnFuel174:['Federal Records of World War II · Vol. II, §292, Air Services Division','https://www.ibiblio.org/hyperwar/ATO/FRWW2-II/FRWW2-2.html#:~:text=The%20third%20branch%20of%20the%20Air%20Services%20Division'],
+ johnLingle174:['Air Force Historical Study No. 106 · Petroleum subcommittee, p. 65','https://www.ibiblio.org/hyperwar/AAF/AAFHS/AAFHS-106.pdf#page=136']
+})
+add(1,'17 Jun 1942','From his engineering office to the Army','Three days after turning forty, John entered military service. He joined the Army Air Forces as a major and headed a Rubber Reserve construction office that helped oversee nearly $600 million in construction. Adolph Syska ran their firm while John served.','johnVA174','syska')
+add(1,'23 Oct 1943','A lieutenant colonel in Washington','The Air Services Division recorded John’s trip to New York under officer number O-909203. Its morning reports track his departures, returns and days of leave. In November a clerk listed Chicago as his destination. The next morning the division corrected the entry to New York.','aaf-1943-10-23','aaf-1943-11-05','aaf-1943-11-06')
+add(1,'25 May 1944','Orders for Houston','John and Col. David G. Lingle left on temporary duty to Houston under the same May 20 order. An Air Force history identifies Lingle as a chairman of the petroleum subcommittee. The report does not say what the two men did in Texas.','aaf-1944-05-26','aaf-1944-06-12','johnLingle174')
+add(1,'10 Sep 1946','The Legion of Merit','John’s firm credited his work in the Aviation Petroleum Branch, which helped plan fuel supplies for military aircraft. His award card cites General Orders No. 96 of Army Air Forces headquarters. The clerk spelled his name Hennessey, but the rank and officer number O-909203 match the wartime reports under Hennessy.','johnLegion174','aaf-1943-10-23','syska','johnFuel174','johnStar174')
 add(1,'1962','Keeping the Frick’s paintings cool','When John wrote about his work at the Frick Collection, he remembered a problem from the 1930s. Chilled air would drop straight to the floor. His team hid specially designed nozzles behind the gallery grilles to carry the air across the room.','syska46')
 add(1,'1963','An engineering honor','The New York Association of Consulting Engineers awarded John its first founders medal. His firm also credits him with helping to develop New York City’s building code.','syska')
 add([8,9,12],'1910','The O’Gradys in Manhattan','John Joseph O’Grady, Alice Kinnelly and their daughter Dorothy all have Manhattan residence entries for 1910. John and Dorothy’s entries specify Ward 12. Their profiles also place them in Manhattan in 1915.',9,12,8)

@@ -87,7 +87,7 @@ const atlasRoute=(()=>{
  const act=(id,body,extra='')=>btn('person:'+id,body,extra)
  const pill=(i,role='')=>act(i,face(i)+'<span>'+name(i)+'<small>'+[role,subtitle(i)].filter(Boolean).join(' · ')+'</small></span><b>›</b>','class="arow"')
  const bar=(list,active)=>list.map(([id,label])=>btn(id,label,id===active?'aria-pressed="true"':'')).join('')
- const film=a=>btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="'+a.title.replaceAll('"','&quot;')+'">','class="afilm"')
+ const film=a=>btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="'+a.title.replaceAll('"','&quot;')+'">','class="afilm"')
  const menu=(id,options)=>'<div class="apop" id="'+id+'" hidden>'+options+'</div>'
  const glyph=(id,label)=>btn(id,icon(id==='reset'?'fit':id),'aria-label="'+label+'" title="'+label+'"')
  const go=target=>{if(location.hash==='#'+target)route(target);else location.hash=target}
@@ -108,10 +108,10 @@ const atlasRoute=(()=>{
   const label=(a.title+' · '+a.when).replaceAll('"','&quot;')
   if(a.faceBox){
    const [x,y,size,w,h]=a.faceBox
-   return btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="" style="width:'+100*w/size+'%;height:'+100*h/size+'%;max-width:none;left:'+(-100*x/size)+'%;top:'+(-100*y/size)+'%">','class="tagTile" title="'+label+'" aria-label="'+label+'"')
+   return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="" style="width:'+100*w/size+'%;height:'+100*h/size+'%;max-width:none;left:'+(-100*x/size)+'%;top:'+(-100*y/size)+'%">','class="tagTile" title="'+label+'" aria-label="'+label+'"')
   }
-  if(a.namedInRecord || a===john173.home)return btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
-  return btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="">'+(n>1?'<span class="tagNumber">'+icon('people')+n+'</span>':''),'class="tagTile'+((burkePapers170.includes(a)||voyage168.includes(a)||[barbara169.home,barbara169.student,barbara169.news,barbara169.group].includes(a)||a.draftCard||a.yearbookPage||a===nqChildPhoto||a===nqRoster||billRecords125.includes(a)||sunClips127.includes(a)||sisterClips132.includes(a)||a===marciaHospital136||categories['Group photographs'](a))?' tagWide':'')+'" title="'+label+'" aria-label="'+label+(n>1?', '+n+' people tagged':'')+'"')
+  if(a.namedInRecord || a===john173.home)return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
+  return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">'+(n>1?'<span class="tagNumber">'+icon('people')+n+'</span>':''),'class="tagTile'+((burkePapers170.includes(a)||voyage168.includes(a)||[barbara169.home,barbara169.student,barbara169.news,barbara169.group].includes(a)||a.draftCard||a.yearbookPage||a===nqChildPhoto||a===nqRoster||billRecords125.includes(a)||sunClips127.includes(a)||sisterClips132.includes(a)||a===marciaHospital136||categories['Group photographs'](a))?' tagWide':'')+'" title="'+label+'" aria-label="'+label+(n>1?', '+n+' people tagged':'')+'"')
  }
  function tagGrid(list){return '<div class="tagGrid">'+list.map(tagTile).join('')+'</div>'}
  function riverstoneTeams(i){
@@ -130,15 +130,25 @@ const atlasRoute=(()=>{
   const yearbooks=i===land.philMc?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+philSI103[0].pdf+'">Philip’s four St. Ignatius portraits, 1994–1997 (PDF)</a></div>':''
   return [land.philMc,land.kristen].includes(i)?yearbooks+'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+kristenPortrait102.pdf+'">Philip and Kristen’s family album (PDF)</a></div>':''
  }
+ function johnServiceGallery(full){
+  const [card,...reports]=johnWar174
+  const rows=reports.map(a=>btn('photo:'+a.key,'<img loading="lazy" src="'+a.thumb+'" alt=""><span><small>'+a.when+'</small>'+a.title+'</span>')).join('')
+  return '<section class="tagRelated army174"><h3>Army Air Forces · 1943–46</h3>'+
+   btn('photo:'+card.key,'<img src="'+card.file+'" alt=""><span><small>10 Sep 1946</small>Legion of Merit<br>O-909203</span>','class="award174"')+
+   '<div class="serviceLinks174">'+(full?'':btn('tab:Photos','View all '+reports.length+' reports','class="tagOpen"'))+
+   '<a class="alink" href="'+card.pdf+'" target="_blank" rel="noreferrer">Printable collection (PDF) ↗</a></div>'+
+   (full?'<h3>Morning reports · '+reports.length+'</h3><p>Washington, D.C. · Air Services Division<br>Dates follow the report headings. Open a scan for the entry and its source.</p><div class="reports174">'+rows+'</div>':'')+'</section>'
+ }
  function taggedPanel(i,pics,family){
   const teams=riverstoneTeams(i)
-  const together=familyShots(pics),other=relatedPhotos(i).filter(a=>!otters89.includes(a)&&a!==nqScenes[0]&&a!==nqScenes[1])
+  const together=familyShots(pics),other=relatedPhotos(i).filter(a=>!johnWar174.includes(a)&&!otters89.includes(a)&&a!==nqScenes[0]&&a!==nqScenes[1])
   const filters=together.length&&together.length<pics.length?'<div class="tagFilters">'+bar([['tagList:all','All · '+pics.length],['tagList:family','With family · '+together.length]],family?'tagList:family':'tagList:all')+'</div>':''
   const heading='<div class="tagHead"><h3>Photos of '+photoName(i)+'</h3>'+(pics.length?btn('album:'+i,'Open album','class="tagOpen"'):'')+'</div>'
   const grid=pics.length?filters+tagGrid(family?together:pics):'<p>No photos tagged for '+name(i)+' yet.</p>'
-  return (teams&&!pics.length?'':heading+grid)+teams+(other.length?'<div class="tagRelated"><h3>Related items</h3>'+tagGrid(other)+'</div>':'')
+  return (teams&&!pics.length?'':heading+grid)+teams+(i===1?johnServiceGallery(true):'')+(other.length?'<div class="tagRelated"><h3>Related items</h3>'+tagGrid(other)+'</div>':'')
  }
  function familyRecords114(i){
+  if(i===1)return johnServiceGallery(false)
   if(i===51)return '<div class="nqRecord">'+btn('photo:'+nqChildPhoto.key,'<img src="'+nqChildPhoto.file+'" alt="Eleanor McGuire as a child, number 37">','class="nqDetail"')+'<div><img class="nqKey" src="photos/research/eleanor-nq-key.jpg" alt="37. Eleanor McGuire"><p>At the far right of the childhood page, below number 31.</p>'+btn('photo:'+nqPages[0].key,'See full page and names','class="alink"')+'</div></div><a class="alink" target="_blank" rel="noreferrer" href="'+nqBook+'">North Quincy album, 1946–1948 (PDF)</a><div class="tagRelated"><h3>North Quincy · Class of 1948</h3>'+tagGrid([nqPages[1],nqScenes[1],nqScenes[0]])+'<p>Senior portraits, class snapshots and the drill team. Eleanor is named on the portrait page.</p><a class="alink" href="'+nqClass+'" target="_blank" rel="noreferrer">All 34 senior pages (PDF)</a></div>'
   if([46,66].includes(i))return '<div class="tagRelated"><a class="alink" href="'+sunAlbum127+'" target="_blank" rel="noreferrer">Janis and Marcia in The Quincy Sun, 1978–1981 (PDF)</a></div>'
   if(i===534){
@@ -206,7 +216,7 @@ const atlasRoute=(()=>{
   const p=people[i],pics=photosOf(i),path=kinPath(center,i)
   const leads=factsFor(i).filter(e=>issues.includes(e)&&e.showInStory)
   const folio=factsFor(i).filter(e=>!issues.includes(e)).sort((a,b)=>cleanDate(a.date)-cleanDate(b.date))
-  const sources=[...new Set([p.source,i,...(draftCards166.get(i)||[]).map(a=>a.source),...folio.flatMap(e=>e.refs),...leads.flatMap(e=>e.refs)].filter(k=>library[k]?.[1]?.startsWith('https:')||library[k]?.[1]?.startsWith(kayRecord121)))]
+  const sources=[...new Set([p.source,i,...(i===1?johnWar174.map(a=>a.source):[]),...(draftCards166.get(i)||[]).map(a=>a.source),...folio.flatMap(e=>e.refs),...leads.flatMap(e=>e.refs)].filter(k=>library[k]?.[1]?.startsWith('https:')||library[k]?.[1]?.startsWith(kayRecord121)))]
   const title='<div class="aperson">'+face(i)+'<div><h2>'+name(i)+'</h2><small>'+[subtitle(i),p.bp?.split(',')[0]].filter(Boolean).join(' · ')+'</small></div></div>'
   const actions='<div class="aactions">'+btn('center:'+i,icon('tree')+' Show in tree')+btn('classic:'+i,'Full profile')+btn('share:'+i,icon('share'),'aria-label="Copy profile link" title="Copy profile link"')+'</div>'
   let content=''
@@ -406,7 +416,7 @@ const atlasRoute=(()=>{
   const personal=mode==='album'
   selection=personal?photosOf(who):books?schoolPhotos:album
   $('#aseg').innerHTML=bar([['gallery','Gallery'],['yearbooks','Yearbooks'],['index','Index'],['films','Videos']],mode)
-  $('#apaper').innerHTML=(personal?'<div class="albumTitle">'+btn('bio:'+who,face(who)+'<span>'+name(who)+'<small>'+photoCount(selection.length)+' · View profile</small></span>')+'</div>':'')+(personal&&!selection.length?'<p class="tagEmpty">No photos tagged yet.</p>':'')+'<div id="agallery" class="'+(index?'alist':books||personal?'ayearbooks':'')+'">'+selection.map(a=>btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt=""><span>'+a.title+'<small>'+a.when+'</small></span>','title="'+a.title.replaceAll('"','&quot;')+'"')).join('')+'</div>'
+  $('#apaper').innerHTML=(personal?'<div class="albumTitle">'+btn('bio:'+who,face(who)+'<span>'+name(who)+'<small>'+photoCount(selection.length)+' · View profile</small></span>')+'</div>':'')+(personal&&!selection.length?'<p class="tagEmpty">No photos tagged yet.</p>':'')+'<div id="agallery" class="'+(index?'alist':books||personal?'ayearbooks':'')+'">'+selection.map(a=>btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt=""><span>'+a.title+'<small>'+a.when+'</small></span>','title="'+a.title.replaceAll('"','&quot;')+'"')).join('')+'</div>'
   $('#apaper').scrollTop=0
  }
  function advancePhoto(step){
@@ -417,7 +427,7 @@ const atlasRoute=(()=>{
   previousSelection=selection
   if(b.closest('#adraw')&&focus!==null){
    const full=photosOf(focus)
-   selection=b.closest('.riverstoneTeams')?otters89.filter(a=>a.id===focus&&a.contextOnly):(b.closest('.tagRelated')||album[i].contextOnly)?relatedPhotos(focus).filter(a=>!otters89.includes(a)):$('#adraw [data-a="tagList:family"][aria-pressed="true"]')?familyShots(full):full
+   selection=johnWar174.includes(album[i])?johnWar174:b.closest('.riverstoneTeams')?otters89.filter(a=>a.id===focus&&a.contextOnly):(b.closest('.tagRelated')||album[i].contextOnly)?relatedPhotos(focus).filter(a=>!otters89.includes(a)&&!johnWar174.includes(a)):$('#adraw [data-a="tagList:family"][aria-pressed="true"]')?familyShots(full):full
    if(!selection.includes(album[i]))selection=[album[i]]
   }
   light(i)

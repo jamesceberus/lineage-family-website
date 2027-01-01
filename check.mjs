@@ -29,7 +29,12 @@ if (photoPeople(john173.deke).join()!=='0' || !yearbookPhotos.has(john173.deke) 
 if (photoPeople(john173.senior).join()!=='0' || !yearbookPhotos.has(john173.senior) || john173.senior.pdf!==library.georgetown173[1]) throw Error('Georgetown senior page')
 if (!Object.values(john173).every(a=>library[a.source][1].startsWith('https://') && (a.yearbookPage || relatedPhotos(0).includes(a) && (a===john173.barbara || !photoPeople(a).length)))) throw Error('John Jr. documents')
 if (![534,0,15].every(i=>factsFor(i).every(e=>e.refs.every(k=>library[k]?.[1])))) throw Error('Unresolved source')
-;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.pdf]).filter(Boolean)})
+if (photoPeople(johnStar174).join()!=='1' || !library[johnStar174.source][1].includes('926008738')) throw Error('John Sr. newspaper portrait')
+if (johnWar174.length!==27 || new Set(johnWar174.map(a=>library[a.source][1])).size!==27 ||
+ !johnWar174.every(a=>relatedPhotos(1).includes(a)&&!photoPeople(a).length&&a.namedInRecord.join()==='1'&&a.pdf&&library[a.source][1].startsWith('https://catalog.archives.gov/id/')) ||
+ !johnWar174.slice(1).every((a,i)=>a.thumb&&a.pdf.endsWith('#page='+(2+Math.floor(i/2)))) ||
+ !factsFor(1).every(e=>e.refs.every(k=>library[k]?.[1]))) throw Error('John Sr. Army records')
+;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})
 const files = new Set(readdirSync('docs',{recursive:true}))
