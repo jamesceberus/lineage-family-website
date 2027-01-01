@@ -600,7 +600,8 @@ function worcesterRecords(){
  const rob=relative('robert','Robert Brendan Burke','robert56','Lisa’s father',false,'27 Aug 1917','2 Apr 1993',['Robert B. Burke','Robert Burke'])
  const cyn=relative('cynthia','Cynthia Thoreen','cynthia56','Lisa’s mother',true,'7 May 1927','14 Nov 2016',['Cynthia Burke','Cynthia Thoreen Burke','Cynthia T. Burke'],'Thoreen')
  const jr=relative('robert-jr','Robert Brendan Burke Jr.','robert56','Lisa’s brother',false,'1952','',['Robert Burke Jr.','Robert B. Burke Jr.','Robert B Burke Jr'])
- const shelley=relative('shelley','Shelley Burke','cynthia56','Lisa’s sister',true)
+ library.shelley170=['Ancestry · Shelley Burke, family tree',base+'400051124061/facts']
+ const shelley=relative('shelley','Shelley Burke','shelley170','Lisa’s sister',true,'1958','',['Michelle Burke Gallagher','Michelle Gallagher','Shelley Gallagher','Shelly Burke'])
  const will=relative('william','William Herbert Burke','william56','Robert’s father',false,'1883','1957',['William H. Burke'])
  const clara=relative('clara','Lydia Clara L. Moore','clara56','Robert’s mother',true,'1888','',['Clara M. Burke','Clara Burke','Lydia Burke','Lydia Clara Burke'])
  const carl=relative('carl','Carl F. Thoreen','cynthia56','Cynthia’s father',false,'1905','1954',['Carl Thoreen'],'Thoreen')
@@ -626,7 +627,7 @@ function worcesterRecords(){
  people[48].bp='Hyannis, Massachusetts'
  Object.assign(people[will],{bp:'County Kerry, Ireland',dp:'Worcester, Massachusetts'})
  people[clara].bp='Fitchburg, Massachusetts'
- add([48,rob,cyn,jr,shelley],'1954','The Burkes on Cape Cod','The family tree names Robert Brendan Burke and Cynthia Thoreen as Lisa’s parents. It places Lisa’s birth in Hyannis and names her siblings Robert Jr. and Shelley. Both parents grew up in Worcester.','robert56','cynthia56',48,'thoreen40','burke40')
+ add([48,rob,cyn,jr],'1954','The Burkes on Cape Cod','Robert Brendan Burke and Cynthia Thoreen both grew up in Worcester. The family tree places their daughter Lisa’s birth in Hyannis.','robert56','cynthia56',48,'thoreen40','burke40')
  add(jr,'1952','The younger Robert Brendan Burke','The family tree records Robert Jr.’s birth in 1952. He shares his father’s full name. His father, born in 1917, is the Robert B. Burke in the Worcester census.','robert56','cynthia56','burke40')
  add(jr,'1940','His parents in two Worcester households','Robert Jr.’s father was 22 and had completed two years of college. He lived with his parents, William and Clara, and six siblings on Pleasant Street. Elsewhere in Worcester, his future wife Cynthia Thoreen was 12 and had completed seventh grade.','burke40','thoreen40')
  add(jr,'1950','His mother and aunt in banking','Two years before Robert Jr. was born, his mother Cynthia and her sister Patricia each reported a 40-hour week at a bank. The census lists Cynthia in a stenographic department and Patricia in an office. Their father Carl sold cars.','thoreen50')
@@ -2253,6 +2254,29 @@ add(15,'1962–63','An evening with the Giants','The Darien News-Review named Ba
 add(15,'1963','A notice from New Canaan','When David Bradley was born, the Stamford Advocate named the New Canaan couple and identified his mother as the former Barbara McDonnell of New York. The notice connects the two names she used in the local papers.','barbCanaan169')
 add(15,'19 Nov 1980','Chamber music at home','The Galiano Chamber Players were scheduled to perform at Barbara’s New Canaan home. The Stamford Advocate announced a Saturday potluck at six and music at eight. The address matches the one in her son John’s Kenyon graduation announcement three years earlier.','barbMusic169','barbKenyon169')
 add(15,'9 Jan 2011','Remembering Barbara in Norwalk','Barbara died in Norwalk at 79. She had continued her social work practice until the previous month. Her family announced a memorial service at the Congregational Church of New Canaan.','barbDeath169','barbara')
+
+// Append new people here to preserve existing profile links. The notice identifies
+// Edmund as Robert’s son without explicitly identifying his mother.
+const edmundBurke170=people.length
+{
+ const father=532, mother=533, robert=534, shelley=535, lisa=48
+ Object.assign(library,{
+  paxton170:['Worcester Telegram · November 22, 1970, page 24','https://www.newspapers.com/image/1359066784/'],
+  burkeNotice170:['Worcester Sunday Telegram · April 4, 1993, B13','https://www.newspapers.com/image/1357299953/'],
+  milton170:['Milton Patch · Forbes House Museum reenactment committee, 2011','https://patch.com/massachusetts/milton/forbes-house-museum-plans-governor-hutchinson-reenactment-event'],
+  dyBurke170:['Dennis-Yarmouth Regional High School · Class of 1978, page 176 (scan 180)','https://www.ancestry.com/imageviewer/collections/1265/images/sid_9066_1978_0180']
+ })
+ const i=edmundBurke170
+ people.push({i,id:'worcester-edmund-ii',name:'Edmund Burke II',first:'Edmund',kin:'Lisa’s brother',female:false,extended:true,branch:'Burke',living:true,source:'burkeNotice170',parents:[father],children:[],b:'',d:'',bp:'',dp:'',alias:'Edmund Burke 2nd Edmond Burke Edmond Burke II Ned Burke'})
+ people[father].children.push(i)
+ library[i]=library.burkeNotice170
+ add(shelley,'1958','Michelle, known as Shelley','Her family remembers her as Shelley Burke and confirms that she is Michelle Burke Gallagher. Two public record indexes give 1958 as her birth year. Her father’s obituary names her as Michelle Gallagher of Milton, Massachusetts.','shelley170','burkeNotice170')
+ add(shelley,'21 Nov 1970','A puppet show for 150 children','Four twelve-year-olds from Paxton Center School staged their first puppet show at Paxton Congregational Church. Michelle Burke and her three classmates used puppets from Germany to perform Hansel and Gretel, Little Red Riding Hood and a story inspired by Sesame Street. They raised $54 for a Worcester charity. The name, age and town fit Shelley, and her family believes this was her.','paxton170')
+ add(father,'1972','From Paxton to West Dennis','Robert moved to Paxton in 1959 and to West Dennis in 1972. He worked as assistant manager of Hyannis Airport and ran an agency specializing in aircraft insurance.','burkeNotice170')
+ add([father,mother,robert,lisa,shelley,i],'4 Apr 1993','The four Burke siblings','Robert B. Burke’s obituary names his wife, Cynthia Thoreen Burke, and his four children. Robert B. Burke lived in Longmeadow, Edmund Burke II in Brewster, Lisa F. Burke in New York City and Michelle Gallagher in Milton.','burkeNotice170')
+ add(shelley,'2011','A history event in Milton','Milton Patch lists a Shelley Gallagher on the Forbes House Museum committee that planned a reenactment of Governor Thomas Hutchinson’s departure. The name and town match Shelley. The article gives no family details to confirm the identification.','milton170')
+ add(i,'1978','An ambition to fly','The family remembers Edmund as a pilot. On page 176 of the Dennis-Yarmouth yearbook, a senior named Edmond Burke lists gymnastics all four years and writes that his ambition is “To fly and retire at an early age.” He gives his nicknames as Ned and Ed and remembers West Dennis Beach. His age, Cape Cod ties and interest in flying make this a likely match. His father’s obituary spells the name Edmund.','dyBurke170')
+}
 
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'

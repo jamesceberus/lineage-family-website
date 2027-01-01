@@ -6,6 +6,7 @@ const atlasRoute=(()=>{
  const tiny=i=>name(i).replace(/,? (Jr\.?|Sr\.?|III|II)$/,'').split(/ +/).filter((w,j,l)=>!j||j===l.length-1).join(' ')
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  function storySources78(e){
+  if(e.refs.some(k=>typeof k==='string'&&k.endsWith('170')))return refs(e)
   if(e.refs.some(k=>/^(barb|jim).*169$/.test(k)))return refs(e)
   if(e.refs.some(k=>/16[678]$/.test(k)||k==='philipExam155'))return refs(e)
   if(e.refs.some(k=>/^karen.*14[45]$/.test(k)))return refs(e)
@@ -101,7 +102,7 @@ const atlasRoute=(()=>{
  function tagTile(a){
   const n=photoPeople(a).length
   const label=(a.title+' · '+a.when).replaceAll('"','&quot;')
-  return btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="">'+(n>1?'<span class="tagNumber">'+icon('people')+n+'</span>':''),'class="tagTile'+((voyage168.includes(a)||[barbara169.home,barbara169.student,barbara169.news,barbara169.group].includes(a)||a.draftCard||a.yearbookPage||a===nqChildPhoto||a===nqRoster||billRecords125.includes(a)||sunClips127.includes(a)||sisterClips132.includes(a)||a===marciaHospital136||categories['Group photographs'](a))?' tagWide':'')+'" title="'+label+'" aria-label="'+label+(n>1?', '+n+' people tagged':'')+'"')
+  return btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="">'+(n>1?'<span class="tagNumber">'+icon('people')+n+'</span>':''),'class="tagTile'+((burkePapers170.includes(a)||voyage168.includes(a)||[barbara169.home,barbara169.student,barbara169.news,barbara169.group].includes(a)||a.draftCard||a.yearbookPage||a===nqChildPhoto||a===nqRoster||billRecords125.includes(a)||sunClips127.includes(a)||sisterClips132.includes(a)||a===marciaHospital136||categories['Group photographs'](a))?' tagWide':'')+'" title="'+label+'" aria-label="'+label+(n>1?', '+n+' people tagged':'')+'"')
  }
  function tagGrid(list){return '<div class="tagGrid">'+list.map(tagTile).join('')+'</div>'}
  function riverstoneTeams(i){
@@ -139,6 +140,16 @@ const atlasRoute=(()=>{
   return ''
  }
  function tagPreview(i,pics){
+  if(i===edmundBurke170){
+   const a=burkeYearbook170
+   return '<div class="tagHead"><h3>Class of 1978 · Likely match</h3>'+btn('tab:Photos','All records','class="tagOpen"')+'</div>'+
+    btn('photo:'+a.key,'<img src="'+a.file+'" alt="Dennis-Yarmouth senior page with Edmond Burke at middle left"><span>Open page 176 · Dennis-Yarmouth Regional High School</span>','class="bcProcession122"')+
+    btn('photo:'+burkePapers170[1].key,'Read Robert B. Burke’s obituary','class="alink"')
+  }
+  if(i===535){
+   return '<div class="tagHead"><h3>Shelley in the papers</h3>'+btn('tab:Photos','All records','class="tagOpen"')+'</div>'+
+    '<div class="seniorPages122" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+burkePapers170.map(a=>btn('photo:'+a.key,'<img src="'+a.file+'" alt="'+a.title+'"><span>'+a.title+'<br>'+a.when+'</span>')).join('')+'</div>'
+  }
   if(i===15){
    const b=barbara169
    return '<div class="tagHead"><h3>Manhattanville · 1953</h3>'+btn('tab:Photos','All photos and records','class="tagOpen"')+'</div>'+
