@@ -6550,7 +6550,7 @@ const atlasRoute=(()=>{
   if(e.refs.some(k=>/^karen.*14[45]$/.test(k)))return refs(e)
   if(e.refs.some(k=>/^(mc|crawf).*142$/.test(k)))return refs(e)
   const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
-  if(e.refs.some(k=>/^(?:goal|staples|hoops|king|kingPost|kingNews|citizen|peterGoal|peterPress|peterAssist|peterTeam)160$/.test(k)))return e.refs.map(k=>direct(library[k][1],library[k][0])).join('<br>')
+  if(e.refs.some(k=>/^(?:brothers|goal|staples|hoops|king|kingPost|kingNews|citizen|peterGoal|peterPress|peterAssist|peterTeam)160$/.test(k)))return e.refs.map(k=>direct(library[k][1],library[k][0])).join('<br>')
   if(e.refs.includes('nqGrad'))return btn('photo:'+nqRoster.key,'<img loading="lazy" style="object-fit:contain" src="'+nqRoster.file+'" alt="North Quincy graduates"><span>Enlarge the graduation list</span>','class="bcProcession122"')+refs(e)
   if(e.refs.includes(bridal129.source))return btn('photo:'+bridal129.key,'<img loading="lazy" style="object-fit:contain" src="'+bridal129.file+'" alt="Eleanor McGuire in her bridal gown"><span>Enlarge portrait and caption</span>','class="bcProcession122"')+refs(e)
   if(e.refs.includes('marciaHospital136'))return btn('photo:'+marciaHospital136.key,'<img loading="lazy" style="object-fit:contain" src="'+marciaHospital136.file+'" alt="Marcia Ryan, second from left, at Quincy City Hospital"><span>Enlarge the photograph and caption</span>','class="bcProcession122"')+direct(library.marciaHospital136[1],library.marciaHospital136[0])
