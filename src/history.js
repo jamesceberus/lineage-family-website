@@ -658,7 +658,8 @@ function worcesterRecords(){
  const clara=relative('clara','Lydia Clara L. Moore','clara56','Robert’s mother',true,'1888','',['Clara M. Burke','Clara Burke','Lydia Burke','Lydia Clara Burke'])
  const carl=relative('carl','Carl F. Thoreen','cynthia56','Cynthia’s father',false,'1905','1954',['Carl Thoreen'],'Thoreen')
  const con=relative('constance','Constance E. Perry','cynthia56','Cynthia’s mother',true,'1907','2001',['Constance Thoreen','Constance Perry','Constance P. Thoreen'],'Thoreen')
- const pat=relative('patricia','Patricia Thoreen','thoreen50','Cynthia’s sister',true,'','',[],'Thoreen')
+ library.patNotice179=['Telegram & Gazette · Patricia Thoreen Gager, April 7, 2010, p. 14','https://www.newspapers.com/image/1361811518/']
+ const pat=relative('patricia','Patricia Thoreen','patNotice179','Cynthia’s sister',true,'2 Feb 1930','1 Apr 2010',['Patricia Thoreen Gager','Patricia T. Gager','Patricia Gager','Pat Gager','Patti Gager','P.T. Gager','Mrs. John Gager'],'Thoreen')
  const carol=relative('carol','Carol M. Thoreen','thoreen40','Cynthia’s sister',true,'','',['Carol Thoreen'],'Thoreen')
  const chris=relative('christine','Christine Thoreen','thoreen50','Cynthia’s sister',true,'','',[],'Thoreen')
  const lee=relative('lee','Lee F. Burke','burke40','Robert’s brother',false,'1916','',['Lee Burke'])
@@ -2385,6 +2386,56 @@ Object.assign(library,{
 add(47,'5 Feb 2016','An hour to reach the Bay Bridge','During Super Bowl week, a reader told Gary Richards that it had taken her an hour to reach the Bay Bridge from the Marina. She spent most of that hour on just five blocks of Harrison Street. The Oakland Tribune identified her as Elaine Hennessy of Walnut Creek. That name and city match a family notice from 2010, making this a likely identification.','roadBridge176','roadMore176','roadFamily176')
 add(47,'10 Feb 2016','A question at the Caldecott Tunnel','Five days later, the Tribune’s Mr. Roadshow column printed another question from Elaine Hennessy of Walnut Creek. She had seen a car weave across several lanes, noted its license plate and wondered whom to call. The name and city again suggest a match with Elaine.','roadTunnel176','roadFamily176')
 add(47,'11 Oct 2020','Basketball in the Landuccis’ backyard','In a note to Elaine, Rick, Paul and Linda after their mother died, Anthony Rodgers remembered basketball games in the backyard and the sound of the gate buzzer. He could still picture Norma at the kitchen ironing board. The family recalled that Norma herself had played basketball as a young woman.','norma')
+
+// Append the Gager household without changing existing profile numbers.
+const patricia179=people.find(p=>p.id==='worcester-patricia')
+{
+ const pat=patricia179.i
+ const paper=(label,id)=>[label,'https://www.newspapers.com/image/'+id+'/']
+ Object.assign(library,{
+  patBirth179:['Massachusetts birth index · Worcester, 1930','https://www.ancestry.com/search/collections/3928/records/4972905'],
+  patDates179:['Social Security Death Index · Patricia T. Gager','https://www.ancestry.com/search/collections/3693/records/87134593'],
+  patWedding179:['Connecticut marriage index · Thompson, September 8, 1958','https://www.ancestry.com/search/collections/63173/records/817104'],
+  patBank179:paper('Evening Gazette · September 26, 1958, p. 21',1374096382),
+  patState179:paper('The Boston Globe · June 27, 1957, p. 20',432987299),
+  patAmateur179:paper('Stamford Advocate · August 19, 1958, p. 15',1289174341),
+  patRain179:paper('Worcester Telegram · July 15, 1960, p. 23',1359077793),
+  patCup179:paper('Worcester Telegram · July 16, 1960, p. 11',1359122613),
+  patGreen179:paper('Worcester Telegram · July 22, 1960, p. 22',1359126401),
+  patScores179:paper('Worcester Telegram · July 24, 1960, p. 49',1359128001),
+  patGlobe179:paper('Boston Sunday Globe · July 24, 1960, p. 62',433294821),
+  patFour179:['Mass Golf · Townshend Cup past champions','https://www.massgolf.org/compete/townshend-cup-past-champions/'],
+  patColor179:['Ancestry · Patricia Thoreen Gager, obituary portrait shared by lehmama1','https://www.ancestry.com/mediaui-viewer/collection/1030/tree/173993/person/250008510273/media/119a8086-e5d0-49d5-954e-f873b37cd176']
+ })
+ function gager(id,name,kin,female,d=''){
+  const i=people.length
+  people.push({i,id:'worcester-'+id,name,first:name.split(' ')[0],kin,female,extended:true,branch:'Thoreen',living:!d,source:'patNotice179',parents:[],children:[],b:'',d,bp:'',dp:'',alias:''})
+  library[i]=library.patNotice179
+  return i
+ }
+ const john=gager('john-gager','John Goodrich Gager','Patricia’s husband',false,'1976')
+ const tracy=gager('tracy-dill','Tracy C. Dill','Patricia’s daughter',true)
+ const connie=gager('constance-gager','Constance T. Gager','Patricia’s daughter',true)
+ Object.assign(patricia179,{bp:'Worcester, Massachusetts',partner:john,pairRole:'Spouse',children:[tracy,connie]})
+ Object.assign(people[john],{partner:pat,pairRole:'Spouse',alias:'John Gager John G. Gager'})
+ // The notice identifies Patricia as their mother without naming their father.
+ for(const i of [tracy,connie])people[i].parents=[pat]
+ for(const [id,alias] of [['carol','Carol Houk'],['christine','Christina Rinaldi']]){
+  const p=people.find(p=>p.id==='worcester-'+id)
+  p.alias+=' '+alias
+  otherNames20[p.i]=[...otherNames20[p.i]||[],alias]
+  if(id==='carol')p.living=false
+ }
+ add(pat,'2 Feb 1930','Growing up in Worcester','Patricia was the daughter of Carl Thoreen and Constance Perry. She graduated from Worcester’s North High School and Endicott Junior College in Beverly. Friends and family called her Patti or P.T.','patBirth179','patDates179','patNotice179')
+ add(pat,'Jun 1957','Five holes in a row','On vacation from her job as a bank teller, Patricia entered the Massachusetts women’s championship for the first time. Two down after four holes at Belmont, she won the next five and beat two-time champion Mrs. Paul Black, 5 and 4.','patState179')
+ add(pat,'Aug 1958','The U.S. Women’s Amateur in Darien','Patricia played at Wee Burn Country Club in Connecticut. The Stamford Advocate lists her under West Boylston, Massachusetts. Mrs. Dana Brown of California won their match, 4 and 3.','patAmateur179','patNotice179')
+ add([pat,john],'8 Sep 1958','A wedding in Thompson, Connecticut','The Connecticut marriage index records Patricia Thoreen and John Gager in Thompson. Eighteen days later a Worcester paper printed her portrait under her married name. John died in 1976.','patWedding179','patBank179','patNotice179')
+ add(pat,'26 Sep 1958','The bank’s first woman branch manager','Worcester County Institution for Savings named Patricia manager of its Chadwick Square office at 28. She joined the bank in 1950, worked in savings at the main office and became assistant manager at Pleasant Street. Her career there lasted 22 years.','patBank179','thoreen50','patNotice179')
+ add(pat,'15 Jul 1960','A championship decided in a playoff','After a soaking first round, Patricia caught the leader, Mrs. Davis White. They finished 36 holes tied at 170. Patricia won the nine-hole playoff 42 to 45 at Monoosnock Country Club in Leominster, the first playoff in the history of the Worcester County women’s championship.','patCup179','patRain179')
+ add(pat,'Jul 1960','At home in the U.S. Women’s Open','Less than a week after winning the county title, Patricia played the U.S. Women’s Open at her home club, Worcester Country Club. The Telegram photographed her birdie attempt on the 18th green. She shot 86, 87, 92 and 89, finishing at 354.','patGreen179','patScores179','patGlobe179')
+ add(pat,'1962–1979','Two names on the Townshend Cup list','Mass Golf lists Mrs. John Gager alongside Florence McClusky in 1962 and Patricia Gager alongside Marie McFadden in 1979. Patricia learned golf at 14 from Walter Cosgrove. Her obituary credits her with 30 club championships and three senior titles.','patFour179','patNotice179')
+ add([pat,john,tracy,connie],'1 Apr 2010','The Thoreen sisters and Patricia’s daughters','Patricia died at 80. Her obituary names her daughters Tracy C. Dill and Constance T. Gager and her sisters Cynthia Burke, Christina Rinaldi and Carol Houk. It describes more than 30 years of golf at Holden Hills and her ties to Preservation Worcester and the Worcester Art Museum.','patNotice179','patDates179')
+}
 
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'

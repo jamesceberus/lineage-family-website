@@ -2337,7 +2337,8 @@ function worcesterRecords(){
  const clara=relative('clara','Lydia Clara L. Moore','clara56','Robert’s mother',true,'1888','',['Clara M. Burke','Clara Burke','Lydia Burke','Lydia Clara Burke'])
  const carl=relative('carl','Carl F. Thoreen','cynthia56','Cynthia’s father',false,'1905','1954',['Carl Thoreen'],'Thoreen')
  const con=relative('constance','Constance E. Perry','cynthia56','Cynthia’s mother',true,'1907','2001',['Constance Thoreen','Constance Perry','Constance P. Thoreen'],'Thoreen')
- const pat=relative('patricia','Patricia Thoreen','thoreen50','Cynthia’s sister',true,'','',[],'Thoreen')
+ library.patNotice179=['Telegram & Gazette · Patricia Thoreen Gager, April 7, 2010, p. 14','https://www.newspapers.com/image/1361811518/']
+ const pat=relative('patricia','Patricia Thoreen','patNotice179','Cynthia’s sister',true,'2 Feb 1930','1 Apr 2010',['Patricia Thoreen Gager','Patricia T. Gager','Patricia Gager','Pat Gager','Patti Gager','P.T. Gager','Mrs. John Gager'],'Thoreen')
  const carol=relative('carol','Carol M. Thoreen','thoreen40','Cynthia’s sister',true,'','',['Carol Thoreen'],'Thoreen')
  const chris=relative('christine','Christine Thoreen','thoreen50','Cynthia’s sister',true,'','',[],'Thoreen')
  const lee=relative('lee','Lee F. Burke','burke40','Robert’s brother',false,'1916','',['Lee Burke'])
@@ -4065,6 +4066,56 @@ add(47,'5 Feb 2016','An hour to reach the Bay Bridge','During Super Bowl week, a
 add(47,'10 Feb 2016','A question at the Caldecott Tunnel','Five days later, the Tribune’s Mr. Roadshow column printed another question from Elaine Hennessy of Walnut Creek. She had seen a car weave across several lanes, noted its license plate and wondered whom to call. The name and city again suggest a match with Elaine.','roadTunnel176','roadFamily176')
 add(47,'11 Oct 2020','Basketball in the Landuccis’ backyard','In a note to Elaine, Rick, Paul and Linda after their mother died, Anthony Rodgers remembered basketball games in the backyard and the sound of the gate buzzer. He could still picture Norma at the kitchen ironing board. The family recalled that Norma herself had played basketball as a young woman.','norma')
 
+// Append the Gager household without changing existing profile numbers.
+const patricia179=people.find(p=>p.id==='worcester-patricia')
+{
+ const pat=patricia179.i
+ const paper=(label,id)=>[label,'https://www.newspapers.com/image/'+id+'/']
+ Object.assign(library,{
+  patBirth179:['Massachusetts birth index · Worcester, 1930','https://www.ancestry.com/search/collections/3928/records/4972905'],
+  patDates179:['Social Security Death Index · Patricia T. Gager','https://www.ancestry.com/search/collections/3693/records/87134593'],
+  patWedding179:['Connecticut marriage index · Thompson, September 8, 1958','https://www.ancestry.com/search/collections/63173/records/817104'],
+  patBank179:paper('Evening Gazette · September 26, 1958, p. 21',1374096382),
+  patState179:paper('The Boston Globe · June 27, 1957, p. 20',432987299),
+  patAmateur179:paper('Stamford Advocate · August 19, 1958, p. 15',1289174341),
+  patRain179:paper('Worcester Telegram · July 15, 1960, p. 23',1359077793),
+  patCup179:paper('Worcester Telegram · July 16, 1960, p. 11',1359122613),
+  patGreen179:paper('Worcester Telegram · July 22, 1960, p. 22',1359126401),
+  patScores179:paper('Worcester Telegram · July 24, 1960, p. 49',1359128001),
+  patGlobe179:paper('Boston Sunday Globe · July 24, 1960, p. 62',433294821),
+  patFour179:['Mass Golf · Townshend Cup past champions','https://www.massgolf.org/compete/townshend-cup-past-champions/'],
+  patColor179:['Ancestry · Patricia Thoreen Gager, obituary portrait shared by lehmama1','https://www.ancestry.com/mediaui-viewer/collection/1030/tree/173993/person/250008510273/media/119a8086-e5d0-49d5-954e-f873b37cd176']
+ })
+ function gager(id,name,kin,female,d=''){
+  const i=people.length
+  people.push({i,id:'worcester-'+id,name,first:name.split(' ')[0],kin,female,extended:true,branch:'Thoreen',living:!d,source:'patNotice179',parents:[],children:[],b:'',d,bp:'',dp:'',alias:''})
+  library[i]=library.patNotice179
+  return i
+ }
+ const john=gager('john-gager','John Goodrich Gager','Patricia’s husband',false,'1976')
+ const tracy=gager('tracy-dill','Tracy C. Dill','Patricia’s daughter',true)
+ const connie=gager('constance-gager','Constance T. Gager','Patricia’s daughter',true)
+ Object.assign(patricia179,{bp:'Worcester, Massachusetts',partner:john,pairRole:'Spouse',children:[tracy,connie]})
+ Object.assign(people[john],{partner:pat,pairRole:'Spouse',alias:'John Gager John G. Gager'})
+ // The notice identifies Patricia as their mother without naming their father.
+ for(const i of [tracy,connie])people[i].parents=[pat]
+ for(const [id,alias] of [['carol','Carol Houk'],['christine','Christina Rinaldi']]){
+  const p=people.find(p=>p.id==='worcester-'+id)
+  p.alias+=' '+alias
+  otherNames20[p.i]=[...otherNames20[p.i]||[],alias]
+  if(id==='carol')p.living=false
+ }
+ add(pat,'2 Feb 1930','Growing up in Worcester','Patricia was the daughter of Carl Thoreen and Constance Perry. She graduated from Worcester’s North High School and Endicott Junior College in Beverly. Friends and family called her Patti or P.T.','patBirth179','patDates179','patNotice179')
+ add(pat,'Jun 1957','Five holes in a row','On vacation from her job as a bank teller, Patricia entered the Massachusetts women’s championship for the first time. Two down after four holes at Belmont, she won the next five and beat two-time champion Mrs. Paul Black, 5 and 4.','patState179')
+ add(pat,'Aug 1958','The U.S. Women’s Amateur in Darien','Patricia played at Wee Burn Country Club in Connecticut. The Stamford Advocate lists her under West Boylston, Massachusetts. Mrs. Dana Brown of California won their match, 4 and 3.','patAmateur179','patNotice179')
+ add([pat,john],'8 Sep 1958','A wedding in Thompson, Connecticut','The Connecticut marriage index records Patricia Thoreen and John Gager in Thompson. Eighteen days later a Worcester paper printed her portrait under her married name. John died in 1976.','patWedding179','patBank179','patNotice179')
+ add(pat,'26 Sep 1958','The bank’s first woman branch manager','Worcester County Institution for Savings named Patricia manager of its Chadwick Square office at 28. She joined the bank in 1950, worked in savings at the main office and became assistant manager at Pleasant Street. Her career there lasted 22 years.','patBank179','thoreen50','patNotice179')
+ add(pat,'15 Jul 1960','A championship decided in a playoff','After a soaking first round, Patricia caught the leader, Mrs. Davis White. They finished 36 holes tied at 170. Patricia won the nine-hole playoff 42 to 45 at Monoosnock Country Club in Leominster, the first playoff in the history of the Worcester County women’s championship.','patCup179','patRain179')
+ add(pat,'Jul 1960','At home in the U.S. Women’s Open','Less than a week after winning the county title, Patricia played the U.S. Women’s Open at her home club, Worcester Country Club. The Telegram photographed her birdie attempt on the 18th green. She shot 86, 87, 92 and 89, finishing at 354.','patGreen179','patScores179','patGlobe179')
+ add(pat,'1962–1979','Two names on the Townshend Cup list','Mass Golf lists Mrs. John Gager alongside Florence McClusky in 1962 and Patricia Gager alongside Marie McFadden in 1979. Patricia learned golf at 14 from Walter Cosgrove. Her obituary credits her with 30 club championships and three senior titles.','patFour179','patNotice179')
+ add([pat,john,tracy,connie],'1 Apr 2010','The Thoreen sisters and Patricia’s daughters','Patricia died at 80. Her obituary names her daughters Tracy C. Dill and Constance T. Gager and her sisters Cynthia Burke, Christina Rinaldi and Carol Houk. It describes more than 30 years of golf at Holden Hills and her ties to Preservation Worcester and the Worcester Art Museum.','patNotice179','patDates179')
+}
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
@@ -5749,6 +5800,29 @@ const billPolice177=[
  return clip
 })
 
+const gagerAlbum179='photos/research/patricia-gager/Patricia-Thoreen-Gager.pdf'
+const patPhotos179=[
+ ['appointment','patBank179','Chadwick Square branch manager','26 Sep 1958','Patricia is at left. The Evening Gazette announced her appointment alongside a promotion for George N. Hayeck.',1,[19,65,273,642,1300]],
+ ['handshake','patState179','Patricia and Mrs. Leslie Sampson','27 Jun 1957','Patricia stands at left with her next opponent in the state championship. Photograph by Charles McCormick.',2,[12,15,245,585,579]],
+ ['jacket','patRain179','After a rain-soaked round','15 Jul 1960','Beatrice Belliveau, left, and Patricia Gager, right, wring out a jacket. They were tied for second.',3,[332,23,266,603,970]],
+ ['trophy','patCup179','The Worcester County trophy','16 Jul 1960','Patricia, far left, holds the trophy with runner-up Mrs. Davis White. The right panel shows Class B champion Bette Jane Warton.',3,[10,55,216,906,976]],
+ ['color','patColor179','Patricia Thoreen Gager','Obituary portrait','The color version of the portrait printed with Patricia’s Worcester obituary.',5,[0,22,150,150,250]],
+ ['upset','patState179','An upset in Belmont','27 Jun 1957','The Globe put Patricia’s victory across the top of the sports page.',2],
+ ['draw','patAmateur179','A match at Wee Burn','19 Aug 1958','The Stamford Advocate lists Patricia Thoreen of West Boylston in the U.S. Women’s Amateur results.',2],
+ ['playoff','patCup179','The first county playoff','16 Jul 1960','Paul N. Johnson’s report gives the nine-hole scores for Patricia Gager and Mrs. Davis White.',3],
+ ['birdie','patGreen179','A birdie attempt on the 18th','22 Jul 1960','The caption names Mrs. John Gager at the U.S. Women’s Open. It does not identify the individual figures by position.',4],
+ ['totals','patScores179','Four rounds at Worcester','24 Jul 1960','The last line gives the amateur’s scores under Mrs. John G. Gager of Worcester.',4],
+ ['obituary','patNotice179','The Thoreen sisters and the Gager family','7 Apr 2010','The Telegram & Gazette names both parents, three sisters and two daughters. The portrait is Patricia’s.',5]
+].map(([file,source,title,when,caption,page,faceBox])=>{
+ const id=patricia179.i
+ const a={id,also:[],key:album.length,source,title,when,caption,file:'photos/research/patricia-gager/'+file+'.jpg',pdf:gagerAlbum179+'#page='+page}
+ if(faceBox)a.faceBox=faceBox
+ else Object.assign(a,{contextOnly:true,namedInRecord:[id]})
+ album.push(a)
+ return a
+})
+portrait20(patricia179.i,patPhotos179[0],155,215,291,642,1300)
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -6759,6 +6833,10 @@ const atlasRoute=(()=>{
  const tiny=i=>name(i).replace(/,? (Jr\.?|Sr\.?|III|II)$/,'').split(/ +/).filter((w,j,l)=>!j||j===l.length-1).join(' ')
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  function storySources78(e){
+  if(e.refs.some(k=>/^pat[A-Z].*179$/.test(k))){
+   const clips=patPhotos179.filter(a=>a.source===e.refs[0] || (e.refs[0]==='patGreen179'&&a.source==='patScores179'))
+   return clips.map(a=>btn('photo:'+a.key,'Open clipping · '+a.title,'class="alink"')).join('<br>')+(clips.length?'<br>':'')+refs(e)
+  }
   const roadshow=elaineRoadshow176.filter(a=>e.refs.includes(a.source))
   if(roadshow.length)return '<div class="roadClips176">'+roadshow.map(a=>
    btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="'+a.title+'"><span>Enlarge '+a.when.split(' · ')[1].toLowerCase()+'</span>','class="bcProcession122"')
@@ -7011,6 +7089,7 @@ const atlasRoute=(()=>{
     ([373,598,599,600,601,605,606,609,610].includes(i)?'<div class="tagRelated">'+(i===373?tagGrid([irishPair93]):'')+'<a class="alink" target="_blank" rel="noreferrer" href="'+book93+'">Jack’s family album and census records (PDF) ↗</a></div>':'')+
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
+    (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
     ([385,375].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+jones87[0].pdf+'">Jeralyn and Steven’s photographs (PDF)</a></div>':'')+
     (i===432?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+sekreta86[0].pdf+'">Kathleen’s seven USF photographs (PDF)</a></div>':'')+
     (i===41?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+hannah85[0].pdf+'">Hannah’s school photographs and family album (PDF)</a></div>':'')+

@@ -47,6 +47,11 @@ for (const [date, page] of [['9 Feb 1960','428552521'],['24 Dec 1963','428192743
  if (!clip || !relatedPhotos(50).includes(clip) || photoPeople(clip).length ||
      !library[clip.source][1].endsWith('/image/'+page+'/')) throw Error('Bill Ryan clipping '+date)
 }
+if (people[540]!==patricia179 || patricia179.living || !patricia179.alias.includes('Patricia Gager') ||
+ people[patricia179.partner].partner!==patricia179.i || patricia179.children.some(i=>!people[i].parents.includes(patricia179.i)) ||
+ portraits[patricia179.i].key!==patPhotos179[0].key || patPhotos179.length!==11 ||
+ !patPhotos179.every((a,i)=>library[a.source]?.[1]?.startsWith('https://') && (i<5 ? photoPeople(a).join()==='540' : relatedPhotos(540).includes(a)&&!photoPeople(a).length)) ||
+ !factsFor(540).every(e=>e.refs.every(k=>library[k]?.[1]))) throw Error('Patricia Thoreen family, photographs or sources')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})

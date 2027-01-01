@@ -1643,6 +1643,29 @@ const billPolice177=[
  return clip
 })
 
+const gagerAlbum179='photos/research/patricia-gager/Patricia-Thoreen-Gager.pdf'
+const patPhotos179=[
+ ['appointment','patBank179','Chadwick Square branch manager','26 Sep 1958','Patricia is at left. The Evening Gazette announced her appointment alongside a promotion for George N. Hayeck.',1,[19,65,273,642,1300]],
+ ['handshake','patState179','Patricia and Mrs. Leslie Sampson','27 Jun 1957','Patricia stands at left with her next opponent in the state championship. Photograph by Charles McCormick.',2,[12,15,245,585,579]],
+ ['jacket','patRain179','After a rain-soaked round','15 Jul 1960','Beatrice Belliveau, left, and Patricia Gager, right, wring out a jacket. They were tied for second.',3,[332,23,266,603,970]],
+ ['trophy','patCup179','The Worcester County trophy','16 Jul 1960','Patricia, far left, holds the trophy with runner-up Mrs. Davis White. The right panel shows Class B champion Bette Jane Warton.',3,[10,55,216,906,976]],
+ ['color','patColor179','Patricia Thoreen Gager','Obituary portrait','The color version of the portrait printed with Patricia’s Worcester obituary.',5,[0,22,150,150,250]],
+ ['upset','patState179','An upset in Belmont','27 Jun 1957','The Globe put Patricia’s victory across the top of the sports page.',2],
+ ['draw','patAmateur179','A match at Wee Burn','19 Aug 1958','The Stamford Advocate lists Patricia Thoreen of West Boylston in the U.S. Women’s Amateur results.',2],
+ ['playoff','patCup179','The first county playoff','16 Jul 1960','Paul N. Johnson’s report gives the nine-hole scores for Patricia Gager and Mrs. Davis White.',3],
+ ['birdie','patGreen179','A birdie attempt on the 18th','22 Jul 1960','The caption names Mrs. John Gager at the U.S. Women’s Open. It does not identify the individual figures by position.',4],
+ ['totals','patScores179','Four rounds at Worcester','24 Jul 1960','The last line gives the amateur’s scores under Mrs. John G. Gager of Worcester.',4],
+ ['obituary','patNotice179','The Thoreen sisters and the Gager family','7 Apr 2010','The Telegram & Gazette names both parents, three sisters and two daughters. The portrait is Patricia’s.',5]
+].map(([file,source,title,when,caption,page,faceBox])=>{
+ const id=patricia179.i
+ const a={id,also:[],key:album.length,source,title,when,caption,file:'photos/research/patricia-gager/'+file+'.jpg',pdf:gagerAlbum179+'#page='+page}
+ if(faceBox)a.faceBox=faceBox
+ else Object.assign(a,{contextOnly:true,namedInRecord:[id]})
+ album.push(a)
+ return a
+})
+portrait20(patricia179.i,patPhotos179[0],155,215,291,642,1300)
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

@@ -6,6 +6,10 @@ const atlasRoute=(()=>{
  const tiny=i=>name(i).replace(/,? (Jr\.?|Sr\.?|III|II)$/,'').split(/ +/).filter((w,j,l)=>!j||j===l.length-1).join(' ')
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  function storySources78(e){
+  if(e.refs.some(k=>/^pat[A-Z].*179$/.test(k))){
+   const clips=patPhotos179.filter(a=>a.source===e.refs[0] || (e.refs[0]==='patGreen179'&&a.source==='patScores179'))
+   return clips.map(a=>btn('photo:'+a.key,'Open clipping · '+a.title,'class="alink"')).join('<br>')+(clips.length?'<br>':'')+refs(e)
+  }
   const roadshow=elaineRoadshow176.filter(a=>e.refs.includes(a.source))
   if(roadshow.length)return '<div class="roadClips176">'+roadshow.map(a=>
    btn('photo:'+a.key,'<img loading="lazy" src="'+a.file+'" alt="'+a.title+'"><span>Enlarge '+a.when.split(' · ')[1].toLowerCase()+'</span>','class="bcProcession122"')
@@ -258,6 +262,7 @@ const atlasRoute=(()=>{
     ([373,598,599,600,601,605,606,609,610].includes(i)?'<div class="tagRelated">'+(i===373?tagGrid([irishPair93]):'')+'<a class="alink" target="_blank" rel="noreferrer" href="'+book93+'">Jack’s family album and census records (PDF) ↗</a></div>':'')+
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
+    (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
     ([385,375].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+jones87[0].pdf+'">Jeralyn and Steven’s photographs (PDF)</a></div>':'')+
     (i===432?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+sekreta86[0].pdf+'">Kathleen’s seven USF photographs (PDF)</a></div>':'')+
     (i===41?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+hannah85[0].pdf+'">Hannah’s school photographs and family album (PDF)</a></div>':'')+
