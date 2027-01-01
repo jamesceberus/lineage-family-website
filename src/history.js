@@ -2656,6 +2656,50 @@ add([148,149,343,150],'12 Oct 2006','Remembering Jim Larson','Jim’s Globe noti
 add([148,152],'10 Jul 2007','Mary in her sister’s obituary','Kathleen Rynne’s Globe notice places the three surviving Ryan siblings in Burlington, Osterville and Quincy. It names Mary first among them.','marySister187')
 add([148,149,343,150],'21 Jan 2020','Mary’s life and family','Mary died in Lexington at 97. Her family remembered her travels with Jim, her garden and the time she spent with her five grandchildren. The Globe notice names their children and Mary’s siblings, and gives Chestnut Hill Cemetery in Burlington as her burial place.','maryOb187','larson12')
 
+const godfreyLarson188=people.length
+people.push({i:godfreyLarson188,id:'larson-godfrey-g',first:'Godfrey',name:'Godfrey G. Larson',alias:'Godfrey Larson Godfrey G Larson',kin:'Jim Larson’s father',female:false,extended:true,branch:'Ryan',trunk:50,line:148,living:false,source:'maryFather187',parents:[],children:[149],b:'',bp:'',d:'21 Nov 1979',dp:'Burlington, Massachusetts'})
+people[149].parents.push(godfreyLarson188)
+library[godfreyLarson188]=library.maryFather187
+add(godfreyLarson188,'21 Nov 1979','Godfrey G. Larson of Burlington','Godfrey died in Burlington on November 21. The Boston Globe identified him as a U.S. Army veteran of World War I, the widower of Elizabeth M. McCarthy and the father of Godfrey J. “Jim” Larson. The family arranged a private funeral in Arlington.','maryFather187')
+
+for(const [i,name,forms] of [
+ [349,'Timothy C. Reed',['Tim Reed','Timothy Reed','Timothy C Reed']],
+ [350,'David N. Reed',['Dave Reed','David Reed','David N Reed']],
+ [351,'Paul C. Reed',['Paul Reed','Paul C Reed']]
+]){
+ Object.assign(people[i],{name,alias:[people[i].alias,...forms].join(' ').trim()})
+ otherNames20[i]=[...new Set([...(otherNames20[i]||[]),...forms])]
+}
+const dyad188=(year,page)=>'https://archive.org/details/dyadlincolnsudbu'+year+'linc/page/n'+page+'/mode/1up'
+Object.assign(library,{
+ timCandid188:['Lincoln-Sudbury · The Dyad, 1973, p. 29',dyad188(1973,32)],
+ timIndex188:['Lincoln-Sudbury · The Dyad, 1973, senior index',dyad188(1973,121)],
+ timPortrait188:['Lincoln-Sudbury · The Dyad, 1973, p. 128',dyad188(1973,261)],
+ timClass188:['Lincoln-Sudbury · The Dyad, 1971, lecture hall group',dyad188(1971,272)],
+ timVarsity188:['Lincoln-Sudbury · The Dyad, 1971, varsity hockey',dyad188(1971,173)],
+ timAction188:['Lincoln-Sudbury · The Dyad, 1971, p. 173',dyad188(1971,176)],
+ timIce188:['Lincoln-Sudbury · The Dyad, 1973, hockey, p. 47',dyad188(1973,172)],
+ timLax188:['Lincoln-Sudbury · The Dyad, 1973, lacrosse, p. 77',dyad188(1973,210)],
+ timNewton188:['The Boston Globe · December 30, 1970, p. 23','https://www.newspapers.com/image/435187522/'],
+ timBedford188:['The Boston Globe · January 3, 1971, p. 79','https://www.newspapers.com/image/435413291/'],
+ timActon188:['The Sun, Lowell · February 20, 1971, p. 6','https://www.newspapers.com/image/47334631/'],
+ timWestwood188:['The Boston Globe · February 24, 1971, p. 23','https://www.newspapers.com/image/435514580/'],
+ timBrothers188:['The Sun, Lowell · December 27, 1972, p. 29','https://www.newspapers.com/image/47682253/'],
+ timStar188:['The Boston Globe · June 8, 1973, p. 60','https://www.newspapers.com/image/435878170/'],
+ timFather188:['The Boston Globe · July 17, 1988, p. 57','https://www.newspapers.com/image/438387482/']
+})
+add(349,'30 Dec 1970','A goal against Newton South','The Globe’s box score credits Tim Reed with Lincoln-Sudbury’s second goal, 4:30 into the second period. Newton South won 4–3.','timNewton188')
+add(349,'3 Jan 1971','Twenty-two seconds into the game','Tim opened the scoring against Bedford on an assist from Ted Barnicle. Bedford went on to win 4–2.','timBedford188')
+add(349,'20 Feb 1971','An early third-period goal','Acton-Boxboro had scored three times in the second period. Tim scored Lincoln-Sudbury’s only goal early in the third, ending the goalie’s bid for a shutout.','timActon188')
+add(349,'24 Feb 1971','Seven goals on one line','Tim Reed, Ted Barnicle and Jack Sheehan combined for seven goals and eight assists in Lincoln-Sudbury’s 8–2 win over Westwood.','timWestwood188')
+add(349,'1971','A sophomore on the ice','The Dyad names Tim in a photograph taken near the goal and lists T. Reed in the back row of the varsity hockey team. A classroom photograph also lists Tim in its second row.','timAction188','timVarsity188','timClass188')
+add([349,350],'27 Dec 1972','Dave sets up the tying goal','Maynard led 2–0 before Dave Leppla scored for Lincoln-Sudbury. Tim Reed tied it before the end of the first period with an assist from his brother Dave. Maynard eventually won 4–3 with 78 seconds left. The Sun explicitly identifies the brothers, a strong link between the school records and Crawford and Theresa’s family.','timBrothers188','reed12','crawfGlobe142')
+add(349,'1973','Two senior portraits at Lincoln-Sudbury','The yearbook index points to a candid photograph labeled Tim Reed on page 29. The formal portrait on page 128 gives his name as Timothy Reed. The town, class year and report naming his brother Dave make this a strong match.','timCandid188','timPortrait188','timIndex188')
+add([349,350],'1973','Hockey in winter, lacrosse in spring','The Lincoln-Sudbury hockey and lacrosse team captions both list T. Reed and D. Reed. On the lacrosse page, T. Reed appears sixth in the front row, corresponding to jersey 15. The captions give initials only.','timIce188','timLax188')
+add(349,'8 Jun 1973','An Eastern Massachusetts lacrosse All-Star','The Globe listed Tim Reed of Lincoln-Sudbury on the second team for defense among the Eastern Massachusetts high school lacrosse All-Stars.','timStar188')
+add([349,350,351,348,157],'17 Jul 1988','The Reeds of Sudbury','Crawford’s Globe obituary names his three sons as Timothy C., David N. and Paul C. Tim was living in Stockton, California. Crawford helped found the Sudbury Youth Hockey League and coached for 15 years. The notice leaves open whether he coached his own sons.','timFather188')
+add([349,526],'2024','Tim and Lin in California','Theresa’s family remembered raising Tim, Dave and Paul in Sudbury. Her memorial places Tim and his wife Lin in California.','reed12')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')

@@ -4336,6 +4336,50 @@ add([148,149,343,150],'12 Oct 2006','Remembering Jim Larson','Jim’s Globe noti
 add([148,152],'10 Jul 2007','Mary in her sister’s obituary','Kathleen Rynne’s Globe notice places the three surviving Ryan siblings in Burlington, Osterville and Quincy. It names Mary first among them.','marySister187')
 add([148,149,343,150],'21 Jan 2020','Mary’s life and family','Mary died in Lexington at 97. Her family remembered her travels with Jim, her garden and the time she spent with her five grandchildren. The Globe notice names their children and Mary’s siblings, and gives Chestnut Hill Cemetery in Burlington as her burial place.','maryOb187','larson12')
 
+const godfreyLarson188=people.length
+people.push({i:godfreyLarson188,id:'larson-godfrey-g',first:'Godfrey',name:'Godfrey G. Larson',alias:'Godfrey Larson Godfrey G Larson',kin:'Jim Larson’s father',female:false,extended:true,branch:'Ryan',trunk:50,line:148,living:false,source:'maryFather187',parents:[],children:[149],b:'',bp:'',d:'21 Nov 1979',dp:'Burlington, Massachusetts'})
+people[149].parents.push(godfreyLarson188)
+library[godfreyLarson188]=library.maryFather187
+add(godfreyLarson188,'21 Nov 1979','Godfrey G. Larson of Burlington','Godfrey died in Burlington on November 21. The Boston Globe identified him as a U.S. Army veteran of World War I, the widower of Elizabeth M. McCarthy and the father of Godfrey J. “Jim” Larson. The family arranged a private funeral in Arlington.','maryFather187')
+
+for(const [i,name,forms] of [
+ [349,'Timothy C. Reed',['Tim Reed','Timothy Reed','Timothy C Reed']],
+ [350,'David N. Reed',['Dave Reed','David Reed','David N Reed']],
+ [351,'Paul C. Reed',['Paul Reed','Paul C Reed']]
+]){
+ Object.assign(people[i],{name,alias:[people[i].alias,...forms].join(' ').trim()})
+ otherNames20[i]=[...new Set([...(otherNames20[i]||[]),...forms])]
+}
+const dyad188=(year,page)=>'https://archive.org/details/dyadlincolnsudbu'+year+'linc/page/n'+page+'/mode/1up'
+Object.assign(library,{
+ timCandid188:['Lincoln-Sudbury · The Dyad, 1973, p. 29',dyad188(1973,32)],
+ timIndex188:['Lincoln-Sudbury · The Dyad, 1973, senior index',dyad188(1973,121)],
+ timPortrait188:['Lincoln-Sudbury · The Dyad, 1973, p. 128',dyad188(1973,261)],
+ timClass188:['Lincoln-Sudbury · The Dyad, 1971, lecture hall group',dyad188(1971,272)],
+ timVarsity188:['Lincoln-Sudbury · The Dyad, 1971, varsity hockey',dyad188(1971,173)],
+ timAction188:['Lincoln-Sudbury · The Dyad, 1971, p. 173',dyad188(1971,176)],
+ timIce188:['Lincoln-Sudbury · The Dyad, 1973, hockey, p. 47',dyad188(1973,172)],
+ timLax188:['Lincoln-Sudbury · The Dyad, 1973, lacrosse, p. 77',dyad188(1973,210)],
+ timNewton188:['The Boston Globe · December 30, 1970, p. 23','https://www.newspapers.com/image/435187522/'],
+ timBedford188:['The Boston Globe · January 3, 1971, p. 79','https://www.newspapers.com/image/435413291/'],
+ timActon188:['The Sun, Lowell · February 20, 1971, p. 6','https://www.newspapers.com/image/47334631/'],
+ timWestwood188:['The Boston Globe · February 24, 1971, p. 23','https://www.newspapers.com/image/435514580/'],
+ timBrothers188:['The Sun, Lowell · December 27, 1972, p. 29','https://www.newspapers.com/image/47682253/'],
+ timStar188:['The Boston Globe · June 8, 1973, p. 60','https://www.newspapers.com/image/435878170/'],
+ timFather188:['The Boston Globe · July 17, 1988, p. 57','https://www.newspapers.com/image/438387482/']
+})
+add(349,'30 Dec 1970','A goal against Newton South','The Globe’s box score credits Tim Reed with Lincoln-Sudbury’s second goal, 4:30 into the second period. Newton South won 4–3.','timNewton188')
+add(349,'3 Jan 1971','Twenty-two seconds into the game','Tim opened the scoring against Bedford on an assist from Ted Barnicle. Bedford went on to win 4–2.','timBedford188')
+add(349,'20 Feb 1971','An early third-period goal','Acton-Boxboro had scored three times in the second period. Tim scored Lincoln-Sudbury’s only goal early in the third, ending the goalie’s bid for a shutout.','timActon188')
+add(349,'24 Feb 1971','Seven goals on one line','Tim Reed, Ted Barnicle and Jack Sheehan combined for seven goals and eight assists in Lincoln-Sudbury’s 8–2 win over Westwood.','timWestwood188')
+add(349,'1971','A sophomore on the ice','The Dyad names Tim in a photograph taken near the goal and lists T. Reed in the back row of the varsity hockey team. A classroom photograph also lists Tim in its second row.','timAction188','timVarsity188','timClass188')
+add([349,350],'27 Dec 1972','Dave sets up the tying goal','Maynard led 2–0 before Dave Leppla scored for Lincoln-Sudbury. Tim Reed tied it before the end of the first period with an assist from his brother Dave. Maynard eventually won 4–3 with 78 seconds left. The Sun explicitly identifies the brothers, a strong link between the school records and Crawford and Theresa’s family.','timBrothers188','reed12','crawfGlobe142')
+add(349,'1973','Two senior portraits at Lincoln-Sudbury','The yearbook index points to a candid photograph labeled Tim Reed on page 29. The formal portrait on page 128 gives his name as Timothy Reed. The town, class year and report naming his brother Dave make this a strong match.','timCandid188','timPortrait188','timIndex188')
+add([349,350],'1973','Hockey in winter, lacrosse in spring','The Lincoln-Sudbury hockey and lacrosse team captions both list T. Reed and D. Reed. On the lacrosse page, T. Reed appears sixth in the front row, corresponding to jersey 15. The captions give initials only.','timIce188','timLax188')
+add(349,'8 Jun 1973','An Eastern Massachusetts lacrosse All-Star','The Globe listed Tim Reed of Lincoln-Sudbury on the second team for defense among the Eastern Massachusetts high school lacrosse All-Stars.','timStar188')
+add([349,350,351,348,157],'17 Jul 1988','The Reeds of Sudbury','Crawford’s Globe obituary names his three sons as Timothy C., David N. and Paul C. Tim was living in Stockton, California. Crawford helped found the Sudbury Youth Hockey League and coached for 15 years. The notice leaves open whether he coached his own sons.','timFather188')
+add([349,526],'2024','Tim and Lin in California','Theresa’s family remembered raising Tim, Dave and Paul in Sudbury. Her memorial places Tim and his wife Lin in California.','reed12')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
@@ -6230,7 +6274,7 @@ const maryPhotos187=[
  ["Census.jpg","maryHome187","Elizabeth with her parents","1950 census · Wilmington, sheet 10","Lines 18–20 show Godfrey, 30, Mary, 27, and Elizabeth, nine. The index reads Mary T., but the handwritten initial is unclear.",3,[148,149,343]],
  ["wedding53.png","maryWedding187","Bill and Eleanor’s wedding","The Patriot Ledger · November 11, 1953, p. 10","The report names Godfrey J. Larson Jr. of Wilmington as best man. The name, town and family connection point to Jim. Mary is absent from the text. The original column is split in two here.",7,[50,51]],
  ["report.jpg","maryAudit187","A thank-you from the town accountant","Burlington town report · 1973–74, p. 130","Patrick J. Mullin thanks Mrs. Larson and two colleagues. The dates and office fit Mary, but Mullin gives no first name.",4,[]],
- ["father79.png","maryFather187","Godfrey and Jim in one notice","The Boston Globe · November 23, 1979, p. 48","The notice for Godfrey G. Larson identifies his son as Godfrey J. (Jim) Larson of Burlington.",7,[149]],
+ ["father79.png","maryFather187","Godfrey and Jim in one notice","The Boston Globe · November 23, 1979, p. 48","The notice for Godfrey G. Larson identifies his son as Godfrey J. (Jim) Larson of Burlington.",7,[godfreyLarson188,149]],
  ["mother80.png","maryMother187","Mary’s mother, Mary C. Ryan","The Boston Globe · March 9, 1980, p. 59","The notice for Mary C. (Penney) Ryan names her daughter Mrs. Mary V. Larson of Burlington and the other three Ryan children.",6,[53,52,148,152,50,157]],
  ["mem.png","maryTown187","Burlington remembers Mary","Burlington annual report · 2020, p. 8","Mary’s line at the foot of this excerpt gives her date of death, her position as assistant town accountant and her retirement year, 1988.",4,[148]],
  ["jimob.png","maryJimOb187","Jim’s Globe obituary","The Boston Globe · October 13, 2006, p. 58","Jim’s notice names Mary V. (Ryan), Elizabeth Devine and James Larson. The last line records his membership in Local 25.",5,[149,148,343,150]],
@@ -6243,6 +6287,34 @@ const maryPhotos187=[
  album.push(a)
  return a
 })
+
+const timDir188='photos/research/tim-reed/',timAlbum188=timDir188+'Tim-Reed-Lincoln-Sudbury.pdf'
+const timPhotos188=profileRecords184(349,timDir188,timAlbum188,[
+ ['Timothy-Reed-Portrait.jpg','timPortrait188','Timothy Reed’s senior portrait','Lincoln-Sudbury · Class of 1973','The formal portrait is labeled Timothy Reed. The school, hometown and report naming his brother Dave make this a strong match.',1,'yearbook'],
+ ['Tim-Reed-Candid.jpg','timCandid188','Tim Reed’s candid photograph','Lincoln-Sudbury · Class of 1973','The top left photograph on page 29 appears under Tim Reed in the senior index.',1,'yearbook'],
+ ['1973-Portraits-p128.jpg','timPortrait188','The formal portraits on page 128','Lincoln-Sudbury · The Dyad, 1973','Timothy Reed is at the far right of the third row, beside Roberta Reed.',1,'yearbook'],
+ ['1973-Candid-p29.jpg','timCandid188','The senior page with Tim Reed','Lincoln-Sudbury · The Dyad, 1973','The top left photograph carries Tim’s name. Kerry Norris, Patti MacKinnon and Dave McPherson share the page.',1,'yearbook'],
+ ['1973-Index.jpg','timIndex188','Tim in the senior index','Lincoln-Sudbury · The Dyad, 1973','The index lists Tim Reed on page 29, separately from Arthur and Roberta Reed.',1],
+ ['1971-Class-Photo.jpg','timClass188','The lecture hall group','Lincoln-Sudbury · The Dyad, 1971','The lower photograph lists Tim Reed second in the second row.',3,'group'],
+ ['1971-Varsity-Hockey.jpg','timVarsity188','Varsity hockey team','Lincoln-Sudbury · The Dyad, 1971','The team caption places T. Reed between G. Peterson and Tom Calkins in the back row.',3,'group'],
+ ['1971-Hockey-Action-p173.jpg','timAction188','A play at the net','Lincoln-Sudbury · The Dyad, 1971, p. 173','The caption names Tim Reed, defenseman Swan and goalie deMont during a play near the goal.',3,'group'],
+ ['1973-Hockey-p47.jpg','timIce188','The 1973 hockey roster','Lincoln-Sudbury · The Dyad, 1973, p. 47','The first row lists T. Reed sixth. The second row lists D. Reed second. Both identifications rely on initials.',2,'group'],
+ ['1973-Lacrosse-p77.jpg','timLax188','Varsity lacrosse team','Lincoln-Sudbury · The Dyad, 1973, p. 77','The caption lists T. Reed sixth in the front row and D. Reed in the third row. The action photographs have no individual labels.',5,'group'],
+ ['1970-12-30-Globe.png','timNewton188','A goal against Newton South','The Boston Globe · December 30, 1970','Tim Reed scored 4 minutes and 30 seconds into the second period.',4],
+ ['1971-01-03-Globe.png','timBedford188','The opening goal against Bedford','The Boston Globe · January 3, 1971','The first-period scoring summary credits Tim Reed with a goal at 0:22.',4],
+ ['1971-02-20-Sun.png','timActon188','The end of a shutout bid','The Sun, Lowell · February 20, 1971','Tim scored early in the final period against Acton-Boxboro.',4],
+ ['1971-02-24-Globe.png','timWestwood188','Three teammates against Westwood','The Boston Globe · February 24, 1971','The combined totals for Tim Reed, Ted Barnicle and Jack Sheehan were seven goals and eight assists.',4],
+ ['1972-12-27-Sun.png','timBrothers188','Tim scores with an assist from Dave','The Sun, Lowell · December 27, 1972','The reporter identifies Dave as Tim’s brother. These three excerpts follow the original article in reading order.',2],
+ ['1973-06-08-Globe.png','timStar188','The lacrosse All-Star list','The Boston Globe · June 8, 1973','Look under second-team defense for Tim Reed of Lincoln-Sudbury. Peter Reed of Concord-Carlisle is a different player.',5],
+ ['1988-Crawford-Reed-Globe.png','timFather188','Crawford Reed’s Globe obituary','The Boston Globe · July 17, 1988','The obituary names Theresa and all three sons, records Tim’s middle initial and describes Crawford’s role in Sudbury youth hockey.',6]
+])
+for(const a of timPhotos188){
+ if(a.groupRecord)yearbookPhotos.add(a)
+ if(['timIce188','timLax188'].includes(a.source))a.related=[350]
+ if(a.source==='timBrothers188'){a.namedInRecord=[349,350];a.related=[350]}
+ if(a.source==='timFather188'){a.namedInRecord=[348,157,349,350,351];a.related=[348,157,350,351]}
+}
+portrait20(349,timPhotos188[0],193,234,361,387,566)
 
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
@@ -7255,6 +7327,10 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
+  if(e.refs.some(k=>/^tim.*188$/.test(k))){
+   const items=timPhotos188.filter(a=>e.refs.includes(a.source))
+   return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')+'<br>').join('')+refs(e)
+  }
   if(e.refs.some(k=>/^mary.*187$/.test(k))){
    const primary=e.refs[0]
    if(primary==='larson12')return refs(e)
@@ -7543,6 +7619,7 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    ([349,350].includes(i)?'<div class="tagRelated"><h3>Tim’s album</h3>'+direct(timAlbum188,'Hockey and lacrosse at Lincoln-Sudbury (PDF)')+'</div>':'')+
     ([148,149].includes(i)?'<div class="tagRelated"><h3>Mary’s album</h3>'+direct(maryAlbum187,'The Ryans and Larsons (PDF)')+'</div>':'')+
     ([155,rynne124.deborah].includes(i)?'<div class="tagRelated"><h3>Fran’s album</h3>'+direct(franAlbum186,'From English High to Canton (PDF)')+'</div>':'')+
     (i===12?'<div class="tagRelated"><h3>Alice’s album</h3>'+direct(aliceAlbum185,'Highland, Port Jervis and Manhattan (PDF)')+'</div>':'')+

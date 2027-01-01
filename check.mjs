@@ -80,6 +80,15 @@ if(portraits[155].key!==franPhotos186[0].key || franPhotos186.length!==13 ||
 if(people[148].b!=='29 Aug 1922'||people[149].name!=='Godfrey James Larson'||familyIndex.beth!==343||
  ![148,149].every(i=>[150,343].every(child=>people[i].children.includes(child)&&people[child].parents.includes(i)))||
  maryPhotos187.length!==17||!maryPhotos187.every(a=>!photoPeople(a).length&&library[a.source]?.[1]?.startsWith('https://')&&factsFor(148).some(e=>e.refs.includes(a.source))))throw Error('Mary Ryan Larson family and records')
+const larsonNotice188=maryPhotos187.find(a=>a.source==='maryFather187')
+if(people[godfreyLarson188].name!=='Godfrey G. Larson'||!people[149].parents.includes(godfreyLarson188)||
+ !people[godfreyLarson188].children.includes(149)||!relatedPhotos(godfreyLarson188).includes(larsonNotice188)||
+ !larsonNotice188.namedInRecord.includes(godfreyLarson188)||!factsFor(godfreyLarson188).some(e=>e.refs.includes('maryFather187')))throw Error('Godfrey Larson parent or notice')
+if(people[349].name!=='Timothy C. Reed'||people[349].partner!==526||portraits[349].key!==timPhotos188[0].key||
+ ![349,350,351].every(i=>[157,348].every(p=>people[i].parents.includes(p)&&people[p].children.includes(i)))||
+ timPhotos188.length!==17||!timPhotos188.every((a,i)=>library[a.source]?.[1]?.startsWith('https://')&&factsFor(349).some(e=>e.refs.includes(a.source))&&
+ (i<4?yearbookPhotos.has(a)&&photoPeople(a).join()==='349':!photoPeople(a).length&&relatedPhotos(349).includes(a)))||
+ !relatedPhotos(350).includes(timPhotos188[14])||!relatedPhotos(348).includes(timPhotos188[16]))throw Error('Reed family, photographs or records')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})
