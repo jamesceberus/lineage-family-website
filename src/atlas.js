@@ -7,6 +7,7 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
+  if(e.refs.includes("shelleyCleanup189"))return refs(e)
   if(e.refs.some(k=>/^tif.*189$/.test(k))){
    const items=tifPhotos189.filter(a=>e.refs.includes(a.source))
    return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')+'<br>').join('')+refs(e)
