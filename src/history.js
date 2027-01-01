@@ -1433,7 +1433,7 @@ Object.assign(library,{
  add(pat,'1976–78','Pat at the Community School','Two portraits of Pat in a striped shirt appear in the 1975–76 Ketchum–Sun Valley Community School yearbook. In 1978 the editors pictured him at a table with Gwen Gibson and smiling outdoors. The same volume also names his siblings Darby, Jackie and Tim.','pat76sv','pat78sv')
  add(pat,'1987','From construction to law','Patrick grew up in the Wood River Valley and earned a bachelor’s degree at the University of Denver in 1987. His firm describes his studies in finance and construction management and his work as a general contractor and construction manager before law school.','patSchool96','patBio96')
  add(pat,'1991','A clerkship in Twin Falls','After earning his law degree at the University of Puget Sound in 1991, Patrick clerked for Judge Daniel C. Hurlbutt Jr. in Twin Falls. He then spent about six years with Hepworth, Lezamiz & Hohnhorst.','patDenver96','patBio96','patLaw96')
- add([pat,brownFamily.lisa],'1994','A Manhattan wedding','Patrick David Brown and Lisa Antonia Barini-García, both Idaho attorneys, married in Manhattan on August 11, 1994. Their children are Savina and Julen. Patrick and Lisa divorced in 2008.','bariniMemorial')
+ add([pat,brownFamily.lisa],'11 Aug 1994','A Manhattan wedding','Manhattan license 22358 names Patrick David Brown and Lisa Antonia Barini. The two Idaho attorneys married in Manhattan on August 11, 1994. Their children are Savina and Julen. Patrick and Lisa divorced in 2008.','bariniMemorial','lisaWedding184')
  add(pat,'','Water law in Idaho','Patrick’s professional profile lists a 1994 talk on the Snake River Basin for the Idaho State Bar. He also served on the board of the bar’s Water Law Section. His practice in Ketchum has included personal injury and workers’ compensation cases.','patLaw96','patBio96')
 }
 
@@ -2523,6 +2523,55 @@ add(389,'14 Sep 2015','A freshman campaign at Harvard','The Harvard Crimson list
 add(389,'2019','The Panic of 1873','Finn studied how banks’ behavior affected economic output during the Panic of 1873. Harvard’s economics department lists Jeremy Stein as his thesis adviser.','finnThesis182')
 add(389,'26 Mar 2024','Building Aqua Voice','Finn and Jack McIntire co-founded Aqua Voice and joined Y Combinator’s Winter 2024 group. Their first editor let writers dictate a passage, correct a word or turn a paragraph into a list by speaking. Y Combinator lists Finn as CEO and Jack as CTO.','finnYC182','finnFounders182','finnLaunch182')
 add(389,'11 Dec 2024','Dictating across apps','Finn announced a desktop version of Aqua Voice that let writers dictate into different applications. He and Jack also co-wrote the technical report on Avalon, their speech recognition model.','finnDesktop182','finnDemo182','finnAvalon182','finnWriting182')
+
+people[390].alias='Revi Brown'
+Object.assign(people[brownFamily.lisa],{alias:'Lisa Barini-Garcia, Lisa Barini, Lisa Antonia Barini',b:'24 Sep 1960',bp:'New York City, New York',d:'17 Mar 2018',dp:'Twin Falls, Idaho'})
+Object.assign(library,{
+ reviWin183:["Idaho Statesman · May 20, 2018, B1", "https://www.newspapers.com/image/692796578/"],
+ reviTeam183:["Idaho state softball champions · 2018, p. 50", "https://idhsaa.org/asset/document/70-2017-18Results.pdf#page=49"],
+ reviStats183:["MaxPreps · Boise High varsity statistics", "https://www.maxpreps.com/id/boise/boise-brave/athletes/revi-brown/softball/stats/?careerid=vn4vgf4rghurb"],
+ revi16183:["Idaho Statesman · June 5, 2016, B4", "https://www.newspapers.com/image/692229464/"],
+ revi17183:["Idaho Statesman · May 28, 2017, B3", "https://www.newspapers.com/image/692242963/"],
+ revi18183:["Idaho Statesman · May 27, 2018, B4", "https://www.newspapers.com/image/692796672/"],
+ revi19183:["Idaho Statesman · June 2, 2019, B4", "https://www.newspapers.com/image/692826780/"],
+ reviSign183:["Idaho Statesman · February 7, 2019, B3", "https://www.newspapers.com/image/692811430/"],
+ reviWrite183:["Boise School District · Valley Visions, 2019, p. 33", "https://cdnsm5-ss8.sharpschool.com/UserFiles/Servers/Server_508222/File/ValleyVisions2019interactive.pdf#page=18"],
+ reviWes183:["Wesleyan Athletics · Revi Brown, 2024", "https://athletics.wesleyan.edu/sports/softball/roster/revi-brown/18645"],
+ reviTufts183:["Wesleyan Athletics · April 24, 2021", "https://athletics.wesleyan.edu/news/2021/4/24/softball-swept-in-home-doubleheader-against-tufts.aspx"],
+ reviNescac183:["NESCAC · Spring 2024 All-Academic Team, p. 10", "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/athletics.wesleyan.edu/documents/2024/5/22/2024_NESCAC_Spring_All-Academic_68_.pdf#page=10"],
+ reviCsc183:["College Sports Communicators · 2024 Academic All-District, p. 50", "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/bloomu.internetconsult.com/documents/2024/5/28/SB_Academic_All-District.pdf#page=50"],
+ reviMed183:["University of Utah · Medical student research directory", "https://medicine.utah.edu/programs/md/curriculum/scholarly-activity/testimonials-pastprojects"],
+ reviCoat183:["University of Utah · White coat ceremony", "https://medicine.utah.edu/students/calendars-events/white-coat-ceremony"],
+ reviStudy183:["Physiology · 2026 conference abstract 2301463", "https://doi.org/10.1152/physiol.2026.41.S1.2301463"],
+ lisaBirth184:["Ancestry · NYC birth index, likely entry, certificate 36835", "https://www.ancestry.com/search/collections/61457/records/5939464"],
+ lisaSenior184:["Stony Brook · Specula, 1982, p. 84", "https://dspace.sunyconnect.suny.edu/server/api/core/bitstreams/b75a1704-a521-4ebd-b147-e90d7ec51184/content#page=88"],
+ lisaBA184:["Martindale-Hubbell · Education", "https://www.martindale.com/attorney/lisa-barini-garcia-chrtd-900149/"],
+ lisaIntern184:["Twin Falls Times-News · November 7, 1987, C3", "https://www.newspapers.com/image/394708580/"],
+ lisaPartner184:["Twin Falls Times-News · August 15, 1993, B6", "https://www.newspapers.com/image/568090926/"],
+ lisaCorp184:["Twin Falls Times-News · September 19, 1993, E2", "https://www.newspapers.com/image/568018974/"],
+ lisaWedding184:["Ancestry · Manhattan marriage license index, 1994", "https://www.ancestry.com/search/collections/61406/records/904439033"],
+ lisaWho184:["Gale · Who’s Who in American Law, 1996–97, via Ancestry", "https://www.ancestry.com/search/collections/4394/records/8922560"],
+ lisaHorse184:["Twin Falls Times-News · May 25, 1997, A1", "https://www.newspapers.com/image/394657131/"],
+ lisaFront184:["Twin Falls Times-News · April 12, 1998, A1", "https://www.newspapers.com/image/395321300/"],
+ lisaInterview184:["Twin Falls Times-News · April 12, 1998, A7", "https://www.newspapers.com/image/395321428/"]
+})
+add(390,'2016–2019','Four years on the academic team','The Idaho Statesman listed Reverie on Boise High’s all-academic softball team four years in a row. The paper used both Reverie and Revi in 2018. In 2019 it listed Revi for honorable mention as a utility player.','revi16183','revi17183','revi18183','revi19183')
+add(390,'19 May 2018','The single that won the state title','With the bases loaded in the bottom of the eighth, Revi singled to bring Grace Shimatsu home. Boise beat three-time defending champion Eagle 6–5 for its first 5A softball title. Across 73 varsity games recorded by MaxPreps, Revi hit .368 with 77 hits and 71 runs batted in.','reviWin183','reviTeam183','reviStats183')
+add(390,'Feb 2019','From Boise to Wesleyan','The local signing list paired Revi Brown of Boise High with Wesleyan University in Connecticut. She would wear No. 14 for the Cardinals as a pitcher and outfielder.','reviSign183')
+add(390,'2019','A mountain remembered','In “To the Spot Halfway Down the Mountain,” Reverie remembers skiing with her brother and cousins and her grandfather getting up before dawn to flatten the snow. Her second contribution to Valley Visions imagines the lives of molecules. Both pieces appear on the same page.','reviWrite183')
+add(390,'24 Apr 2021','Thirteen and a third innings','In a home doubleheader against Tufts, Revi allowed just one earned run across the two games.','reviTufts183')
+add(390,'2024','A fifth season with the Cardinals','Wesleyan listed Revi as a graduate student from Boise. That spring she earned NESCAC All-Academic and Academic All-District honors.','reviWes183','reviNescac183','reviCsc183')
+add(390,'15 Aug 2025','White coats at Kingsbury Hall','The University of Utah’s Spencer Fox Eccles School of Medicine lists Reverie Brown in the Class of 2029. Her class gathered on the steps of Kingsbury Hall for its white coat photograph.','reviMed183','reviCoat183')
+add(390,'May 2026','Research at Utah','A conference abstract in Physiology on stroke research in mice lists Reverie Brown as a coauthor affiliated with the University of Utah.','reviStudy183')
+
+add(brownFamily.lisa,'24 Sep 1960','Growing up in Queens','Lisa was born in New York City to Luis Barini Sr. and Elba Romero. She grew up in Queens and graduated from Andrew Jackson High School in 1979. The likely birth index entry appears to read September 24, as in her memorial, although Ancestry transcribes the month as May.','bariniMemorial','lisaBirth184')
+add(brownFamily.lisa,'1982','Political science at Stony Brook','Lisa Barini appears in the top row on page 84 of Specula. Her senior portrait and the Martindale-Hubbell directory support 1982 for her political science degree. Her memorial gives 1984.','lisaSenior184','lisaBA184')
+add(brownFamily.lisa,'14 Oct 1987','From law school to Twin Falls','Lisa earned her law degree from Antioch School of Law in Washington, D.C. That October the county commissioners recorded her appointment as a legal intern. She became a deputy public defender in 1988 and later served as chief deputy.','lisaIntern184','bariniMemorial')
+add(brownFamily.lisa,'Aug 1993','Her name on the firm','After five years in the public defender’s office, Lisa became a partner at Roy & Nielson. The firm announced its new name, Roy, Nielson & Barini-Garcia, and her focus on criminal and immigration law. Her professional corporation appeared in the business pages a month later.','lisaPartner184','lisaCorp184')
+add(brownFamily.lisa,'1996–1997','Who’s Who in American Law','The ninth edition included Lisa Antonia Barini-Garcia. Gale’s biographical index records her full name and birth year.','lisaWho184')
+add(brownFamily.lisa,'25 May 1997','A horse at the Qualls place','Lisa kept her horse for years at the home of former Twin Falls police chief Tim Qualls. When he died, she told the Times-News about his storytelling on the farm and his composure on the witness stand.','lisaHorse184')
+add(brownFamily.lisa,'12 Apr 1998','On the front page in Twin Falls','Photographer Darin Oswald pictured Lisa outside her law firm. In the accompanying interview, she spoke about prejudice and the working families she saw every day at church and at the supermarket.','lisaFront184','lisaInterview184')
+add(brownFamily.lisa,'17 Mar 2018','An advocate in the Magic Valley','The Idaho State Bar remembered Lisa as the first attorney of color in the Magic Valley. She volunteered with La Posada, received a pro bono award in 1997 and served as a judge pro tempore for the Youth Alternative Court from 1995 to 2009. She died at home in Twin Falls at 57, based on the dates printed in the memorial.','bariniMemorial')
 
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'

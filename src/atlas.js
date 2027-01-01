@@ -5,6 +5,7 @@ const atlasRoute=(()=>{
  const name=i=>people[i].name
  const tiny=i=>name(i).replace(/,? (Jr\.?|Sr\.?|III|II)$/,'').split(/ +/).filter((w,j,l)=>!j||j===l.length-1).join(' ')
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
+ const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
   if(e.refs.some(k=>/^pat[A-Z].*179$/.test(k))){
    const clips=patPhotos179.filter(a=>a.source===e.refs[0] || (e.refs[0]==='patGreen179'&&a.source==='patScores179'))
@@ -24,7 +25,6 @@ const atlasRoute=(()=>{
   if(e.refs.some(k=>/16[678]$/.test(k)||k==='philipExam155'))return refs(e)
   if(e.refs.some(k=>/^karen.*14[45]$/.test(k)))return refs(e)
   if(e.refs.some(k=>/^(mc|crawf).*142$/.test(k)))return refs(e)
-  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
   if(e.refs.some(k=>/^(?:brothers|goal|staples|hoops|king|kingPost|kingNews|citizen|peterGoal|peterPress|peterAssist|peterTeam)160$/.test(k)))return e.refs.map(k=>direct(library[k][1],library[k][0])).join('<br>')
   if(e.refs.includes('nqGrad'))return btn('photo:'+nqRoster.key,'<img loading="lazy" style="object-fit:contain" src="'+nqRoster.file+'" alt="North Quincy graduates"><span>Enlarge the graduation list</span>','class="bcProcession122"')+refs(e)
   if(e.refs.includes(bridal129.source))return btn('photo:'+bridal129.key,'<img loading="lazy" style="object-fit:contain" src="'+bridal129.file+'" alt="Eleanor McGuire in her bridal gown"><span>Enlarge portrait and caption</span>','class="bcProcession122"')+refs(e)
@@ -67,6 +67,11 @@ const atlasRoute=(()=>{
   if(e.refs.includes('sarah92'))return direct(library.sarah92[1],'Sarah’s memorial and family video')
   if(e.title==='Richard in Rifle, Colorado')return direct(library.savinoFamily[1],'Read the 1984 clipping')
   if(e.refs.includes('sekretaPilot86'))return direct(library.sekretaPilot86[1],'99 News · September–October, page 23')
+  if(e.refs.some(k=>/^revi.*183$|^lisa.*184$/.test(k))||e.refs[0]==='bariniMemorial'&&e.ids.length===1){
+   const scans=(e.ids.includes(390)?reviPhotos183:lisaPhotos184).filter(a=>e.refs.includes(a.source)&&
+    (a.source!=='bariniMemorial'||e.refs.length===1))
+   return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
+  }
   if(e.refs.some(k=>/^finn.*182$/.test(k))){
    const scans=finnPhotos182.filter(a=>e.refs.includes(a.source))
    return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
@@ -134,7 +139,7 @@ const atlasRoute=(()=>{
    const [x,y,size,w,h]=a.faceBox
    return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="" style="width:'+100*w/size+'%;height:'+100*h/size+'%;max-width:none;left:'+(-100*x/size)+'%;top:'+(-100*y/size)+'%">','class="tagTile" title="'+label+'" aria-label="'+label+'"')
   }
-  if(a.namedInRecord || billPolice177.includes(a) || a===john173.home || jrService175.scans.includes(a))return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
+  if(a.groupRecord || a.namedInRecord || billPolice177.includes(a) || a===john173.home || jrService175.scans.includes(a))return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
   return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">'+(n>1?'<span class="tagNumber">'+icon('people')+n+'</span>':''),'class="tagTile'+((burkePapers170.includes(a)||voyage168.includes(a)||[barbara169.home,barbara169.student,barbara169.news,barbara169.group].includes(a)||a.draftCard||a.yearbookPage||a===nqChildPhoto||a===nqRoster||billRecords125.includes(a)||sunClips127.includes(a)||sisterClips132.includes(a)||a===marciaHospital136||categories['Group photographs'](a))?' tagWide':'')+'" title="'+label+'" aria-label="'+label+(n>1?', '+n+' people tagged':'')+'"')
  }
  function tagGrid(list){return '<div class="tagGrid">'+list.map(tagTile).join('')+'</div>'}
@@ -275,6 +280,8 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    (i===390?'<div class="tagRelated"><h3>Reverie’s album</h3>'+direct(reviAlbum183,'Boise, Wesleyan and Utah (PDF)')+'</div>':'')+
+    (i===brownFamily.lisa?'<div class="tagRelated"><h3>Lisa’s album</h3>'+direct(lisaAlbum184,'From New York to Twin Falls (PDF)')+'</div>':'')+
     (i===389?'<div class="tagRelated"><h3>Finn’s albums</h3><a class="alink" target="_blank" rel="noreferrer" href="'+finnAlbum182+'">Boise, Harvard and Aqua Voice (PDF)</a><br><a class="alink" target="_blank" rel="noreferrer" href="'+finnPages182+'">Family obituary, debate results and thesis register (PDF)</a></div>':'')+
     (i===38?'<div class="tagRelated"><h3>Kerry’s albums</h3><a class="alink" target="_blank" rel="noreferrer" href="'+kerryDesign181+'">From Bentley to the Emmy Awards (PDF)</a><br><a class="alink" target="_blank" rel="noreferrer" href="'+kerryCMU181+'">Carnegie Mellon stage designs (PDF)</a></div>':'')+
     (i===385?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+jonesAlbum180+'">Jeralyn’s Dallas yearbooks and Boise newspaper clippings (PDF)</a></div>':'')+

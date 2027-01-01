@@ -1739,6 +1739,56 @@ const finnPhotos182=[
 })
 portrait20(389,finnPhotos182[0],100,81,128,200,200)
 
+const reviDir183='photos/research/reverie-brown/'
+const lisaDir184='photos/research/lisa-barini-garcia/'
+const reviAlbum183=reviDir183+'Reverie-Brown-Boise-Wesleyan-Utah.pdf'
+const lisaAlbum184=lisaDir184+'Lisa-Barini-Garcia-Album.pdf'
+function profileRecords184(id,dir,pdf,rows){
+ return rows.map(([file,source,title,when,caption,page,kind='record'])=>{
+  const a={id,key:album.length,also:[],source,title,when,caption,file:dir+file,pdf:pdf+'#page='+page}
+  if(kind==='record')Object.assign(a,{contextOnly:true,namedInRecord:[id]})
+  if(kind==='group')Object.assign(a,{contextOnly:true,groupRecord:true})
+  if(kind==='yearbook')yearbookPhotos.add(a)
+  album.push(a)
+  return a
+ })
+}
+const reviPhotos183=profileRecords184(390,reviDir183,reviAlbum183,[
+ ['Wesleyan-2024.jpg','reviWes183','Revi Brown, No. 14','Wesleyan · 2024','Wesleyan’s 2024 roster portrait of Revi Brown, pitcher and outfielder from Boise High.',5,'photo'],
+ ['Early-Portrait.jpg','reviTufts183','An early Cardinals portrait','Wesleyan · 2021 recap','The athletic department paired this portrait with its account of the Tufts doubleheader.',5,'photo'],
+ ['Pitching.jpg','reviWes183','In the pitching circle','Wesleyan · 2024 roster','Revi delivers a pitch in her No. 14 jersey. Photograph by Sam Robinson, Wesleyan Athletics.',6,'photo'],
+ ['Batting.jpg','reviWes183','At the plate','Wesleyan · 2024 roster','Revi at bat. Photograph by Helen Deretchin, Wesleyan Athletics.',6,'photo'],
+ ['Cardinals.jpg','reviWes183','With the Cardinals','Wesleyan · 2024 roster','Revi celebrates with teammates. Photograph by Max Forstein, Wesleyan Athletics.',6,'photo'],
+ ['Tufts-2021.jpg','reviTufts183','The Tufts doubleheader','Wesleyan · 24 Apr 2021','Wesleyan’s game report identifies Revi in the pitching photograph.',5,'photo'],
+ ['State-Title.png','reviWin183','The winning hit','Idaho Statesman · 20 May 2018','The sports front describes the bases-loaded single that brought Grace Shimatsu home in the eighth.',1],
+ ['Boise-Team.jpg','reviTeam183','Boise High’s championship team','Idaho 5A softball · 2018','The tournament booklet identifies Boise High School. Individual players are unnamed in the caption.',1,'group'],
+ ...[2016,2017,2018,2019].map(y=>['Academic-'+y+'.png','revi'+String(y).slice(2)+'183','All-academic softball · '+y,'Boise High · '+y,'The Boise softball list names '+(y===2019?'Revi':'Reverie')+' Brown.',2]),
+ ['Utility.png','revi19183','Honorable mention','Idaho Statesman · 2 Jun 2019','Revi appears among the utility players on the conference list.',2],
+ ['Signing.png','reviSign183','Boise’s signing list','Idaho Statesman · 7 Feb 2019','The last line names Boise’s Revi Brown and Wesleyan in Connecticut.',5],
+ ['Valley-Visions-33.jpg','reviWrite183','Two pieces by Reverie','Valley Visions · 2019, p. 33','The left column tells a story about a semipermeable membrane. The right holds her letter to a favorite place on the mountain.',4],
+ ['NESCAC.png','reviNescac183','All-Academic Team','NESCAC · Spring 2024','The entry for Revi Brown lists softball, graduate standing and Boise, Idaho.',6],
+ ['All-District.png','reviCsc183','Academic All-District','College Sports Communicators · May 2024','Revi appears in the list of Wesleyan softball honorees.',6],
+ ['White-Coat.jpg','reviCoat183','Utah’s Class of 2029','Kingsbury Hall · 15 Aug 2025','The university identifies the class in its white coat ceremony photograph. The caption does not identify individual students.',7,'group']
+])
+reviPhotos183[0].faceBox=[110,0,1280,1500,2000]
+portrait20(390,reviPhotos183[0],750,640,1280,1500,2000)
+const lisaPhotos184=profileRecords184(brownFamily.lisa,lisaDir184,lisaAlbum184,[
+ ['Stony-Brook-1982.jpg','lisaSenior184','Lisa Barini at Stony Brook','Class of 1982 · Specula','Lisa’s senior portrait, cropped from the second photograph in the top row on page 84.',1,'yearbook'],
+ ['Times-News-1998.png','lisaFront184','Outside the law firm','Twin Falls · 12 Apr 1998','Darin Oswald photographed Lisa for the front page of the Times-News. The caption identifies her by name.',4,'photo'],
+ ['Specula-84.jpg','lisaSenior184','The complete senior page','Stony Brook · 1982, p. 84','Lisa is second from the left in the top row. Her caption gives her degree in political science.',2,'yearbook'],
+ ['Senior-Caption.jpg','lisaSenior184','Lisa’s yearbook caption','Stony Brook · 1982','The original portrait with Lisa’s printed name and degree.',1,'yearbook'],
+ ['Intern-1987.png','lisaIntern184','A county appointment','Twin Falls · 14 Oct 1987','The commissioners recorded Lisa’s appointment as a legal intern in the October minutes.',3],
+ ['Partner-1993.png','lisaPartner184','The partnership announcement','Twin Falls · 15 Aug 1993','The firm announces its new partner after her five years in the county public defender’s office.',3],
+ ['Corporation-1993.png','lisaCorp184','Lisa’s professional corporation','Twin Falls · 19 Sep 1993','An entry from the newspaper’s list of Magic Valley incorporations.',3],
+ ['Qualls-1997.png','lisaHorse184','Remembering Tim Qualls','Twin Falls · 25 May 1997','Lisa recalls a neighbor’s tulips, a few wandering cows and the former police chief’s sense of humor.',5],
+ ['Interview-1998.png','lisaInterview184','Neighbors in Twin Falls','Times-News · 12 Apr 1998, A7','Lisa describes the families whose everyday lives seldom made the news.',5],
+ ['Law-Firm-1998.png','lisaInterview184','A partner reflects','Times-News · 12 Apr 1998, A7','Lisa reflects on changes in her profession and on prejudice she still encountered.',5],
+ ['Advocate-2018.jpg','bariniMemorial','The Idaho State Bar remembers Lisa','The Advocate · Sep 2018, p. 49','Lisa’s memorial recounts her life in New York and Idaho. Its printed dates put her age at 57, though the text says 58.',6,'photo']
+])
+lisaPhotos184[2].faceBox=[700,454,550,2450,3405]
+lisaPhotos184[3].faceBox=[12,12,554,578,865]
+lisaPhotos184[10].faceBox=[143,176,834,1836,2376]
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

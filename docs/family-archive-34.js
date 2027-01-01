@@ -3112,7 +3112,7 @@ Object.assign(library,{
  add(pat,'1976–78','Pat at the Community School','Two portraits of Pat in a striped shirt appear in the 1975–76 Ketchum–Sun Valley Community School yearbook. In 1978 the editors pictured him at a table with Gwen Gibson and smiling outdoors. The same volume also names his siblings Darby, Jackie and Tim.','pat76sv','pat78sv')
  add(pat,'1987','From construction to law','Patrick grew up in the Wood River Valley and earned a bachelor’s degree at the University of Denver in 1987. His firm describes his studies in finance and construction management and his work as a general contractor and construction manager before law school.','patSchool96','patBio96')
  add(pat,'1991','A clerkship in Twin Falls','After earning his law degree at the University of Puget Sound in 1991, Patrick clerked for Judge Daniel C. Hurlbutt Jr. in Twin Falls. He then spent about six years with Hepworth, Lezamiz & Hohnhorst.','patDenver96','patBio96','patLaw96')
- add([pat,brownFamily.lisa],'1994','A Manhattan wedding','Patrick David Brown and Lisa Antonia Barini-García, both Idaho attorneys, married in Manhattan on August 11, 1994. Their children are Savina and Julen. Patrick and Lisa divorced in 2008.','bariniMemorial')
+ add([pat,brownFamily.lisa],'11 Aug 1994','A Manhattan wedding','Manhattan license 22358 names Patrick David Brown and Lisa Antonia Barini. The two Idaho attorneys married in Manhattan on August 11, 1994. Their children are Savina and Julen. Patrick and Lisa divorced in 2008.','bariniMemorial','lisaWedding184')
  add(pat,'','Water law in Idaho','Patrick’s professional profile lists a 1994 talk on the Snake River Basin for the Idaho State Bar. He also served on the board of the bar’s Water Law Section. His practice in Ketchum has included personal injury and workers’ compensation cases.','patLaw96','patBio96')
 }
 
@@ -4202,6 +4202,55 @@ add(389,'14 Sep 2015','A freshman campaign at Harvard','The Harvard Crimson list
 add(389,'2019','The Panic of 1873','Finn studied how banks’ behavior affected economic output during the Panic of 1873. Harvard’s economics department lists Jeremy Stein as his thesis adviser.','finnThesis182')
 add(389,'26 Mar 2024','Building Aqua Voice','Finn and Jack McIntire co-founded Aqua Voice and joined Y Combinator’s Winter 2024 group. Their first editor let writers dictate a passage, correct a word or turn a paragraph into a list by speaking. Y Combinator lists Finn as CEO and Jack as CTO.','finnYC182','finnFounders182','finnLaunch182')
 add(389,'11 Dec 2024','Dictating across apps','Finn announced a desktop version of Aqua Voice that let writers dictate into different applications. He and Jack also co-wrote the technical report on Avalon, their speech recognition model.','finnDesktop182','finnDemo182','finnAvalon182','finnWriting182')
+
+people[390].alias='Revi Brown'
+Object.assign(people[brownFamily.lisa],{alias:'Lisa Barini-Garcia, Lisa Barini, Lisa Antonia Barini',b:'24 Sep 1960',bp:'New York City, New York',d:'17 Mar 2018',dp:'Twin Falls, Idaho'})
+Object.assign(library,{
+ reviWin183:["Idaho Statesman · May 20, 2018, B1", "https://www.newspapers.com/image/692796578/"],
+ reviTeam183:["Idaho state softball champions · 2018, p. 50", "https://idhsaa.org/asset/document/70-2017-18Results.pdf#page=49"],
+ reviStats183:["MaxPreps · Boise High varsity statistics", "https://www.maxpreps.com/id/boise/boise-brave/athletes/revi-brown/softball/stats/?careerid=vn4vgf4rghurb"],
+ revi16183:["Idaho Statesman · June 5, 2016, B4", "https://www.newspapers.com/image/692229464/"],
+ revi17183:["Idaho Statesman · May 28, 2017, B3", "https://www.newspapers.com/image/692242963/"],
+ revi18183:["Idaho Statesman · May 27, 2018, B4", "https://www.newspapers.com/image/692796672/"],
+ revi19183:["Idaho Statesman · June 2, 2019, B4", "https://www.newspapers.com/image/692826780/"],
+ reviSign183:["Idaho Statesman · February 7, 2019, B3", "https://www.newspapers.com/image/692811430/"],
+ reviWrite183:["Boise School District · Valley Visions, 2019, p. 33", "https://cdnsm5-ss8.sharpschool.com/UserFiles/Servers/Server_508222/File/ValleyVisions2019interactive.pdf#page=18"],
+ reviWes183:["Wesleyan Athletics · Revi Brown, 2024", "https://athletics.wesleyan.edu/sports/softball/roster/revi-brown/18645"],
+ reviTufts183:["Wesleyan Athletics · April 24, 2021", "https://athletics.wesleyan.edu/news/2021/4/24/softball-swept-in-home-doubleheader-against-tufts.aspx"],
+ reviNescac183:["NESCAC · Spring 2024 All-Academic Team, p. 10", "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/athletics.wesleyan.edu/documents/2024/5/22/2024_NESCAC_Spring_All-Academic_68_.pdf#page=10"],
+ reviCsc183:["College Sports Communicators · 2024 Academic All-District, p. 50", "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/bloomu.internetconsult.com/documents/2024/5/28/SB_Academic_All-District.pdf#page=50"],
+ reviMed183:["University of Utah · Medical student research directory", "https://medicine.utah.edu/programs/md/curriculum/scholarly-activity/testimonials-pastprojects"],
+ reviCoat183:["University of Utah · White coat ceremony", "https://medicine.utah.edu/students/calendars-events/white-coat-ceremony"],
+ reviStudy183:["Physiology · 2026 conference abstract 2301463", "https://doi.org/10.1152/physiol.2026.41.S1.2301463"],
+ lisaBirth184:["Ancestry · NYC birth index, likely entry, certificate 36835", "https://www.ancestry.com/search/collections/61457/records/5939464"],
+ lisaSenior184:["Stony Brook · Specula, 1982, p. 84", "https://dspace.sunyconnect.suny.edu/server/api/core/bitstreams/b75a1704-a521-4ebd-b147-e90d7ec51184/content#page=88"],
+ lisaBA184:["Martindale-Hubbell · Education", "https://www.martindale.com/attorney/lisa-barini-garcia-chrtd-900149/"],
+ lisaIntern184:["Twin Falls Times-News · November 7, 1987, C3", "https://www.newspapers.com/image/394708580/"],
+ lisaPartner184:["Twin Falls Times-News · August 15, 1993, B6", "https://www.newspapers.com/image/568090926/"],
+ lisaCorp184:["Twin Falls Times-News · September 19, 1993, E2", "https://www.newspapers.com/image/568018974/"],
+ lisaWedding184:["Ancestry · Manhattan marriage license index, 1994", "https://www.ancestry.com/search/collections/61406/records/904439033"],
+ lisaWho184:["Gale · Who’s Who in American Law, 1996–97, via Ancestry", "https://www.ancestry.com/search/collections/4394/records/8922560"],
+ lisaHorse184:["Twin Falls Times-News · May 25, 1997, A1", "https://www.newspapers.com/image/394657131/"],
+ lisaFront184:["Twin Falls Times-News · April 12, 1998, A1", "https://www.newspapers.com/image/395321300/"],
+ lisaInterview184:["Twin Falls Times-News · April 12, 1998, A7", "https://www.newspapers.com/image/395321428/"]
+})
+add(390,'2016–2019','Four years on the academic team','The Idaho Statesman listed Reverie on Boise High’s all-academic softball team four years in a row. The paper used both Reverie and Revi in 2018. In 2019 it listed Revi for honorable mention as a utility player.','revi16183','revi17183','revi18183','revi19183')
+add(390,'19 May 2018','The single that won the state title','With the bases loaded in the bottom of the eighth, Revi singled to bring Grace Shimatsu home. Boise beat three-time defending champion Eagle 6–5 for its first 5A softball title. Across 73 varsity games recorded by MaxPreps, Revi hit .368 with 77 hits and 71 runs batted in.','reviWin183','reviTeam183','reviStats183')
+add(390,'Feb 2019','From Boise to Wesleyan','The local signing list paired Revi Brown of Boise High with Wesleyan University in Connecticut. She would wear No. 14 for the Cardinals as a pitcher and outfielder.','reviSign183')
+add(390,'2019','A mountain remembered','In “To the Spot Halfway Down the Mountain,” Reverie remembers skiing with her brother and cousins and her grandfather getting up before dawn to flatten the snow. Her second contribution to Valley Visions imagines the lives of molecules. Both pieces appear on the same page.','reviWrite183')
+add(390,'24 Apr 2021','Thirteen and a third innings','In a home doubleheader against Tufts, Revi allowed just one earned run across the two games.','reviTufts183')
+add(390,'2024','A fifth season with the Cardinals','Wesleyan listed Revi as a graduate student from Boise. That spring she earned NESCAC All-Academic and Academic All-District honors.','reviWes183','reviNescac183','reviCsc183')
+add(390,'15 Aug 2025','White coats at Kingsbury Hall','The University of Utah’s Spencer Fox Eccles School of Medicine lists Reverie Brown in the Class of 2029. Her class gathered on the steps of Kingsbury Hall for its white coat photograph.','reviMed183','reviCoat183')
+add(390,'May 2026','Research at Utah','A conference abstract in Physiology on stroke research in mice lists Reverie Brown as a coauthor affiliated with the University of Utah.','reviStudy183')
+
+add(brownFamily.lisa,'24 Sep 1960','Growing up in Queens','Lisa was born in New York City to Luis Barini Sr. and Elba Romero. She grew up in Queens and graduated from Andrew Jackson High School in 1979. The likely birth index entry appears to read September 24, as in her memorial, although Ancestry transcribes the month as May.','bariniMemorial','lisaBirth184')
+add(brownFamily.lisa,'1982','Political science at Stony Brook','Lisa Barini appears in the top row on page 84 of Specula. Her senior portrait and the Martindale-Hubbell directory support 1982 for her political science degree. Her memorial gives 1984.','lisaSenior184','lisaBA184')
+add(brownFamily.lisa,'14 Oct 1987','From law school to Twin Falls','Lisa earned her law degree from Antioch School of Law in Washington, D.C. That October the county commissioners recorded her appointment as a legal intern. She became a deputy public defender in 1988 and later served as chief deputy.','lisaIntern184','bariniMemorial')
+add(brownFamily.lisa,'Aug 1993','Her name on the firm','After five years in the public defender’s office, Lisa became a partner at Roy & Nielson. The firm announced its new name, Roy, Nielson & Barini-Garcia, and her focus on criminal and immigration law. Her professional corporation appeared in the business pages a month later.','lisaPartner184','lisaCorp184')
+add(brownFamily.lisa,'1996–1997','Who’s Who in American Law','The ninth edition included Lisa Antonia Barini-Garcia. Gale’s biographical index records her full name and birth year.','lisaWho184')
+add(brownFamily.lisa,'25 May 1997','A horse at the Qualls place','Lisa kept her horse for years at the home of former Twin Falls police chief Tim Qualls. When he died, she told the Times-News about his storytelling on the farm and his composure on the witness stand.','lisaHorse184')
+add(brownFamily.lisa,'12 Apr 1998','On the front page in Twin Falls','Photographer Darin Oswald pictured Lisa outside her law firm. In the accompanying interview, she spoke about prejudice and the working families she saw every day at church and at the supermarket.','lisaFront184','lisaInterview184')
+add(brownFamily.lisa,'17 Mar 2018','An advocate in the Magic Valley','The Idaho State Bar remembered Lisa as the first attorney of color in the Magic Valley. She volunteered with La Posada, received a pro bono award in 1997 and served as a judge pro tempore for the Youth Alternative Court from 1995 to 2009. She died at home in Twin Falls at 57, based on the dates printed in the memorial.','bariniMemorial')
 
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
@@ -5983,6 +6032,56 @@ const finnPhotos182=[
 })
 portrait20(389,finnPhotos182[0],100,81,128,200,200)
 
+const reviDir183='photos/research/reverie-brown/'
+const lisaDir184='photos/research/lisa-barini-garcia/'
+const reviAlbum183=reviDir183+'Reverie-Brown-Boise-Wesleyan-Utah.pdf'
+const lisaAlbum184=lisaDir184+'Lisa-Barini-Garcia-Album.pdf'
+function profileRecords184(id,dir,pdf,rows){
+ return rows.map(([file,source,title,when,caption,page,kind='record'])=>{
+  const a={id,key:album.length,also:[],source,title,when,caption,file:dir+file,pdf:pdf+'#page='+page}
+  if(kind==='record')Object.assign(a,{contextOnly:true,namedInRecord:[id]})
+  if(kind==='group')Object.assign(a,{contextOnly:true,groupRecord:true})
+  if(kind==='yearbook')yearbookPhotos.add(a)
+  album.push(a)
+  return a
+ })
+}
+const reviPhotos183=profileRecords184(390,reviDir183,reviAlbum183,[
+ ['Wesleyan-2024.jpg','reviWes183','Revi Brown, No. 14','Wesleyan · 2024','Wesleyan’s 2024 roster portrait of Revi Brown, pitcher and outfielder from Boise High.',5,'photo'],
+ ['Early-Portrait.jpg','reviTufts183','An early Cardinals portrait','Wesleyan · 2021 recap','The athletic department paired this portrait with its account of the Tufts doubleheader.',5,'photo'],
+ ['Pitching.jpg','reviWes183','In the pitching circle','Wesleyan · 2024 roster','Revi delivers a pitch in her No. 14 jersey. Photograph by Sam Robinson, Wesleyan Athletics.',6,'photo'],
+ ['Batting.jpg','reviWes183','At the plate','Wesleyan · 2024 roster','Revi at bat. Photograph by Helen Deretchin, Wesleyan Athletics.',6,'photo'],
+ ['Cardinals.jpg','reviWes183','With the Cardinals','Wesleyan · 2024 roster','Revi celebrates with teammates. Photograph by Max Forstein, Wesleyan Athletics.',6,'photo'],
+ ['Tufts-2021.jpg','reviTufts183','The Tufts doubleheader','Wesleyan · 24 Apr 2021','Wesleyan’s game report identifies Revi in the pitching photograph.',5,'photo'],
+ ['State-Title.png','reviWin183','The winning hit','Idaho Statesman · 20 May 2018','The sports front describes the bases-loaded single that brought Grace Shimatsu home in the eighth.',1],
+ ['Boise-Team.jpg','reviTeam183','Boise High’s championship team','Idaho 5A softball · 2018','The tournament booklet identifies Boise High School. Individual players are unnamed in the caption.',1,'group'],
+ ...[2016,2017,2018,2019].map(y=>['Academic-'+y+'.png','revi'+String(y).slice(2)+'183','All-academic softball · '+y,'Boise High · '+y,'The Boise softball list names '+(y===2019?'Revi':'Reverie')+' Brown.',2]),
+ ['Utility.png','revi19183','Honorable mention','Idaho Statesman · 2 Jun 2019','Revi appears among the utility players on the conference list.',2],
+ ['Signing.png','reviSign183','Boise’s signing list','Idaho Statesman · 7 Feb 2019','The last line names Boise’s Revi Brown and Wesleyan in Connecticut.',5],
+ ['Valley-Visions-33.jpg','reviWrite183','Two pieces by Reverie','Valley Visions · 2019, p. 33','The left column tells a story about a semipermeable membrane. The right holds her letter to a favorite place on the mountain.',4],
+ ['NESCAC.png','reviNescac183','All-Academic Team','NESCAC · Spring 2024','The entry for Revi Brown lists softball, graduate standing and Boise, Idaho.',6],
+ ['All-District.png','reviCsc183','Academic All-District','College Sports Communicators · May 2024','Revi appears in the list of Wesleyan softball honorees.',6],
+ ['White-Coat.jpg','reviCoat183','Utah’s Class of 2029','Kingsbury Hall · 15 Aug 2025','The university identifies the class in its white coat ceremony photograph. The caption does not identify individual students.',7,'group']
+])
+reviPhotos183[0].faceBox=[110,0,1280,1500,2000]
+portrait20(390,reviPhotos183[0],750,640,1280,1500,2000)
+const lisaPhotos184=profileRecords184(brownFamily.lisa,lisaDir184,lisaAlbum184,[
+ ['Stony-Brook-1982.jpg','lisaSenior184','Lisa Barini at Stony Brook','Class of 1982 · Specula','Lisa’s senior portrait, cropped from the second photograph in the top row on page 84.',1,'yearbook'],
+ ['Times-News-1998.png','lisaFront184','Outside the law firm','Twin Falls · 12 Apr 1998','Darin Oswald photographed Lisa for the front page of the Times-News. The caption identifies her by name.',4,'photo'],
+ ['Specula-84.jpg','lisaSenior184','The complete senior page','Stony Brook · 1982, p. 84','Lisa is second from the left in the top row. Her caption gives her degree in political science.',2,'yearbook'],
+ ['Senior-Caption.jpg','lisaSenior184','Lisa’s yearbook caption','Stony Brook · 1982','The original portrait with Lisa’s printed name and degree.',1,'yearbook'],
+ ['Intern-1987.png','lisaIntern184','A county appointment','Twin Falls · 14 Oct 1987','The commissioners recorded Lisa’s appointment as a legal intern in the October minutes.',3],
+ ['Partner-1993.png','lisaPartner184','The partnership announcement','Twin Falls · 15 Aug 1993','The firm announces its new partner after her five years in the county public defender’s office.',3],
+ ['Corporation-1993.png','lisaCorp184','Lisa’s professional corporation','Twin Falls · 19 Sep 1993','An entry from the newspaper’s list of Magic Valley incorporations.',3],
+ ['Qualls-1997.png','lisaHorse184','Remembering Tim Qualls','Twin Falls · 25 May 1997','Lisa recalls a neighbor’s tulips, a few wandering cows and the former police chief’s sense of humor.',5],
+ ['Interview-1998.png','lisaInterview184','Neighbors in Twin Falls','Times-News · 12 Apr 1998, A7','Lisa describes the families whose everyday lives seldom made the news.',5],
+ ['Law-Firm-1998.png','lisaInterview184','A partner reflects','Times-News · 12 Apr 1998, A7','Lisa reflects on changes in her profession and on prejudice she still encountered.',5],
+ ['Advocate-2018.jpg','bariniMemorial','The Idaho State Bar remembers Lisa','The Advocate · Sep 2018, p. 49','Lisa’s memorial recounts her life in New York and Idaho. Its printed dates put her age at 57, though the text says 58.',6,'photo']
+])
+lisaPhotos184[2].faceBox=[700,454,550,2450,3405]
+lisaPhotos184[3].faceBox=[12,12,554,578,865]
+lisaPhotos184[10].faceBox=[143,176,834,1836,2376]
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -6992,6 +7091,7 @@ const atlasRoute=(()=>{
  const name=i=>people[i].name
  const tiny=i=>name(i).replace(/,? (Jr\.?|Sr\.?|III|II)$/,'').split(/ +/).filter((w,j,l)=>!j||j===l.length-1).join(' ')
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
+ const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
   if(e.refs.some(k=>/^pat[A-Z].*179$/.test(k))){
    const clips=patPhotos179.filter(a=>a.source===e.refs[0] || (e.refs[0]==='patGreen179'&&a.source==='patScores179'))
@@ -7011,7 +7111,6 @@ const atlasRoute=(()=>{
   if(e.refs.some(k=>/16[678]$/.test(k)||k==='philipExam155'))return refs(e)
   if(e.refs.some(k=>/^karen.*14[45]$/.test(k)))return refs(e)
   if(e.refs.some(k=>/^(mc|crawf).*142$/.test(k)))return refs(e)
-  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
   if(e.refs.some(k=>/^(?:brothers|goal|staples|hoops|king|kingPost|kingNews|citizen|peterGoal|peterPress|peterAssist|peterTeam)160$/.test(k)))return e.refs.map(k=>direct(library[k][1],library[k][0])).join('<br>')
   if(e.refs.includes('nqGrad'))return btn('photo:'+nqRoster.key,'<img loading="lazy" style="object-fit:contain" src="'+nqRoster.file+'" alt="North Quincy graduates"><span>Enlarge the graduation list</span>','class="bcProcession122"')+refs(e)
   if(e.refs.includes(bridal129.source))return btn('photo:'+bridal129.key,'<img loading="lazy" style="object-fit:contain" src="'+bridal129.file+'" alt="Eleanor McGuire in her bridal gown"><span>Enlarge portrait and caption</span>','class="bcProcession122"')+refs(e)
@@ -7054,6 +7153,11 @@ const atlasRoute=(()=>{
   if(e.refs.includes('sarah92'))return direct(library.sarah92[1],'Sarah’s memorial and family video')
   if(e.title==='Richard in Rifle, Colorado')return direct(library.savinoFamily[1],'Read the 1984 clipping')
   if(e.refs.includes('sekretaPilot86'))return direct(library.sekretaPilot86[1],'99 News · September–October, page 23')
+  if(e.refs.some(k=>/^revi.*183$|^lisa.*184$/.test(k))||e.refs[0]==='bariniMemorial'&&e.ids.length===1){
+   const scans=(e.ids.includes(390)?reviPhotos183:lisaPhotos184).filter(a=>e.refs.includes(a.source)&&
+    (a.source!=='bariniMemorial'||e.refs.length===1))
+   return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
+  }
   if(e.refs.some(k=>/^finn.*182$/.test(k))){
    const scans=finnPhotos182.filter(a=>e.refs.includes(a.source))
    return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
@@ -7121,7 +7225,7 @@ const atlasRoute=(()=>{
    const [x,y,size,w,h]=a.faceBox
    return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="" style="width:'+100*w/size+'%;height:'+100*h/size+'%;max-width:none;left:'+(-100*x/size)+'%;top:'+(-100*y/size)+'%">','class="tagTile" title="'+label+'" aria-label="'+label+'"')
   }
-  if(a.namedInRecord || billPolice177.includes(a) || a===john173.home || jrService175.scans.includes(a))return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
+  if(a.groupRecord || a.namedInRecord || billPolice177.includes(a) || a===john173.home || jrService175.scans.includes(a))return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">','class="tagTile tagWide" title="'+label+'" aria-label="'+label+'"')
   return btn('photo:'+a.key,'<img loading="lazy" src="'+(a.thumb||a.file)+'" alt="">'+(n>1?'<span class="tagNumber">'+icon('people')+n+'</span>':''),'class="tagTile'+((burkePapers170.includes(a)||voyage168.includes(a)||[barbara169.home,barbara169.student,barbara169.news,barbara169.group].includes(a)||a.draftCard||a.yearbookPage||a===nqChildPhoto||a===nqRoster||billRecords125.includes(a)||sunClips127.includes(a)||sisterClips132.includes(a)||a===marciaHospital136||categories['Group photographs'](a))?' tagWide':'')+'" title="'+label+'" aria-label="'+label+(n>1?', '+n+' people tagged':'')+'"')
  }
  function tagGrid(list){return '<div class="tagGrid">'+list.map(tagTile).join('')+'</div>'}
@@ -7262,6 +7366,8 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    (i===390?'<div class="tagRelated"><h3>Reverie’s album</h3>'+direct(reviAlbum183,'Boise, Wesleyan and Utah (PDF)')+'</div>':'')+
+    (i===brownFamily.lisa?'<div class="tagRelated"><h3>Lisa’s album</h3>'+direct(lisaAlbum184,'From New York to Twin Falls (PDF)')+'</div>':'')+
     (i===389?'<div class="tagRelated"><h3>Finn’s albums</h3><a class="alink" target="_blank" rel="noreferrer" href="'+finnAlbum182+'">Boise, Harvard and Aqua Voice (PDF)</a><br><a class="alink" target="_blank" rel="noreferrer" href="'+finnPages182+'">Family obituary, debate results and thesis register (PDF)</a></div>':'')+
     (i===38?'<div class="tagRelated"><h3>Kerry’s albums</h3><a class="alink" target="_blank" rel="noreferrer" href="'+kerryDesign181+'">From Bentley to the Emmy Awards (PDF)</a><br><a class="alink" target="_blank" rel="noreferrer" href="'+kerryCMU181+'">Carnegie Mellon stage designs (PDF)</a></div>':'')+
     (i===385?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+jonesAlbum180+'">Jeralyn’s Dallas yearbooks and Boise newspaper clippings (PDF)</a></div>':'')+

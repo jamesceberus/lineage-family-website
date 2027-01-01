@@ -65,6 +65,13 @@ if (people[389].name!=='Finn Brown' || portraits[389]?.key!==finnPhotos182[0].ke
  !finnPhotos182.every((a,i)=>library[a.source]?.[1]?.startsWith('https://') && factsFor(389).some(e=>e.refs.includes(a.source)) &&
  (i<2 ? photoPeople(a).join()==='389' : relatedPhotos(389).includes(a)&&!photoPeople(a).length)) ||
  !factsFor(389).every(e=>e.refs.every(k=>library[k]?.[1]))) throw Error('Finn Brown sources and photographs')
+if(people[390].name!=='Reverie Brown'||portraits[390].key!==reviPhotos183[0].key||portraits[brownFamily.lisa].source!=='bariniMemorial')throw Error('Brown family portraits')
+for(const [id,items,count] of [[390,reviPhotos183,18],[brownFamily.lisa,lisaPhotos184,11]]){
+ if(items.length!==count||!items.every(a=>a.id===id&&library[a.source]?.[1]?.startsWith('https://')&&factsFor(id).some(e=>e.refs.includes(a.source))&&
+ (a.contextOnly?relatedPhotos(id).includes(a)&&!photoPeople(a).length:photoPeople(a).join()===String(id)))||
+ !factsFor(id).every(e=>e.refs.every(k=>library[k]?.[1])))throw Error('Brown family sources or tags '+id)
+}
+if(reviPhotos183.filter(a=>a.groupRecord&&a.contextOnly&&!a.namedInRecord).length!==2||lisaPhotos184.filter(a=>yearbookPhotos.has(a)).length!==3)throw Error('Boise, Utah or Stony Brook photos')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})
