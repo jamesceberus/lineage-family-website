@@ -7255,6 +7255,13 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
+  if(e.refs.some(k=>/^mary.*187$/.test(k))){
+   const primary=e.refs[0]
+   if(primary==='larson12')return refs(e)
+   const group=['maryBirth187','maryBride187','mary43187'].includes(primary)
+   const scans=maryPhotos187.filter(a=>group?e.refs.includes(a.source):a.source===primary)
+   return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')+'<br>').join('')+refs(e)
+  }
   if(e.refs.some(k=>/^pat[A-Z].*179$/.test(k))){
    const clips=patPhotos179.filter(a=>a.source===e.refs[0] || (e.refs[0]==='patGreen179'&&a.source==='patScores179'))
    return clips.map(a=>btn('photo:'+a.key,'Open clipping · '+a.title,'class="alink"')).join('<br>')+(clips.length?'<br>':'')+refs(e)
@@ -7315,10 +7322,6 @@ const atlasRoute=(()=>{
   if(e.refs.includes('sarah92'))return direct(library.sarah92[1],'Sarah’s memorial and family video')
   if(e.title==='Richard in Rifle, Colorado')return direct(library.savinoFamily[1],'Read the 1984 clipping')
   if(e.refs.includes('sekretaPilot86'))return direct(library.sekretaPilot86[1],'99 News · September–October, page 23')
-  if(e.refs.some(k=>/^mary.*187$/.test(k))){
-   const scans=maryPhotos187.filter(a=>e.refs.includes(a.source))
-   return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
-  }
   if(e.refs.some(k=>/^fran.*186$/.test(k))){
    const scans=[...franPhotos186,...franWedding186].filter(a=>e.refs.includes(a.source))
    return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
