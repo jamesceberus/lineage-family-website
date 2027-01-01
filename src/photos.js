@@ -1811,6 +1811,35 @@ const alicePhotos185=[
  return a
 })
 
+const franDir186='photos/research/francis-rynne/'
+const franAlbum186=franDir186+'Francis-Rynne-Cambridge-Canton.pdf'
+const franPhotos186=profileRecords184(155,franDir186,franAlbum186,[
+ ['portrait.png','franSenior186','Francis John Rynne','English High School · 1967','Fran’s senior portrait from the right column of the yearbook page.',1,'yearbook'],
+ ['senior.jpg','franSenior186','Fran’s senior page','English High School · 1967','Second down on the right. Fran listed golf and bowling as hobbies and Bentley or Boston State as possible colleges.',1,'yearbook'],
+ ['captain.png','franRoom186','Baseball co-captain','English High School · 1967','The caption under the Room 119 portrait names Francis Rynne.',2,'yearbook'],
+ ['room-119.jpg','franRoom186','Room 119','English High School · 1967','Fran appears at lower right beneath his classmates’ account of his three sports.',1,'yearbook'],
+ ['football.jpg','franVarsity186','The undefeated varsity squad','English High School · Fall 1966','Middle row, third from the left counting the assistant coach. Fran wears number 80.',3,'yearbook'],
+ ['hockey.jpg','franHockey186','The English High hockey team','English High School · 1967','Fran stands third from the left in the front row, between Chip Hoar and Mike Sullivan.',4,'yearbook'],
+ ['ends.jpg','franEnds186','The senior ends','English High School · 1967','The text names Fran as an end. The action photographs do not identify individual players.',3],
+ ['baseball.png','franBase186','Four hits in four at-bats','The Boston Globe · May 11, 1966','The school baseball roundup credits Fran with four hits against Latin.',2],
+ ['clinic.png','franClinic186','A Saturday baseball clinic','The Boston Sunday Globe · April 2, 1967','Fran appears at the end of the list of players who attended.',2],
+ ['score.png','franGoal186','English 3, Dorchester 0','The Boston Globe · February 7, 1967','The box score lists Rynne at right wing and credits him with one goal.',4],
+ ['1970.png','fran70186','The first Navy listing','Boston · January 1, 1970','Francis J., John Francis and Kathleen B. appear together. The last column gives their previous address.',5],
+ ['1972.png','fran72186','The family in Roslindale','Boston · January 1, 1972','The original page places the family under Delano Court. The index mistakenly uses the preceding heading, Dale Street.',5],
+ ['chieftains.png','franPossible186','Possible match · Dorchester Chieftains','The Patriot Ledger · January 3, 1967','The paper names a scorer called Fran Rynne without giving his age or school. His identity remains open.',4,'group']
+])
+franPhotos186[10].related=[152,153]
+franPhotos186[11].related=[152,153,156]
+;[[31,20,514,585,715],[2228,1504,514,2898,3909],[50,139,450,583,908],[1747,2876,450,2823,3931],[1055,753,138,2898,3909],[1343,802,214,2833,3909]].forEach((box,i)=>franPhotos186[i].faceBox=box)
+portrait20(155,franPhotos186[0],288,277,514,585,715)
+const franWedding186=profileRecords184(rynne124.deborah,franDir186,franAlbum186,[
+ ['ledger.png','franLedger186','Deborah Donovan in her wedding gown','The Patriot Ledger · June 21, 1973','Photograph by Pagar Studios. The final paragraph identifies both of Fran’s schools.',6,'photo'],
+ ['globe.png','franGlobe186','Deborah’s bridal portrait','The Boston Sunday Globe · June 24, 1973','The announcement names the newlyweds, both sets of parents and the couple’s plans for a trip to Bermuda.',6,'photo']
+])
+for(const a of franWedding186)a.related=[155]
+franWedding186[0].faceBox=[18,52,233,286,1626]
+franWedding186[1].faceBox=[25,38,236,295,856]
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

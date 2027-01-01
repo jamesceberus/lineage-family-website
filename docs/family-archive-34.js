@@ -4276,6 +4276,32 @@ add(12,'1905','A page turn for John Jr.','The last three lines on page 46 list J
 add(12,'1915','From the census to the funeral notice','The state census lists Alice and John with Dorothy and John Jr. at 166 East 111th Street. Two years later the family gave the same address for Alice’s funeral.','alice1915185')
 add(12,'17 Apr 1917','The notices for Alice O’Grady','Alice died in Manhattan at 47. The Times and Tribune printed the family’s announcement of a funeral on April 19, with a requiem Mass at St. Cecilia’s and burial at St. Raymond’s Cemetery. The city’s online Manhattan death certificates skip 1917. The death index gives number 13167.','aliceTimes185','aliceTribune185','alicechurch185','aliceIndex185','aliceCity185')
 
+Object.assign(people[155],{name:'Francis John Rynne',alias:'Francis Rynne Francis J. Rynne Fran Rynne',b:'1948',bp:'Boston, Massachusetts'})
+otherNames20[155]=['Francis Rynne','Francis J. Rynne','Fran Rynne']
+Object.assign(library,{
+ franBirth186:['Massachusetts birth index · Boston, 1948 · Vol. 38, p. 90','https://www.ancestry.com/search/collections/3928/records/4836938'],
+ franRoom186:['English High School · 1967 · Room 119','https://www.ancestry.com/search/collections/1265/records/1425165245'],
+ franSenior186:['English High School · 1967 · Francis J. Rynne','https://www.ancestry.com/search/collections/1265/records/1425165582'],
+ franVarsity186:['English High School · 1967 · Varsity football','https://www.ancestry.com/search/collections/1265/records/1425166040'],
+ franEnds186:['English High School · 1967 · Senior football players','https://www.ancestry.com/search/collections/1265/records/1425166095'],
+ franHockey186:['English High School · 1967 · Hockey','https://www.ancestry.com/search/collections/1265/records/1425166162'],
+ franBase186:['The Boston Globe · May 11, 1966, p. 54','https://www.newspapers.com/image/433799151/'],
+ franGoal186:['The Boston Globe · Feb. 7, 1967, p. 44','https://www.newspapers.com/image/433970713/'],
+ franClinic186:['The Boston Sunday Globe · Apr. 2, 1967, p. 58','https://www.newspapers.com/image/433915323/'],
+ franPossible186:['The Patriot Ledger · Jan. 3, 1967, p. 19 · Possible match','https://www.newspapers.com/image/1345215654/'],
+ fran70186:['Boston resident list · Jan. 1, 1970, p. 4','https://www.ancestry.com/search/collections/62752/records/18039568'],
+ fran72186:['Boston resident list · Jan. 1, 1972, p. 4','https://www.ancestry.com/search/collections/62752/records/7926023'],
+ franLedger186:['The Patriot Ledger · June 21, 1973, p. 24','https://www.newspapers.com/image/1345415786/'],
+ franGlobe186:['The Boston Sunday Globe · June 24, 1973, B19','https://www.newspapers.com/image/435993274/']
+})
+add(155,'1948','From Boston to Cambridge','The Massachusetts birth index records Francis John Rynne in Boston. The 1950 census shows him at age one in Cambridge with John and Kathleen.','franBirth186','john50_150')
+add(155,'May 1966','Four for four against Latin','Fran collected four hits in four at-bats as English High beat Latin 14–3. Between them, Fran, Mike Thomas and Mike Catone went nine for eleven.','franBase186')
+add(155,'Fall 1966','Number 80 on an undefeated team','Fran played end for English High. The yearbook places him between Larry Karalexis and Steve Jenkins in the varsity squad photograph.','franVarsity186','franEnds186')
+add(155,'Feb 1967','A goal against Dorchester','Playing right wing for English High, Fran scored in the second period of a 3–0 win over Dorchester. A January story also names a Fran Rynne who scored for the Dorchester Chieftains in an amateur game. That second identification is still open.','franHockey186','franGoal186','franPossible186')
+add(155,'1967','The baseball co-captain in Room 119','His classmates compared Fran to Jim Thorpe and Bob Richards. He co-captained the baseball team and played football and hockey. That April the Globe listed him at a pitching and catching clinic at English High. His family identified him in the yearbook.','franSenior186','franRoom186','franClinic186')
+add(155,'1970 and 1972','Two U.S. Navy listings','Boston recorded Francis J. as “U S N” in January 1970 and again in January 1972. His previous address on the first roll matches his senior entry. His father John Francis appears on the next line as a policeman. The 1974–75 directory repeats the Navy listing even though the 1973 wedding notices report postal work. These records leave his service dates, rank and assignments open.','fran70186','fran72186')
+add([155,rynne124.deborah],'9 Jun 1973','Fran and Deborah marry in Canton','Deborah J. Donovan and Francis J. Rynne married at St. Gerard Majella Church. The officiant, the Rev. Paul Rynne, was likely Fran’s uncle. After a reception in Randolph and a trip to Bermuda, they settled in Canton. The Ledger names both English High and Newman Preparatory School. Both notices say Fran worked for the U.S. Post Office.','franLedger186','franGlobe186','johnPage151')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
@@ -6128,6 +6154,35 @@ const alicePhotos185=[
  return a
 })
 
+const franDir186='photos/research/francis-rynne/'
+const franAlbum186=franDir186+'Francis-Rynne-Cambridge-Canton.pdf'
+const franPhotos186=profileRecords184(155,franDir186,franAlbum186,[
+ ['portrait.png','franSenior186','Francis John Rynne','English High School · 1967','Fran’s senior portrait from the right column of the yearbook page.',1,'yearbook'],
+ ['senior.jpg','franSenior186','Fran’s senior page','English High School · 1967','Second down on the right. Fran listed golf and bowling as hobbies and Bentley or Boston State as possible colleges.',1,'yearbook'],
+ ['captain.png','franRoom186','Baseball co-captain','English High School · 1967','The caption under the Room 119 portrait names Francis Rynne.',2,'yearbook'],
+ ['room-119.jpg','franRoom186','Room 119','English High School · 1967','Fran appears at lower right beneath his classmates’ account of his three sports.',1,'yearbook'],
+ ['football.jpg','franVarsity186','The undefeated varsity squad','English High School · Fall 1966','Middle row, third from the left counting the assistant coach. Fran wears number 80.',3,'yearbook'],
+ ['hockey.jpg','franHockey186','The English High hockey team','English High School · 1967','Fran stands third from the left in the front row, between Chip Hoar and Mike Sullivan.',4,'yearbook'],
+ ['ends.jpg','franEnds186','The senior ends','English High School · 1967','The text names Fran as an end. The action photographs do not identify individual players.',3],
+ ['baseball.png','franBase186','Four hits in four at-bats','The Boston Globe · May 11, 1966','The school baseball roundup credits Fran with four hits against Latin.',2],
+ ['clinic.png','franClinic186','A Saturday baseball clinic','The Boston Sunday Globe · April 2, 1967','Fran appears at the end of the list of players who attended.',2],
+ ['score.png','franGoal186','English 3, Dorchester 0','The Boston Globe · February 7, 1967','The box score lists Rynne at right wing and credits him with one goal.',4],
+ ['1970.png','fran70186','The first Navy listing','Boston · January 1, 1970','Francis J., John Francis and Kathleen B. appear together. The last column gives their previous address.',5],
+ ['1972.png','fran72186','The family in Roslindale','Boston · January 1, 1972','The original page places the family under Delano Court. The index mistakenly uses the preceding heading, Dale Street.',5],
+ ['chieftains.png','franPossible186','Possible match · Dorchester Chieftains','The Patriot Ledger · January 3, 1967','The paper names a scorer called Fran Rynne without giving his age or school. His identity remains open.',4,'group']
+])
+franPhotos186[10].related=[152,153]
+franPhotos186[11].related=[152,153,156]
+;[[31,20,514,585,715],[2228,1504,514,2898,3909],[50,139,450,583,908],[1747,2876,450,2823,3931],[1055,753,138,2898,3909],[1343,802,214,2833,3909]].forEach((box,i)=>franPhotos186[i].faceBox=box)
+portrait20(155,franPhotos186[0],288,277,514,585,715)
+const franWedding186=profileRecords184(rynne124.deborah,franDir186,franAlbum186,[
+ ['ledger.png','franLedger186','Deborah Donovan in her wedding gown','The Patriot Ledger · June 21, 1973','Photograph by Pagar Studios. The final paragraph identifies both of Fran’s schools.',6,'photo'],
+ ['globe.png','franGlobe186','Deborah’s bridal portrait','The Boston Sunday Globe · June 24, 1973','The announcement names the newlyweds, both sets of parents and the couple’s plans for a trip to Bermuda.',6,'photo']
+])
+for(const a of franWedding186)a.related=[155]
+franWedding186[0].faceBox=[18,52,233,286,1626]
+franWedding186[1].faceBox=[25,38,236,295,856]
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -7199,6 +7254,10 @@ const atlasRoute=(()=>{
   if(e.refs.includes('sarah92'))return direct(library.sarah92[1],'Sarah’s memorial and family video')
   if(e.title==='Richard in Rifle, Colorado')return direct(library.savinoFamily[1],'Read the 1984 clipping')
   if(e.refs.includes('sekretaPilot86'))return direct(library.sekretaPilot86[1],'99 News · September–October, page 23')
+  if(e.refs.some(k=>/^fran.*186$/.test(k))){
+   const scans=[...franPhotos186,...franWedding186].filter(a=>e.refs.includes(a.source))
+   return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
+  }
   if(e.refs.some(k=>/^alice.*185$/.test(k))){
    const scans=alicePhotos185.filter(a=>e.refs.includes(a.source))
    return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
@@ -7416,6 +7475,7 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    ([155,rynne124.deborah].includes(i)?'<div class="tagRelated"><h3>Fran’s album</h3>'+direct(franAlbum186,'From English High to Canton (PDF)')+'</div>':'')+
     (i===12?'<div class="tagRelated"><h3>Alice’s album</h3>'+direct(aliceAlbum185,'Highland, Port Jervis and Manhattan (PDF)')+'</div>':'')+
     (i===390?'<div class="tagRelated"><h3>Reverie’s album</h3>'+direct(reviAlbum183,'Boise, Wesleyan and Utah (PDF)')+'</div>':'')+
     (i===brownFamily.lisa?'<div class="tagRelated"><h3>Lisa’s album</h3>'+direct(lisaAlbum184,'From New York to Twin Falls (PDF)')+'</div>':'')+

@@ -2597,6 +2597,32 @@ add(12,'1905','A page turn for John Jr.','The last three lines on page 46 list J
 add(12,'1915','From the census to the funeral notice','The state census lists Alice and John with Dorothy and John Jr. at 166 East 111th Street. Two years later the family gave the same address for Alice’s funeral.','alice1915185')
 add(12,'17 Apr 1917','The notices for Alice O’Grady','Alice died in Manhattan at 47. The Times and Tribune printed the family’s announcement of a funeral on April 19, with a requiem Mass at St. Cecilia’s and burial at St. Raymond’s Cemetery. The city’s online Manhattan death certificates skip 1917. The death index gives number 13167.','aliceTimes185','aliceTribune185','alicechurch185','aliceIndex185','aliceCity185')
 
+Object.assign(people[155],{name:'Francis John Rynne',alias:'Francis Rynne Francis J. Rynne Fran Rynne',b:'1948',bp:'Boston, Massachusetts'})
+otherNames20[155]=['Francis Rynne','Francis J. Rynne','Fran Rynne']
+Object.assign(library,{
+ franBirth186:['Massachusetts birth index · Boston, 1948 · Vol. 38, p. 90','https://www.ancestry.com/search/collections/3928/records/4836938'],
+ franRoom186:['English High School · 1967 · Room 119','https://www.ancestry.com/search/collections/1265/records/1425165245'],
+ franSenior186:['English High School · 1967 · Francis J. Rynne','https://www.ancestry.com/search/collections/1265/records/1425165582'],
+ franVarsity186:['English High School · 1967 · Varsity football','https://www.ancestry.com/search/collections/1265/records/1425166040'],
+ franEnds186:['English High School · 1967 · Senior football players','https://www.ancestry.com/search/collections/1265/records/1425166095'],
+ franHockey186:['English High School · 1967 · Hockey','https://www.ancestry.com/search/collections/1265/records/1425166162'],
+ franBase186:['The Boston Globe · May 11, 1966, p. 54','https://www.newspapers.com/image/433799151/'],
+ franGoal186:['The Boston Globe · Feb. 7, 1967, p. 44','https://www.newspapers.com/image/433970713/'],
+ franClinic186:['The Boston Sunday Globe · Apr. 2, 1967, p. 58','https://www.newspapers.com/image/433915323/'],
+ franPossible186:['The Patriot Ledger · Jan. 3, 1967, p. 19 · Possible match','https://www.newspapers.com/image/1345215654/'],
+ fran70186:['Boston resident list · Jan. 1, 1970, p. 4','https://www.ancestry.com/search/collections/62752/records/18039568'],
+ fran72186:['Boston resident list · Jan. 1, 1972, p. 4','https://www.ancestry.com/search/collections/62752/records/7926023'],
+ franLedger186:['The Patriot Ledger · June 21, 1973, p. 24','https://www.newspapers.com/image/1345415786/'],
+ franGlobe186:['The Boston Sunday Globe · June 24, 1973, B19','https://www.newspapers.com/image/435993274/']
+})
+add(155,'1948','From Boston to Cambridge','The Massachusetts birth index records Francis John Rynne in Boston. The 1950 census shows him at age one in Cambridge with John and Kathleen.','franBirth186','john50_150')
+add(155,'May 1966','Four for four against Latin','Fran collected four hits in four at-bats as English High beat Latin 14–3. Between them, Fran, Mike Thomas and Mike Catone went nine for eleven.','franBase186')
+add(155,'Fall 1966','Number 80 on an undefeated team','Fran played end for English High. The yearbook places him between Larry Karalexis and Steve Jenkins in the varsity squad photograph.','franVarsity186','franEnds186')
+add(155,'Feb 1967','A goal against Dorchester','Playing right wing for English High, Fran scored in the second period of a 3–0 win over Dorchester. A January story also names a Fran Rynne who scored for the Dorchester Chieftains in an amateur game. That second identification is still open.','franHockey186','franGoal186','franPossible186')
+add(155,'1967','The baseball co-captain in Room 119','His classmates compared Fran to Jim Thorpe and Bob Richards. He co-captained the baseball team and played football and hockey. That April the Globe listed him at a pitching and catching clinic at English High. His family identified him in the yearbook.','franSenior186','franRoom186','franClinic186')
+add(155,'1970 and 1972','Two U.S. Navy listings','Boston recorded Francis J. as “U S N” in January 1970 and again in January 1972. His previous address on the first roll matches his senior entry. His father John Francis appears on the next line as a policeman. The 1974–75 directory repeats the Navy listing even though the 1973 wedding notices report postal work. These records leave his service dates, rank and assignments open.','fran70186','fran72186')
+add([155,rynne124.deborah],'9 Jun 1973','Fran and Deborah marry in Canton','Deborah J. Donovan and Francis J. Rynne married at St. Gerard Majella Church. The officiant, the Rev. Paul Rynne, was likely Fran’s uncle. After a reception in Randolph and a trip to Bermuda, they settled in Canton. The Ledger names both English High and Newman Preparatory School. Both notices say Fran worked for the U.S. Post Office.','franLedger186','franGlobe186','johnPage151')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
