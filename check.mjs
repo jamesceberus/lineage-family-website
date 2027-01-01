@@ -72,6 +72,7 @@ for(const [id,items,count] of [[390,reviPhotos183,18],[brownFamily.lisa,lisaPhot
  !factsFor(id).every(e=>e.refs.every(k=>library[k]?.[1])))throw Error('Brown family sources or tags '+id)
 }
 if(reviPhotos183.filter(a=>a.groupRecord&&a.contextOnly&&!a.namedInRecord).length!==2||lisaPhotos184.filter(a=>yearbookPhotos.has(a)).length!==3)throw Error('Boise, Utah or Stony Brook photos')
+if(people[12].name!=='Alice E. Kinnelly'||alicePhotos185.length!==12||!alicePhotos185.every(a=>relatedPhotos(12).includes(a)&&!photoPeople(a).length&&library[a.source]?.[1]?.startsWith('https://')&&factsFor(12).some(e=>e.refs.includes(a.source))))throw Error('Alice Kinnelly records')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})

@@ -1789,6 +1789,28 @@ lisaPhotos184[2].faceBox=[700,454,550,2450,3405]
 lisaPhotos184[3].faceBox=[12,12,554,578,865]
 lisaPhotos184[10].faceBox=[143,176,834,1836,2376]
 
+const aliceDir185='photos/research/alice-kinnelly/'
+const aliceAlbum185=aliceDir185+'Alice-Kinnelly-OGrady.pdf'
+const alicePhotos185=[
+ ["1870", "alice1870185", "The Kennelly household", "Highland · 1870", "Lines 31–36 list Michael, Ellen and four daughters. One-year-old Alice is on the last line.", 2, [12, 13, 14]],
+ ["1875", "alice1875185", "Sullivan County on line 35", "Highland · 1875", "Look on the left page, lines 30–37, under Kinley. The birthplace column distinguishes Alice from her three older sisters.", 2, [12, 13, 14]],
+ ["1880", "alice1880185", "At school in Highland", "Highland · 1880", "The family appears on lines 35–42. The enumerator wrote “At School” beside Alice, ten.", 2, [12, 13, 14]],
+ ["bride", "alicebride185", "Alice’s marriage entry", "Port Jervis · 27 Apr 1898", "The left column lists Alice Kinnelly immediately above Kinnar. Her entry gives number 7037.", 3, [12]],
+ ["groom", "alicegroom185", "John’s marriage entry", "Port Jervis · 27 Apr 1898", "Read the last of three O’Grady entries. John J. of the Port Jervis entry shares number 7037 with Alice.", 3, [9]],
+ ["1900", "alice1900185", "The O’Gradys on East 109th Street", "Manhattan · 1900", "Lines 38 and 39 record John J. and Alice E. O’Grady, married two years. The entry gives May 1869 for Alice.", 3, [12, 9]],
+ ["1905", "alice1905a185", "A family across two pages", "Manhattan · 1905", "The parents and Dorothy are at the bottom of page 46. Their son John appears at the top of page 47.", 4, [12, 9, 8, 492]],
+ ["1910", "alice1910185", "Three children born, two living", "Manhattan · 1910", "On line 51, read columns 10 and 11. Dorothy and John appear directly below their mother. This page gives no name for another child.", 5, [12, 8, 492]],
+ ["1915", "alice1915185", "The family on East 111th Street", "Manhattan · 1915", "Left page, lines 16–20. The index lists Alice as E Alice O’Gready. The address matches her funeral notices.", 5, [12, 9, 8, 492]],
+ ["Times", "aliceTimes185", "Alice’s notice in The New York Times", "18 Apr 1917 · Page 13", "The notice identifies Alice as John J. O’Grady’s wife and gives her maiden name as Kinnelly.", 1, [12, 9]],
+ ["Tribune", "aliceTribune185", "The funeral notice in the Tribune", "19 Apr 1917 · Page 7", "The family announced a requiem Mass at St. Cecilia’s and burial at St. Raymond’s Cemetery.", 1, [12, 9]],
+ ["church", "alicechurch185", "St. Cecilia’s on East 106th Street", "King’s Handbook of New York City · 1893, p. 405", "An earlier view of the church named in Alice’s funeral notices. The photograph predates her funeral by 24 years.", 6, []]
+].map(([file,source,title,when,caption,page,ids])=>{
+ const a={id:12,also:[],key:album.length,source,title,when,caption,contextOnly:true,related:ids.filter(i=>i!==12),file:aliceDir185+file+'.jpg',pdf:aliceAlbum185+'#page='+page}
+ if(ids.length)a.namedInRecord=ids
+ album.push(a)
+ return a
+})
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

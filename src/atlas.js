@@ -67,6 +67,10 @@ const atlasRoute=(()=>{
   if(e.refs.includes('sarah92'))return direct(library.sarah92[1],'Sarah’s memorial and family video')
   if(e.title==='Richard in Rifle, Colorado')return direct(library.savinoFamily[1],'Read the 1984 clipping')
   if(e.refs.includes('sekretaPilot86'))return direct(library.sekretaPilot86[1],'99 News · September–October, page 23')
+  if(e.refs.some(k=>/^alice.*185$/.test(k))){
+   const scans=alicePhotos185.filter(a=>e.refs.includes(a.source))
+   return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
+  }
   if(e.refs.some(k=>/^revi.*183$|^lisa.*184$/.test(k))||e.refs[0]==='bariniMemorial'&&e.ids.length===1){
    const scans=(e.ids.includes(390)?reviPhotos183:lisaPhotos184).filter(a=>e.refs.includes(a.source)&&
     (a.source!=='bariniMemorial'||e.refs.length===1))
@@ -280,6 +284,7 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    (i===12?'<div class="tagRelated"><h3>Alice’s album</h3>'+direct(aliceAlbum185,'Highland, Port Jervis and Manhattan (PDF)')+'</div>':'')+
     (i===390?'<div class="tagRelated"><h3>Reverie’s album</h3>'+direct(reviAlbum183,'Boise, Wesleyan and Utah (PDF)')+'</div>':'')+
     (i===brownFamily.lisa?'<div class="tagRelated"><h3>Lisa’s album</h3>'+direct(lisaAlbum184,'From New York to Twin Falls (PDF)')+'</div>':'')+
     (i===389?'<div class="tagRelated"><h3>Finn’s albums</h3><a class="alink" target="_blank" rel="noreferrer" href="'+finnAlbum182+'">Boise, Harvard and Aqua Voice (PDF)</a><br><a class="alink" target="_blank" rel="noreferrer" href="'+finnPages182+'">Family obituary, debate results and thesis register (PDF)</a></div>':'')+

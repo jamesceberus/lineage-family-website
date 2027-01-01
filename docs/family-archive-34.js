@@ -1784,7 +1784,7 @@ add(1,'25 May 1944','Orders for Houston','John and Col. David G. Lingle left on 
 add(1,'10 Sep 1946','The Legion of Merit','John’s firm credited his work in the Aviation Petroleum Branch, which helped plan fuel supplies for military aircraft. His award card cites General Orders No. 96 of Army Air Forces headquarters. The clerk spelled his name Hennessey, but the rank and officer number O-909203 match the wartime reports under Hennessy.','johnLegion174','aaf-1943-10-23','syska','johnFuel174','johnStar174')
 add(1,'1962','Keeping the Frick’s paintings cool','When John wrote about his work at the Frick Collection, he remembered a problem from the 1930s. Chilled air would drop straight to the floor. His team hid specially designed nozzles behind the gallery grilles to carry the air across the room.','syska46')
 add(1,'1963','An engineering honor','The New York Association of Consulting Engineers awarded John its first founders medal. His firm also credits him with helping to develop New York City’s building code.','syska')
-add([8,9,12],'1910','The O’Gradys in Manhattan','John Joseph O’Grady, Alice Kinnelly and their daughter Dorothy all have Manhattan residence entries for 1910. John and Dorothy’s entries specify Ward 12. Their profiles also place them in Manhattan in 1915.',9,12,8)
+add([8,9,12],'1910','The O’Gradys in Manhattan','Dorothy, seven, and John, six, appear below Alice on East 111th Street. Columns 10 and 11 of her census entry record three children born and two living. This suggests a third child who died before the census, but no name or dates have been confirmed.','alice1910185')
 add([2,5],'22 Apr 1901','John and Norah marry in Manhattan','The marriage return names John Hennessy and Catherine Murphy as the groom’s parents, and John McCarthy and Mary Foley as the bride’s. Turn the record over to see the couple’s own signatures.','fxMarriage',2,5)
 add([2,5,1],'1905','A family in the Bronx','John, Norah and their son John Francis have Bronx residence entries for 1905 and again for 1910. All three profiles list the New York state census for 1905.',2,5,1)
 add(2,'?','A baptism before birth','A baptism at St. Patrick’s in Jersey City is dated July 14, 1878. That precedes the listed Manhattan birth by nearly a year. Check the names of both parents in the parish register before attributing the baptism to this John.',2)
@@ -1796,7 +1796,7 @@ add([6,7,5],'1880','The McCarthy family in Manhattan','John A. McCarthy, Mary Fo
 add(6,'?','A possible namesake in Yorkshire','John’s profile puts him in Manhattan in 1880 and in Gate Fulford, England, in 1881. Compare birthplaces, occupation and family members before inferring a trip to England.',6)
 add([10,11,9],'01 Jun 1875','Newburgh’s Fourth Ward','James O’Grady, Catherine Dowling and John Joseph O’Grady each appear in the tree in Newburgh’s Fourth Ward. The profiles cite the 1875 state census and place all three in Newburgh again in 1880.',10,11,9)
 add(10,'02 Mar 1914','A burial at St. Patrick’s','James’s profile records burial at St. Patrick’s Cemetery four days after his death. It does not specify the cemetery’s town in the burial entry.',10)
-add([13,14,12],'1870','The Kinnellys in Sullivan County','The tree places Michael Kinnelly, Ellen Neville and their young daughter Alice in Highland, Sullivan County. Their 1875 residence entries still point to Highland.',13,14,12)
+add([13,14,12],'1870','The Kinnellys in Sullivan County','Michael farmed in Highland and Ellen kept house. Alice was one year old. The family appears as Kennelly in 1870, Kinley in 1875 and Kinnelly in 1880, when Alice was attending school.','alice1870185','alice1875185','alice1880185')
 add([13,14],'?','Two possible marriage years','The profiles list Scranton, Pennsylvania, in 1862 and a second entry in 1867. Arrival years of 1820 and 1823 predate their births and have been excluded. Compare the original marriage record with the dates reported in later censuses.',13,14)
 add([13,14],'?','A clue from Yulan','The Archdiocese of New York credits a John Kinnelly with providing land for a church in Yulan. Michael and Ellen both died in that community. Check the deed and parish records before assuming John was a relative.','yulan',13,14)
 add(16,'1897','School in Lower Manhattan','James’s education entries name Xavier High School in 1897 and Fordham University in 1900. They do not specify degrees.',16)
@@ -4252,6 +4252,30 @@ add(brownFamily.lisa,'25 May 1997','A horse at the Qualls place','Lisa kept her 
 add(brownFamily.lisa,'12 Apr 1998','On the front page in Twin Falls','Photographer Darin Oswald pictured Lisa outside her law firm. In the accompanying interview, she spoke about prejudice and the working families she saw every day at church and at the supermarket.','lisaFront184','lisaInterview184')
 add(brownFamily.lisa,'17 Mar 2018','An advocate in the Magic Valley','The Idaho State Bar remembered Lisa as the first attorney of color in the Magic Valley. She volunteered with La Posada, received a pro bono award in 1997 and served as a judge pro tempore for the Youth Alternative Court from 1995 to 2009. She died at home in Twin Falls at 57, based on the dates printed in the memorial.','bariniMemorial')
 
+Object.assign(people[12],{alias:'Alice E. O’Grady, Alice Ogrady, Alice Kennelly, Alice Kinley, Alice Kinnelly',dp:'Manhattan, New York City, New York'})
+Object.assign(library,{
+ alice1870185:["Federal census · Highland · 1870", "https://www.ancestry.com/interactive/7163/4277095_00417/27808340"],
+ alice1875185:["New York census · Highland · 1875", "https://www.ancestry.com/interactive/7250/004858107_00336/1374638125"],
+ alice1880185:["Federal census · Highland · 1880", "https://www.ancestry.com/interactive/6742/4243571-00343/4614137"],
+ alicebride185:["NY State · Bride’s index · Port Jervis · 27 Apr 1898", "https://www.ancestry.com/search/collections/61632/records/801823"],
+ alicegroom185:["NY State · Groom’s index · Port Jervis · 27 Apr 1898", "https://www.ancestry.com/search/collections/61632/records/810610"],
+ alice1900185:["Federal census · Manhattan · 1900", "https://www.ancestry.com/interactive/7602/4114689_00248/49493107"],
+ alice1905a185:["New York census · Manhattan · 1905", "https://www.ancestry.com/interactive/7364/004518331_00121/5152989"],
+ alice1910185:["Federal census · Manhattan · 1910", "https://www.ancestry.com/interactive/7884/4449902_01034/18734280"],
+ alice1915185:["New York census · Manhattan · 1915", "https://www.ancestry.com/interactive/2703/32848_B094084-00684/8699848"],
+ aliceTimes185:["The New York Times · 18 Apr 1917 · Page 13", "https://www.newspapers.com/image/20369650/"],
+ aliceTribune185:["New-York Tribune · 19 Apr 1917 · Page 7", "https://www.newspapers.com/image/78946225/"],
+ alicechurch185:["St. Cecilia’s Church · King’s Handbook of New York City · 1893, p. 405", "https://commons.wikimedia.org/wiki/File%3A%28King1893NYC%29_pg405_ST._CECILIAS_CHURCH%2C_ROMAN_CATHOLIC%2C_EAST_106TH_STREET.jpg"],
+ aliceIndex185:["Manhattan death index · 13167", "https://www.ancestry.com/search/collections/9131/records/2256794"],
+ aliceCity185:["NYC Municipal Archives · Digitized years", "https://a860-historicalvitalrecords.nyc.gov/digital-vital-records"]
+})
+add(12,'May 1869','A Sullivan County childhood','The family tree gives May 22. The 1900 census records May 1869, and the 1875 census gives Sullivan County as Alice’s birthplace. Her three older sisters are listed as born in Pennsylvania. The precise day comes from the family tree.','alice1875185','alice1900185')
+add([12,9],'27 Apr 1898','A wedding in Port Jervis','Alice Kinnelly and John J. O’Grady appear in separate sections of the New York State marriage index. The date, town and certificate number 7037 distinguish the groom from another John J. O’Grady who married in Catskill.','alicebride185','alicegroom185')
+add(12,'1900','An address that stayed the same','The couple lived at 131 East 109th Street, the address on Dorothy’s birth return two years later. The census appears to switch the couple’s birthplaces. Dorothy’s return gives England for John and New York for Alice.','alice1900185','birth68')
+add(12,'1905','A page turn for John Jr.','The last three lines on page 46 list John, Alice and three-year-old Dorothy. On the facing page, their one-year-old son John J. continues the household.','alice1905a185')
+add(12,'1915','From the census to the funeral notice','The state census lists Alice and John with Dorothy and John Jr. at 166 East 111th Street. Two years later the family gave the same address for Alice’s funeral.','alice1915185')
+add(12,'17 Apr 1917','The notices for Alice O’Grady','Alice died in Manhattan at 47. The Times and Tribune printed the family’s announcement of a funeral on April 19, with a requiem Mass at St. Cecilia’s and burial at St. Raymond’s Cemetery. The city’s online Manhattan death certificates skip 1917. The death index gives number 13167.','aliceTimes185','aliceTribune185','alicechurch185','aliceIndex185','aliceCity185')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
@@ -6082,6 +6106,28 @@ lisaPhotos184[2].faceBox=[700,454,550,2450,3405]
 lisaPhotos184[3].faceBox=[12,12,554,578,865]
 lisaPhotos184[10].faceBox=[143,176,834,1836,2376]
 
+const aliceDir185='photos/research/alice-kinnelly/'
+const aliceAlbum185=aliceDir185+'Alice-Kinnelly-OGrady.pdf'
+const alicePhotos185=[
+ ["1870", "alice1870185", "The Kennelly household", "Highland · 1870", "Lines 31–36 list Michael, Ellen and four daughters. One-year-old Alice is on the last line.", 2, [12, 13, 14]],
+ ["1875", "alice1875185", "Sullivan County on line 35", "Highland · 1875", "Look on the left page, lines 30–37, under Kinley. The birthplace column distinguishes Alice from her three older sisters.", 2, [12, 13, 14]],
+ ["1880", "alice1880185", "At school in Highland", "Highland · 1880", "The family appears on lines 35–42. The enumerator wrote “At School” beside Alice, ten.", 2, [12, 13, 14]],
+ ["bride", "alicebride185", "Alice’s marriage entry", "Port Jervis · 27 Apr 1898", "The left column lists Alice Kinnelly immediately above Kinnar. Her entry gives number 7037.", 3, [12]],
+ ["groom", "alicegroom185", "John’s marriage entry", "Port Jervis · 27 Apr 1898", "Read the last of three O’Grady entries. John J. of the Port Jervis entry shares number 7037 with Alice.", 3, [9]],
+ ["1900", "alice1900185", "The O’Gradys on East 109th Street", "Manhattan · 1900", "Lines 38 and 39 record John J. and Alice E. O’Grady, married two years. The entry gives May 1869 for Alice.", 3, [12, 9]],
+ ["1905", "alice1905a185", "A family across two pages", "Manhattan · 1905", "The parents and Dorothy are at the bottom of page 46. Their son John appears at the top of page 47.", 4, [12, 9, 8, 492]],
+ ["1910", "alice1910185", "Three children born, two living", "Manhattan · 1910", "On line 51, read columns 10 and 11. Dorothy and John appear directly below their mother. This page gives no name for another child.", 5, [12, 8, 492]],
+ ["1915", "alice1915185", "The family on East 111th Street", "Manhattan · 1915", "Left page, lines 16–20. The index lists Alice as E Alice O’Gready. The address matches her funeral notices.", 5, [12, 9, 8, 492]],
+ ["Times", "aliceTimes185", "Alice’s notice in The New York Times", "18 Apr 1917 · Page 13", "The notice identifies Alice as John J. O’Grady’s wife and gives her maiden name as Kinnelly.", 1, [12, 9]],
+ ["Tribune", "aliceTribune185", "The funeral notice in the Tribune", "19 Apr 1917 · Page 7", "The family announced a requiem Mass at St. Cecilia’s and burial at St. Raymond’s Cemetery.", 1, [12, 9]],
+ ["church", "alicechurch185", "St. Cecilia’s on East 106th Street", "King’s Handbook of New York City · 1893, p. 405", "An earlier view of the church named in Alice’s funeral notices. The photograph predates her funeral by 24 years.", 6, []]
+].map(([file,source,title,when,caption,page,ids])=>{
+ const a={id:12,also:[],key:album.length,source,title,when,caption,contextOnly:true,related:ids.filter(i=>i!==12),file:aliceDir185+file+'.jpg',pdf:aliceAlbum185+'#page='+page}
+ if(ids.length)a.namedInRecord=ids
+ album.push(a)
+ return a
+})
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -7153,6 +7199,10 @@ const atlasRoute=(()=>{
   if(e.refs.includes('sarah92'))return direct(library.sarah92[1],'Sarah’s memorial and family video')
   if(e.title==='Richard in Rifle, Colorado')return direct(library.savinoFamily[1],'Read the 1984 clipping')
   if(e.refs.includes('sekretaPilot86'))return direct(library.sekretaPilot86[1],'99 News · September–October, page 23')
+  if(e.refs.some(k=>/^alice.*185$/.test(k))){
+   const scans=alicePhotos185.filter(a=>e.refs.includes(a.source))
+   return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
+  }
   if(e.refs.some(k=>/^revi.*183$|^lisa.*184$/.test(k))||e.refs[0]==='bariniMemorial'&&e.ids.length===1){
    const scans=(e.ids.includes(390)?reviPhotos183:lisaPhotos184).filter(a=>e.refs.includes(a.source)&&
     (a.source!=='bariniMemorial'||e.refs.length===1))
@@ -7366,6 +7416,7 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    (i===12?'<div class="tagRelated"><h3>Alice’s album</h3>'+direct(aliceAlbum185,'Highland, Port Jervis and Manhattan (PDF)')+'</div>':'')+
     (i===390?'<div class="tagRelated"><h3>Reverie’s album</h3>'+direct(reviAlbum183,'Boise, Wesleyan and Utah (PDF)')+'</div>':'')+
     (i===brownFamily.lisa?'<div class="tagRelated"><h3>Lisa’s album</h3>'+direct(lisaAlbum184,'From New York to Twin Falls (PDF)')+'</div>':'')+
     (i===389?'<div class="tagRelated"><h3>Finn’s albums</h3><a class="alink" target="_blank" rel="noreferrer" href="'+finnAlbum182+'">Boise, Harvard and Aqua Voice (PDF)</a><br><a class="alink" target="_blank" rel="noreferrer" href="'+finnPages182+'">Family obituary, debate results and thesis register (PDF)</a></div>':'')+
