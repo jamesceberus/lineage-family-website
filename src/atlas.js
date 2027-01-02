@@ -7,6 +7,10 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
+  if(e.refs.some(k=>/^andrew.*192$/.test(k))){
+   const items=andrewPhotos192.filter(a=>e.refs.includes(a.source))
+   return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')+'<br>').join('')+refs(e)
+  }
   if(e.refs.includes('nedTeam191'))return tagGrid(nedPhotos191)+refs(e)
   if(e.refs.includes("shelleyCleanup189"))return refs(e)
   if(e.refs.some(k=>/^jr.*190$/.test(k))){
@@ -272,6 +276,7 @@ const atlasRoute=(()=>{
    34:[schoolPhotos160.peter],
    35:[schoolPhotos160.face,schoolPhotos160.page],
    37:[brianTennis159[0],brianTennis159[2],brianTennis159[1]],
+   40:andrewPhotos192.slice(0,3),
    [land.rick]:[rickSchool158[0],rickSchool158[2]]
   }
   const first=[...new Set([...(highlights[i]||[]),pics[0],...familyShots(pics),...pics])].slice(0,3)
@@ -309,6 +314,7 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    (i===40?'<div class="tagRelated"><h3>Andrew’s fieldwork and thesis</h3>'+tagGrid([andrewPhotos192[4],andrewPhotos192[5],andrewPhotos192[6]])+direct(andrewBook192,'Brunswick and Wesleyan · Illustrated album (PDF)')+'</div>':'')+
     ([535,edmundBurke170].includes(i)?'<div class="tagRelated"><h3>'+(i===535?'Shelley’s brother Ned · 1978':'Boys’ gymnastics · 1978')+'</h3>'+tagGrid([nedPhotos191[0],nedPhotos191[2]])+direct(shelleyBook191,'Shelley Burke Gallagher and family (PDF)')+'</div>':'')+
     ([154,153,rynne124.michelle,rynne124.martin].includes(i)?'<div class="tagRelated"><h3>Rynne and O’Brien records</h3>'+direct(jrAlbum190,'John J. Rynne and his family (PDF)')+'</div>':'')+
     (i===151?'<div class="tagRelated"><h3>Tiffany’s album</h3>'+direct(tifAlbum189,'From Haverhill High to Fitchburg State (PDF)')+'</div>':'')+

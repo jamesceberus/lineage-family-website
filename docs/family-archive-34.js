@@ -4476,6 +4476,88 @@ const brianGallagher193=people.length, brooksGallagher193=brianGallagher193+1
  add(brooks,'31 Mar 2012','A team cleanup in Milton','Brooks was a varsity lacrosse player when his mother Shelley helped organize the team’s spring fundraiser. More than 50 players worked at over 30 properties.','shelleyCleanup189')
 }
 
+const andrewDir192='photos/research/andrew-hennessy/'
+const andrewBook192=andrewDir192+'Andrew-Burke-Hennessy.pdf'
+Object.assign(library,{
+ "andrewTitles192": [
+  "Western New England · Multiple champions, p. 6",
+  "https://nepswa.com/wp-content/uploads/2020/11/WNEISWA-CHAMP-RESULTS-RECORDS.pdf#page=6"
+ ],
+ "andrewSoph192": [
+  "Wesleyan Athletics · 2018–19 wrestling roster",
+  "https://athletics.wesleyan.edu/sports/wrestling/roster/2018-19"
+ ],
+ "andrewSr192": [
+  "Wesleyan Athletics · 2020–21 wrestling roster",
+  "https://athletics.wesleyan.edu/sports/wrestling/roster/2020-21"
+ ],
+ "andrewJuniorHonors192": [
+  "NESCAC · Winter All-Academic Team, 2020, p. 7",
+  "https://s3.amazonaws.com/nescac.com/documents/2020/5/11/NESCAC_Winter_All-Academic_2019-20.pdf#page=7"
+ ],
+ "andrewSeniorHonors192": [
+  "NESCAC · Winter All-Academic Team, 2021, p. 7",
+  "https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/athletics.wesleyan.edu/documents/2021/4/6/NESCAC_Winter_All_Academic_2020_21.pdf#page=7"
+ ],
+ "andrewFellow192": [
+  "Wesleyan · Summer research fellows, 2019",
+  "https://coexist.blogs.wesleyan.edu/2019/07/01/meet-our-32-coe-summer-research-interns/"
+ ],
+ "andrewSummer192": [
+  "Wesleyan · Summer poster session, 2020",
+  "https://summer20.research.wesleyan.edu/2020/07/21/115/"
+ ],
+ "andrewWork192": [
+  "Andrew Hennessy · Personal research portfolio",
+  "https://abhennessy99.github.io/abhennessy/"
+ ],
+ "andrewRiver192": [
+  "Wesleyan · The West Virginia Water Project",
+  "https://newsletter.blogs.wesleyan.edu/2019/12/17/students-use-gis-skills-to-help-solve-environmental-problems/"
+ ],
+ "andrewForest192": [
+  "Andrew Hennessy · Permanent carbon plots map",
+  "https://abhennessy99.github.io/abhennessy/Long%20Lane%20Research%20Forest.png"
+ ],
+ "andrewReport192": [
+  "Long Lane Forest · Team report, 2021",
+  "https://abhennessy99.github.io/abhennessy/LLRF_Report_2021.pdf"
+ ],
+ "andrewPoster192": [
+  "Singer Lab · 2020 research poster",
+  "https://abhennessy99.github.io/abhennessy/Singer%20Lab%20Summer%202020%20Poster.pdf"
+ ],
+ "andrewThesis192": [
+  "Andrew Burke Hennessy · Master’s thesis, May 2022",
+  "https://abhennessy99.github.io/abhennessy/ABH_MA_Thesis_Final_Draft.pdf"
+ ],
+ "andrewFaculty192": [
+  "Wesleyan · Degree years and research, 2024",
+  "https://www.wesleyan.edu/about/news/2024/12/faculty-achievements-in-fall-2024.html"
+ ],
+ "andrewBook192": [
+  "Springer · Caterpillars in the Middle, chapter 9",
+  "https://link.springer.com/chapter/10.1007/978-3-030-86688-4_9"
+ ],
+ "andrewOak192": [
+  "Current Biology · August 2024",
+  "https://pubmed.ncbi.nlm.nih.gov/39053468/"
+ ],
+ "andrewEcology192": [
+  "Ecology · January 2025",
+  "https://esajournals.onlinelibrary.wiley.com/doi/10.1002/ecy.4483"
+ ]
+})
+add(40,'2016–2017','Two titles at 126 pounds','Andrew won the Western New England wrestling championship at 126 pounds as a junior at Brunswick and defended his title as a senior.','andrewTitles192')
+add(40,'2018–2021','Wrestling and academic honors','Andrew moved up to 133 pounds as a sophomore and 141 as a junior. Wesleyan listed him at 133 again as a senior. He made the conference’s Winter All-Academic Team in 2020 and 2021.','andrewSoph192','andrewSr192','andrewJuniorHonors192','andrewSeniorHonors192')
+add(40,'2019','Studying birds and caterpillars','As a summer fellow in Michael Singer’s lab, Andrew studied how splitting a forest into smaller patches affects the chances that birds will eat caterpillars.','andrewFellow192','andrewWork192')
+add(40,'Dec 2019','Mapping the Shenandoah watershed','Andrew, Cole Reistrup and Aashni Parikh mapped potential sources of pollution for a West Virginia watershed group.','andrewRiver192')
+add(40,'2020','A summer in the Singer Lab','Andrew and his lab colleagues presented a poster about how predators affect which plants caterpillars eat. He later coauthored a chapter on the subject in Caterpillars in the Middle.','andrewSummer192','andrewPoster192','andrewBook192')
+add(40,'2021','How much carbon can a forest store?','Andrew mapped eight permanent plots in Wesleyan’s Long Lane Forest. His team measured 168 tree stems and sampled the soil to estimate how much carbon the forest held. He graduated with majors in biology and earth and environmental sciences and a minor in data analysis.','andrewForest192','andrewReport192','andrewWork192','andrewFaculty192')
+add(40,'May 2022','A thank-you to his family','Andrew earned a master’s in biology at Wesleyan. In his thesis, Enemy-Free Space for Parasitoids, he studied how the risk of a bird eating a caterpillar affects the flies and wasps that develop inside it. His acknowledgments end with a thank-you to “Mom, Dad, Brooks, and Bella.”','andrewThesis192','andrewFaculty192')
+add(40,'Aug 2024','Insects on oak trees','Andrew coauthored a study in Current Biology showing how insects feeding on oak sap can help protect caterpillars from parasitic flies and wasps.','andrewOak192')
+add(40,'Jan 2025','A paper in Ecology','Andrew and his collaborators found that caterpillars at greater risk from birds were less likely to host parasitic flies and wasps. Ecology lists Andrew first and credits him and Riley Anderson with equal contributions.','andrewEcology192')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
@@ -4547,7 +4629,7 @@ const album=[
 Object.assign(library,{
  dickinsonPortrait:['Dickinson College Athletics · 2024–25 squash','https://dickinsonathletics.com/sports/mens-squash/roster/bradley-hennessy/7024'],
  dickinsonRoster:['Dickinson College Athletics · 2022–23 squash roster','https://dickinsonathletics.com/sports/mens-squash/roster/2022-23'],
- wesPortrait:['Wesleyan University · Andrew Hennessy, wrestling','https://athletics.wesleyan.edu/sports/wrestling/roster/andrew-hennessy/11881'],
+ wesPortrait:['Wesleyan University · Andrew Hennessy, wrestling','https://athletics.wesleyan.edu/sports/wrestling/roster/andrew-hennessy/15874'],
  townCrown:['Bob Luckey · Greenwich Time','https://www.greenwichtime.com/sports/article/Brunswick-wrestlers-pin-Greenwich-for-Town-Crown-6086298.php'],
  edisonPhoto:['Wikimedia Commons · Murray and Edison','https://commons.wikimedia.org/wiki/File:Murray-edison.jpg'],
  murrayGroup:library[24]
@@ -6454,6 +6536,16 @@ const nedPhotos191=profileRecords184(edmundBurke170,shelleyDir191,shelleyBook191
 ])
 for(const a of nedPhotos191){a.related=[535];yearbookPhotos.add(a)}
 
+const andrewPhotos192=profileRecords184(40,andrewDir192,andrewBook192,[
+ ['field.jpg','andrewWork192','Andrew in the field','Wesleyan · Summer 2020','Andrew chose this field photograph for his portfolio. Wesleyan used another crop of it for the summer research poster session.',1,'photo'],
+ ['fellow.jpg','andrewFellow192','A mountain view','Wesleyan · Summer 2019','The College of the Environment paired this photograph with Andrew’s summer fellowship project.',1,'photo'],
+ ['sophomore.webp','andrewSoph192','Andrew as a sophomore','Wesleyan · 2018–19','Wesleyan Athletics listed Andrew at 133 pounds in his second year on the wrestling team.',2,'photo'],
+ ['watershed.png','andrewRiver192','The Shenandoah watershed','December 2019','A map by Andrew Hennessy, Cole Reistrup and Aashni Parikh for the West Virginia Water Project.',3],
+ ['forest.png','andrewForest192','Eight plots in Long Lane Forest','Wesleyan · 2021','Andrew’s map locates the permanent plots his team used to measure carbon storage.',3],
+ ['poster.png','andrewPoster192','What do caterpillars eat?','Singer Lab · 2020','Andrew and five colleagues presented their research on predators and caterpillar diets at Wesleyan’s summer poster session.',4],
+ ['thesis.png','andrewThesis192','Enemy-Free Space for Parasitoids','Wesleyan · May 2022','The title page gives Andrew’s full name. The source opens his complete 69-page thesis, including the family acknowledgment on the following page.',4]
+])
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -7465,6 +7557,10 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
+  if(e.refs.some(k=>/^andrew.*192$/.test(k))){
+   const items=andrewPhotos192.filter(a=>e.refs.includes(a.source))
+   return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')+'<br>').join('')+refs(e)
+  }
   if(e.refs.includes('nedTeam191'))return tagGrid(nedPhotos191)+refs(e)
   if(e.refs.includes("shelleyCleanup189"))return refs(e)
   if(e.refs.some(k=>/^jr.*190$/.test(k))){
@@ -7730,6 +7826,7 @@ const atlasRoute=(()=>{
    34:[schoolPhotos160.peter],
    35:[schoolPhotos160.face,schoolPhotos160.page],
    37:[brianTennis159[0],brianTennis159[2],brianTennis159[1]],
+   40:andrewPhotos192.slice(0,3),
    [land.rick]:[rickSchool158[0],rickSchool158[2]]
   }
   const first=[...new Set([...(highlights[i]||[]),pics[0],...familyShots(pics),...pics])].slice(0,3)
@@ -7767,6 +7864,7 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    (i===40?'<div class="tagRelated"><h3>Andrew’s fieldwork and thesis</h3>'+tagGrid([andrewPhotos192[4],andrewPhotos192[5],andrewPhotos192[6]])+direct(andrewBook192,'Brunswick and Wesleyan · Illustrated album (PDF)')+'</div>':'')+
     ([535,edmundBurke170].includes(i)?'<div class="tagRelated"><h3>'+(i===535?'Shelley’s brother Ned · 1978':'Boys’ gymnastics · 1978')+'</h3>'+tagGrid([nedPhotos191[0],nedPhotos191[2]])+direct(shelleyBook191,'Shelley Burke Gallagher and family (PDF)')+'</div>':'')+
     ([154,153,rynne124.michelle,rynne124.martin].includes(i)?'<div class="tagRelated"><h3>Rynne and O’Brien records</h3>'+direct(jrAlbum190,'John J. Rynne and his family (PDF)')+'</div>':'')+
     (i===151?'<div class="tagRelated"><h3>Tiffany’s album</h3>'+direct(tifAlbum189,'From Haverhill High to Fitchburg State (PDF)')+'</div>':'')+

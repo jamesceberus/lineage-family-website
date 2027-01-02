@@ -109,6 +109,9 @@ if(brian193.name!=='Brian Gallagher'||brooks193.name!=='Brooks Gallagher'||
  ![shelley193,brian193,brooks193].every(p=>factsFor(p.i).some(e=>e.type==='Family tree'&&e.refs.includes(brian193.i)))||
  ![brian193,brooks193].every(p=>people.filter(q=>q.name===p.name).length===1&&factsFor(p.i).every(e=>e.refs.every(k=>library[k]?.[1])))||
  !['brooksTeam189','shelleyCleanup189'].every(k=>factsFor(brooks193.i).some(e=>e.refs.includes(k))))throw Error('Gallagher family links or sources')
+if(andrewPhotos192.length!==7||!andrewPhotos192.every((a,i)=>library[a.source]?.[1]?.startsWith('https://')&&
+ factsFor(40).some(e=>e.refs.includes(a.source))&&(i<3?photoPeople(a).join()==='40':!photoPeople(a).length&&relatedPhotos(40).includes(a)))||
+ !factsFor(40).every(e=>e.refs.every(k=>library[k]?.[1])))throw Error('Andrew Hennessy photographs, documents or sources')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})

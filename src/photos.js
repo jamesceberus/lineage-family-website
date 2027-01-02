@@ -30,7 +30,7 @@ const album=[
 Object.assign(library,{
  dickinsonPortrait:['Dickinson College Athletics · 2024–25 squash','https://dickinsonathletics.com/sports/mens-squash/roster/bradley-hennessy/7024'],
  dickinsonRoster:['Dickinson College Athletics · 2022–23 squash roster','https://dickinsonathletics.com/sports/mens-squash/roster/2022-23'],
- wesPortrait:['Wesleyan University · Andrew Hennessy, wrestling','https://athletics.wesleyan.edu/sports/wrestling/roster/andrew-hennessy/11881'],
+ wesPortrait:['Wesleyan University · Andrew Hennessy, wrestling','https://athletics.wesleyan.edu/sports/wrestling/roster/andrew-hennessy/15874'],
  townCrown:['Bob Luckey · Greenwich Time','https://www.greenwichtime.com/sports/article/Brunswick-wrestlers-pin-Greenwich-for-Town-Crown-6086298.php'],
  edisonPhoto:['Wikimedia Commons · Murray and Edison','https://commons.wikimedia.org/wiki/File:Murray-edison.jpg'],
  murrayGroup:library[24]
@@ -1936,6 +1936,16 @@ const nedPhotos191=profileRecords184(edmundBurke170,shelleyDir191,shelleyBook191
  ['ned-burke-senior-entry.jpg','dyBurke170','Ned’s senior portrait and activities','Dennis-Yarmouth Regional High School · 1978, p. 176','The entry spells his name Edmond Burke, lists Ned and Ed as nicknames and records four years on the gymnastics team.',3,'yearbook']
 ])
 for(const a of nedPhotos191){a.related=[535];yearbookPhotos.add(a)}
+
+const andrewPhotos192=profileRecords184(40,andrewDir192,andrewBook192,[
+ ['field.jpg','andrewWork192','Andrew in the field','Wesleyan · Summer 2020','Andrew chose this field photograph for his portfolio. Wesleyan used another crop of it for the summer research poster session.',1,'photo'],
+ ['fellow.jpg','andrewFellow192','A mountain view','Wesleyan · Summer 2019','The College of the Environment paired this photograph with Andrew’s summer fellowship project.',1,'photo'],
+ ['sophomore.webp','andrewSoph192','Andrew as a sophomore','Wesleyan · 2018–19','Wesleyan Athletics listed Andrew at 133 pounds in his second year on the wrestling team.',2,'photo'],
+ ['watershed.png','andrewRiver192','The Shenandoah watershed','December 2019','A map by Andrew Hennessy, Cole Reistrup and Aashni Parikh for the West Virginia Water Project.',3],
+ ['forest.png','andrewForest192','Eight plots in Long Lane Forest','Wesleyan · 2021','Andrew’s map locates the permanent plots his team used to measure carbon storage.',3],
+ ['poster.png','andrewPoster192','What do caterpillars eat?','Singer Lab · 2020','Andrew and five colleagues presented their research on predators and caterpillar diets at Wesleyan’s summer poster session.',4],
+ ['thesis.png','andrewThesis192','Enemy-Free Space for Parasitoids','Wesleyan · May 2022','The title page gives Andrew’s full name. The source opens his complete 69-page thesis, including the family acknowledgment on the following page.',4]
+])
 
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
