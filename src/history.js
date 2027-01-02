@@ -2733,6 +2733,29 @@ people[535].alias+=' Shelly Gallagher Michelle Burke'
 otherNames20[535]=[...new Set([...(otherNames20[535]||[]),'Shelley Gallagher','Shelly Gallagher','Michelle Burke','Michelle Gallagher','Michelle Burke Gallagher'])]
 add(535,'31 Mar 2012','Organizing a spring cleanup in Milton','Shelley helped coordinate work assignments for the Milton High boys’ lacrosse team. More than 50 players worked at over 30 properties and raised more than $2,000. Coach Ben Midura thanked her in the April 12 report, which spells her name Shelly Gallagher and identifies her as varsity player Brooks Gallagher’s mother. The family confirms the connection. Neither gallery photograph identifies Shelley.','shelleyCleanup189','brooksTeam189')
 
+Object.assign(library,{
+ jrFather190:['Boston Globe · Dec. 30, 1989, p. 30','https://www.newspapers.com/image/439398565/'],
+ jrRepeat190:['Boston Globe · Jan. 1, 1990, p. 49','https://www.newspapers.com/image/439752304/'],
+ jrRoll190:['City of Boston · 1975, Ward 18, precinct 9, p. 4','https://archive.org/details/annuallistingof975bost_16/page/n233/mode/1up'],
+ jrRyan190:['Boston directory · 1962, Ryan','https://archive.org/details/bostondirectoryi622bost/page/n601/mode/1up'],
+ jrRynne190:['Boston directory · 1962, Rynne','https://archive.org/details/bostondirectoryi622bost/page/n602/mode/1up'],
+ jrCity190:['Boston directory · 1963, Rynne','https://archive.org/details/bostondirectoryi263bost/page/n605/mode/1up'],
+ jrPolice190:['Boston directory · 1964, p. 1583','https://archive.org/details/bostondirectoryi642bost/page/n596/mode/1up'],
+ jrRoster190:['Boston Fire Department · Personnel list, O, p. 1','https://bostonfirehistory.org/wp-content/uploads/sites/51/2025/03/BFD-Personnel-List-O-2025.pdf#page=1'],
+ jrOrder190:['General Orders No. 94 · December 1, 1981, pp. 2–3','https://bostonfirehistory.org/wp-content/uploads/sites/51/2016/06/bfddepartmentgeneralorders1981-Part2.pdf#page=64'],
+ jrLadder190:['Boston Fire Historical Society · Ladder 9 firehouses','https://bostonfirehistory.org/firehouses/former-firehouses-extant/engine-32ladder-9-440-bunker-hill-st-charlestown/'],
+ jrTown190:['Charlestown Patriot-Bridge · March 31, 2017','https://charlestownbridge.com/2017/03/31/townie-tidbits-101/']
+})
+people[rynne124.martin].alias+=' Martin James O’Brien Martin James O’Brien Sr.'
+add(154,'9 Jun 1973','An usher at Francis’s wedding','The Patriot Ledger names John Rynne of Roslindale among the ushers at Francis and Deborah’s wedding in Canton. The groom’s parents appear separately. The town and the presence of Kathleen Rynne as a bridesmaid point to Francis’s brother John. Another usher was Timothy Reed of Sudbury, very likely their cousin. The photograph shows Deborah.','franLedger186','franGlobe186')
+add(154,'30 Dec 1989','John in Roslindale','His father’s death notice places John in Roslindale, his brother Francis in Sharon and their sister Kathleen Gillis in Brockton. The Globe printed the notice again on New Year’s Day.','jrFather190','jrRepeat190')
+add([154,rynne124.michelle],'10 Jul 2007','John and Michelle in West Roxbury','Kay Rynne’s death notice names her son John and his wife Michelle in West Roxbury. Ten years later, the O’Brien family identified the same couple in Michelle’s father’s obituary.','marySister187','obrien123')
+add([153,50],'1962','Two policemen on Dunlap Street','The Boston directory lists William J. Ryan and John F. Rynne as city police officers at the same Dorchester address. Kathleen appears with John there the following year. William was very likely her brother Bill, who served with John in the Seabees. The directory does not state their relationship.','jrRyan190','jrRynne190','jrCity190')
+add([153,152],'1963–1964','Two officers named John Rynne','The city directories name John F. Rynne and Kathleen B. on Dunlap Street in Dorchester. Another officer, listed as John J. Rynne in both editions, lived with Ruth F. on Fidelis Way in Brighton. Their wives’ names help distinguish the households.','jrCity190','jrPolice190')
+add(153,'1 Jan 1975','A police officer in Roslindale','Boston listed John F. Rynne, a policeman born in 1921, with Kathleen and their daughter Kathleen M., a student.','jrRoll190')
+add(rynne124.martin,'1 Dec 1981','Martin James O’Brien retires from Ladder 9','General Orders No. 94 places Martin in Ladder 9. The department roster records his service from April 7, 1948, to December 1, 1981. During those years Ladder 9 moved from 333 Main Street to 440 Bunker Hill Street in 1961 and to 525 Main Street in 1970.','jrRoster190','jrOrder190','jrLadder190')
+add(rynne124.martin,'31 Mar 2017','Remembering Marty in Charlestown','A local columnist who knew Marty for over forty years recalled his quiet manner, a full church at St. Francis de Sales and the eulogy given by his son Marty Jr.','jrTown190')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')

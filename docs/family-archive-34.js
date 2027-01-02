@@ -4413,6 +4413,29 @@ people[535].alias+=' Shelly Gallagher Michelle Burke'
 otherNames20[535]=[...new Set([...(otherNames20[535]||[]),'Shelley Gallagher','Shelly Gallagher','Michelle Burke','Michelle Gallagher','Michelle Burke Gallagher'])]
 add(535,'31 Mar 2012','Organizing a spring cleanup in Milton','Shelley helped coordinate work assignments for the Milton High boys’ lacrosse team. More than 50 players worked at over 30 properties and raised more than $2,000. Coach Ben Midura thanked her in the April 12 report, which spells her name Shelly Gallagher and identifies her as varsity player Brooks Gallagher’s mother. The family confirms the connection. Neither gallery photograph identifies Shelley.','shelleyCleanup189','brooksTeam189')
 
+Object.assign(library,{
+ jrFather190:['Boston Globe · Dec. 30, 1989, p. 30','https://www.newspapers.com/image/439398565/'],
+ jrRepeat190:['Boston Globe · Jan. 1, 1990, p. 49','https://www.newspapers.com/image/439752304/'],
+ jrRoll190:['City of Boston · 1975, Ward 18, precinct 9, p. 4','https://archive.org/details/annuallistingof975bost_16/page/n233/mode/1up'],
+ jrRyan190:['Boston directory · 1962, Ryan','https://archive.org/details/bostondirectoryi622bost/page/n601/mode/1up'],
+ jrRynne190:['Boston directory · 1962, Rynne','https://archive.org/details/bostondirectoryi622bost/page/n602/mode/1up'],
+ jrCity190:['Boston directory · 1963, Rynne','https://archive.org/details/bostondirectoryi263bost/page/n605/mode/1up'],
+ jrPolice190:['Boston directory · 1964, p. 1583','https://archive.org/details/bostondirectoryi642bost/page/n596/mode/1up'],
+ jrRoster190:['Boston Fire Department · Personnel list, O, p. 1','https://bostonfirehistory.org/wp-content/uploads/sites/51/2025/03/BFD-Personnel-List-O-2025.pdf#page=1'],
+ jrOrder190:['General Orders No. 94 · December 1, 1981, pp. 2–3','https://bostonfirehistory.org/wp-content/uploads/sites/51/2016/06/bfddepartmentgeneralorders1981-Part2.pdf#page=64'],
+ jrLadder190:['Boston Fire Historical Society · Ladder 9 firehouses','https://bostonfirehistory.org/firehouses/former-firehouses-extant/engine-32ladder-9-440-bunker-hill-st-charlestown/'],
+ jrTown190:['Charlestown Patriot-Bridge · March 31, 2017','https://charlestownbridge.com/2017/03/31/townie-tidbits-101/']
+})
+people[rynne124.martin].alias+=' Martin James O’Brien Martin James O’Brien Sr.'
+add(154,'9 Jun 1973','An usher at Francis’s wedding','The Patriot Ledger names John Rynne of Roslindale among the ushers at Francis and Deborah’s wedding in Canton. The groom’s parents appear separately. The town and the presence of Kathleen Rynne as a bridesmaid point to Francis’s brother John. Another usher was Timothy Reed of Sudbury, very likely their cousin. The photograph shows Deborah.','franLedger186','franGlobe186')
+add(154,'30 Dec 1989','John in Roslindale','His father’s death notice places John in Roslindale, his brother Francis in Sharon and their sister Kathleen Gillis in Brockton. The Globe printed the notice again on New Year’s Day.','jrFather190','jrRepeat190')
+add([154,rynne124.michelle],'10 Jul 2007','John and Michelle in West Roxbury','Kay Rynne’s death notice names her son John and his wife Michelle in West Roxbury. Ten years later, the O’Brien family identified the same couple in Michelle’s father’s obituary.','marySister187','obrien123')
+add([153,50],'1962','Two policemen on Dunlap Street','The Boston directory lists William J. Ryan and John F. Rynne as city police officers at the same Dorchester address. Kathleen appears with John there the following year. William was very likely her brother Bill, who served with John in the Seabees. The directory does not state their relationship.','jrRyan190','jrRynne190','jrCity190')
+add([153,152],'1963–1964','Two officers named John Rynne','The city directories name John F. Rynne and Kathleen B. on Dunlap Street in Dorchester. Another officer, listed as John J. Rynne in both editions, lived with Ruth F. on Fidelis Way in Brighton. Their wives’ names help distinguish the households.','jrCity190','jrPolice190')
+add(153,'1 Jan 1975','A police officer in Roslindale','Boston listed John F. Rynne, a policeman born in 1921, with Kathleen and their daughter Kathleen M., a student.','jrRoll190')
+add(rynne124.martin,'1 Dec 1981','Martin James O’Brien retires from Ladder 9','General Orders No. 94 places Martin in Ladder 9. The department roster records his service from April 7, 1948, to December 1, 1981. During those years Ladder 9 moved from 333 Main Street to 440 Bunker Hill Street in 1961 and to 525 Main Street in 1970.','jrRoster190','jrOrder190','jrLadder190')
+add(rynne124.martin,'31 Mar 2017','Remembering Marty in Charlestown','A local columnist who knew Marty for over forty years recalled his quiet manner, a full church at St. Francis de Sales and the eulogy given by his son Marty Jr.','jrTown190')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
@@ -6366,6 +6389,24 @@ for(const a of tifPhotos189)if(a.groupRecord)yearbookPhotos.add(a)
 tifPhotos189[3].related=[347]
 portrait20(151,tifPhotos189[0],283,300,546,565,639)
 
+const jrDir190='photos/research/john-rynne/',jrAlbum190=jrDir190+'John-J-Rynne.pdf'
+const jrPhotos190=[
+ ['father89.png','jrFather190','John in his father’s death notice','Boston Globe · December 30, 1989','The notice places John in Roslindale with siblings Francis of Sharon and Kathleen Gillis of Brockton.',2,[154,153,152,155,156]],
+ ['father90.png','jrRepeat190','New Year’s Day reprint','Boston Globe · January 1, 1990','The Globe repeated the family notice before the January 2 funeral in Roslindale.',2,[154,153]],
+ ['boston75.jpg','jrRoll190','The Rynnes of Delano Court','Boston · January 1, 1975','Two excerpts from page 4 show John F., a policeman, Kathleen and Kathleen M., a student.',3,[153,152,156]],
+ ['william62.jpg','jrRyan190','William J. Ryan on Dunlap Street','Boston directory · 1962','The entry beginning Wm J city police gives the same address as John F. Rynne. This is likely Kay’s brother Bill.',4,[153,50]],
+ ['john62.jpg','jrRynne190','John F. Rynne on Dunlap Street','Boston directory · 1962','John F., city police, is listed at 15 Dunlap. The next two entries concern a different household in Brighton.',4,[153,50]],
+ ['police63.jpg','jrCity190','Kathleen and John in Dorchester','Boston directory · 1963','John F. and Kathleen B. appear together, a few lines above John J. and Ruth F. in Brighton.',4,[153,152]],
+ ['police64.jpg','jrPolice190','Two police households','Boston directory · 1964, p. 1583','The Dorchester entry names Kathleen B. beside John F. Rynne. Look just below Fred T.',4,[153,152]],
+ ['fire.png','jrRoster190','Martin James O’Brien on the fire roster','Boston Fire Department · Personnel list, O, p. 1','Martin James appears near the bottom, directly below a lieutenant of the same surname. His line gives April 7, 1948, and December 1, 1981.',5,[rynne124.martin,rynne124.michelle]]
+].map(([file,source,title,when,caption,page,ids])=>{
+ const a=profileRecords184(ids[0],jrDir190,jrAlbum190,[[file,source,title,when,caption,page]])[0]
+ a.related=ids.slice(1)
+ return a
+})
+franWedding186[0].related.push(154,156,349)
+maryPhotos187.find(a=>a.source==='marySister187').related.push(154,rynne124.michelle)
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -7378,6 +7419,10 @@ const atlasRoute=(()=>{
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
   if(e.refs.includes("shelleyCleanup189"))return refs(e)
+  if(e.refs.some(k=>/^jr.*190$/.test(k))){
+   const scans=jrPhotos190.filter(a=>e.refs.includes(a.source))
+   return scans.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')+'<br>').join('')+refs(e)
+  }
   if(e.refs.some(k=>/^tif.*189$/.test(k))){
    const items=tifPhotos189.filter(a=>e.refs.includes(a.source))
    return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')+'<br>').join('')+refs(e)
@@ -7674,6 +7719,7 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    ([154,153,rynne124.michelle,rynne124.martin].includes(i)?'<div class="tagRelated"><h3>Rynne and O’Brien records</h3>'+direct(jrAlbum190,'John J. Rynne and his family (PDF)')+'</div>':'')+
     (i===151?'<div class="tagRelated"><h3>Tiffany’s album</h3>'+direct(tifAlbum189,'From Haverhill High to Fitchburg State (PDF)')+'</div>':'')+
     ([349,350].includes(i)?'<div class="tagRelated"><h3>Tim’s album</h3>'+direct(timAlbum188,'Hockey and lacrosse at Lincoln-Sudbury (PDF)')+'</div>':'')+
     ([148,149].includes(i)?'<div class="tagRelated"><h3>Mary’s album</h3>'+direct(maryAlbum187,'The Ryans and Larsons (PDF)')+'</div>':'')+

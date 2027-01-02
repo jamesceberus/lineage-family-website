@@ -94,6 +94,10 @@ if(people[151].b||people[151].parents.join()!=='150'||people[151].partner!==159|
  (i<3?yearbookPhotos.has(a)&&photoPeople(a).join()==='151':!photoPeople(a).length&&relatedPhotos(151).includes(a)))||
  !relatedPhotos(347).includes(tifPhotos189[3])||!['maryJimOb187','maryOb187'].every(k=>relatedPhotos(151).some(a=>a.source===k))||
  !factsFor(535).some(e=>e.refs.includes('shelleyCleanup189')&&e.body.includes('Brooks Gallagher')))throw Error('Tiffany Larson Purington or Shelley Gallagher records')
+if(jrPhotos190.length!==8||!jrPhotos190.every(a=>!photoPeople(a).length&&relatedPhotos(a.id).includes(a)&&library[a.source]?.[1]?.startsWith('https://')&&factsFor(a.id).some(e=>e.refs.includes(a.source)))||
+ !['franLedger186','jrFather190','jrRepeat190','marySister187'].every(k=>relatedPhotos(154).some(a=>a.source===k)&&factsFor(154).some(e=>e.refs.includes(k)))||
+ !factsFor(rynne124.martin).some(e=>e.refs.includes('jrOrder190')))throw Error('John Rynne and Martin O’Brien records')
+
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})

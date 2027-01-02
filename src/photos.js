@@ -1912,6 +1912,24 @@ for(const a of tifPhotos189)if(a.groupRecord)yearbookPhotos.add(a)
 tifPhotos189[3].related=[347]
 portrait20(151,tifPhotos189[0],283,300,546,565,639)
 
+const jrDir190='photos/research/john-rynne/',jrAlbum190=jrDir190+'John-J-Rynne.pdf'
+const jrPhotos190=[
+ ['father89.png','jrFather190','John in his father’s death notice','Boston Globe · December 30, 1989','The notice places John in Roslindale with siblings Francis of Sharon and Kathleen Gillis of Brockton.',2,[154,153,152,155,156]],
+ ['father90.png','jrRepeat190','New Year’s Day reprint','Boston Globe · January 1, 1990','The Globe repeated the family notice before the January 2 funeral in Roslindale.',2,[154,153]],
+ ['boston75.jpg','jrRoll190','The Rynnes of Delano Court','Boston · January 1, 1975','Two excerpts from page 4 show John F., a policeman, Kathleen and Kathleen M., a student.',3,[153,152,156]],
+ ['william62.jpg','jrRyan190','William J. Ryan on Dunlap Street','Boston directory · 1962','The entry beginning Wm J city police gives the same address as John F. Rynne. This is likely Kay’s brother Bill.',4,[153,50]],
+ ['john62.jpg','jrRynne190','John F. Rynne on Dunlap Street','Boston directory · 1962','John F., city police, is listed at 15 Dunlap. The next two entries concern a different household in Brighton.',4,[153,50]],
+ ['police63.jpg','jrCity190','Kathleen and John in Dorchester','Boston directory · 1963','John F. and Kathleen B. appear together, a few lines above John J. and Ruth F. in Brighton.',4,[153,152]],
+ ['police64.jpg','jrPolice190','Two police households','Boston directory · 1964, p. 1583','The Dorchester entry names Kathleen B. beside John F. Rynne. Look just below Fred T.',4,[153,152]],
+ ['fire.png','jrRoster190','Martin James O’Brien on the fire roster','Boston Fire Department · Personnel list, O, p. 1','Martin James appears near the bottom, directly below a lieutenant of the same surname. His line gives April 7, 1948, and December 1, 1981.',5,[rynne124.martin,rynne124.michelle]]
+].map(([file,source,title,when,caption,page,ids])=>{
+ const a=profileRecords184(ids[0],jrDir190,jrAlbum190,[[file,source,title,when,caption,page]])[0]
+ a.related=ids.slice(1)
+ return a
+})
+franWedding186[0].related.push(154,156,349)
+maryPhotos187.find(a=>a.source==='marySister187').related.push(154,rynne124.michelle)
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
