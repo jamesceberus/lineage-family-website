@@ -2001,6 +2001,20 @@ const lisaPage199={
 album.push(lisaPage199)
 yearbookPhotos.add(lisaPage199)
 
+// People named in the clippings are distinct from the person shown in the engagement portrait.
+const burkeRecords201=[
+ ['festival','thoreenFestival201',[533,540],'Dancing Through Storyland','Worcester · May 6, 1935','The festival preview lists Patricia in the toyland scene and Cynthia in the fairy tales.'],
+ ['wedding','burkeMarriage201',[533,532],'Cynthia and Robert’s wedding announcement','Worcester · October 10, 1951','Cynthia’s parents announced the September 21 ceremony. The second paragraph names her schools and describes the couple’s trip.'],
+ ['grad','burkeCape201',[534],'Robert Brendan Burke, Jr. on the graduation list','West Barnstable · May 20, 1973','The entry includes the full middle name and suffix. Open the program to see the May graduates on the fifth scan.'],
+ ['engagement','burkeJoy201',[534],'Mary Joy’s engagement portrait','Amherst · January 15, 1980','The photograph shows Mary Martha Joy. The announcement identifies her fiancé as Robert B. Burke Jr., son of the Burkes of West Dennis.']
+].map(([slug,source,namedInRecord,title,when,caption])=>{
+ const [id,...also]=namedInRecord
+ const a={key:album.length,id,also,namedInRecord,contextOnly:true,source,title,when,caption,file:burkeDir201+slug+'.jpg'}
+ if(slug==='grad')a.pdf=burkeProgram201+'#page=5'
+ album.push(a)
+ return a
+})
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

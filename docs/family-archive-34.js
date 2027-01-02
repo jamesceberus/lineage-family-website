@@ -4486,6 +4486,25 @@ otherNames20[534]=[...new Set([...(otherNames20[534]||[]),'Bob Burke Jr.','Bob B
 add(burkeCampus199,'23 Mar 1977','Three Burkes at UMass Amherst','A chance meeting at Barnstable Airport gave the Worcester Telegram an update on the Burke family. Bob and Cynde lived in Bass River, and Edmund was at Dennis-Yarmouth Junior High. The column placed Bob Jr., Lisa and Shelley together at UMass Amherst. It spelled Shelley’s name “Michele.”','burkeColumn199')
 add(48,'1978','Lisa’s Amherst portrait','The University of Massachusetts Amherst yearbook lists Natural Resource Studies beneath Lisa’s portrait. She appears in the fourth row, second from the left, on page 70. The family confirmed her identification.','lisaIndex199','lisaAnc199')
 
+const burkeDir201='photos/research/burke-family/'
+const burkeProgram201=burkeDir201+'Cape-Cod-Commencement-1973.pdf'
+Object.assign(library,{
+ thoreenFestival201:['Worcester Daily Telegram · May 6, 1935, p. 4','https://www.newspapers.com/image/1377049109/'],
+ burkeMarriage201:['Worcester Evening Gazette · October 10, 1951, p. 14','https://www.newspapers.com/image/1373351805/'],
+ burkeSon201:['Worcester Evening Gazette · Birth Records, May 4, 1953, p. 10','https://www.newspapers.com/image/1374209285/?terms=%22Cynthia%20Thoreen%22'],
+ burkeCape201:['Cape Cod Community College · Class of 1973, May graduates','https://archive.org/details/capecodcommunity2073kenn/page/n4/mode/1up'],
+ burkeProgram201:['Open the 1973 commencement program (PDF)',burkeProgram201+'#page=5'],
+ burkeJoy201:['Daily Hampshire Gazette · January 15, 1980, p. 10','https://www.newspapers.com/image/833669201/?terms=%22Mary%20Joy%22'],
+ burkeMBA201:['Daily Hampshire Gazette · Western New England graduates, April 24, 1986, p. 41','https://www.newspapers.com/image/834039076/?match=1&terms=%22Robert%20B%20Burke%22']
+})
+otherNames20[533]=[...new Set([...(otherNames20[533]||[]),'Cynde Burke'])]
+add([533,540],'6 May 1935','Dancing Through Storyland','The Worcester Daily Telegram listed Patricia Thoreen in a trip through toyland and Cynthia Thoreen in a group presenting “Three Little Pigs” and “The Big Bad Wolf.” The children were due to perform at First Universalist Church’s May festival that Friday. The 1940 census places both sisters in Worcester, making them a likely match.','thoreenFestival201','thoreen40')
+add([533,532],'21 Sep 1951','Cynthia Thoreen and Robert Burke marry','Cynthia’s parents announced the wedding in the Evening Gazette. The clerk of Central District Court performed the ceremony. The newlyweds traveled to Canada and New York before settling in Worcester. The notice also names Cynthia’s schools, North High and Salter Secretarial School.','burkeMarriage201')
+add([534,533,532],'May 1953','A son at Memorial Hospital','The Evening Gazette reported the birth of a son to Robert B. Burke and Cynthia Thoreen at Memorial Hospital in Worcester. The parents, city and year make this a likely match for Bob Jr. The notice omits the baby’s name, and the Massachusetts birth index lists Robert Brendan Burke Jr. in Worcester that year.','burkeSon201','burkeBirth172')
+add(534,'20 May 1973','Graduation at Cape Cod Community College','The first column of the May graduation list names “Robert Brendan Burke, Jr.” The class gathered for commencement in the college gymnasium in West Barnstable on a Sunday afternoon.','burkeCape201','burkeProgram201')
+add(534,'15 Jan 1980','Mary Martha Joy and Bob Burke’s engagement','Mary’s mother announced the engagement in the Daily Hampshire Gazette. Mary was a senior at UMass, and Bob had graduated and joined Shawmut First Bank. The newspaper printed Mary’s portrait beside the announcement of their planned June wedding.','burkeJoy201')
+add(534,'24 Apr 1986','An MBA from Western New England College','The Daily Hampshire Gazette named Robert B. Burke Jr. among the college’s graduates. He earned a master’s degree in business administration while working as a commercial loan officer at Shawmut First Bank & Trust in Springfield. The report also confirms his 1978 bachelor’s degree from UMass.','burkeMBA201')
+
 const andrewDir192='photos/research/andrew-hennessy/'
 const andrewBook192=andrewDir192+'Andrew-Burke-Hennessy.pdf'
 Object.assign(library,{
@@ -6632,6 +6651,20 @@ const lisaPage199={
 album.push(lisaPage199)
 yearbookPhotos.add(lisaPage199)
 
+// People named in the clippings are distinct from the person shown in the engagement portrait.
+const burkeRecords201=[
+ ['festival','thoreenFestival201',[533,540],'Dancing Through Storyland','Worcester · May 6, 1935','The festival preview lists Patricia in the toyland scene and Cynthia in the fairy tales.'],
+ ['wedding','burkeMarriage201',[533,532],'Cynthia and Robert’s wedding announcement','Worcester · October 10, 1951','Cynthia’s parents announced the September 21 ceremony. The second paragraph names her schools and describes the couple’s trip.'],
+ ['grad','burkeCape201',[534],'Robert Brendan Burke, Jr. on the graduation list','West Barnstable · May 20, 1973','The entry includes the full middle name and suffix. Open the program to see the May graduates on the fifth scan.'],
+ ['engagement','burkeJoy201',[534],'Mary Joy’s engagement portrait','Amherst · January 15, 1980','The photograph shows Mary Martha Joy. The announcement identifies her fiancé as Robert B. Burke Jr., son of the Burkes of West Dennis.']
+].map(([slug,source,namedInRecord,title,when,caption])=>{
+ const [id,...also]=namedInRecord
+ const a={key:album.length,id,also,namedInRecord,contextOnly:true,source,title,when,caption,file:burkeDir201+slug+'.jpg'}
+ if(slug==='grad')a.pdf=burkeProgram201+'#page=5'
+ album.push(a)
+ return a
+})
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -7643,6 +7676,8 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
+  const burkeRecord=burkeRecords201.find(a=>a.source===e.refs[0])
+  if(burkeRecord)return btn('photo:'+burkeRecord.key,'Open · '+burkeRecord.title,'class="alink"')+refs(e)
   if(e.refs.includes('burkeColumn199'))return btn('photo:'+campusStory199.key,'Read the Worcester Telegram clipping','class="alink"')+refs(e)
   if(e.refs.includes('lisaIndex199'))return btn('photo:'+lisaPage199.key,'Open Lisa’s yearbook page','class="alink"')+refs(e)
   if(e.refs.includes('brianGlobe198'))return btn('photo:'+brianAd198.key,'View the Classic Shine ad','class="alink"')+refs(e)

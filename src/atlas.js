@@ -7,6 +7,8 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
+  const burkeRecord=burkeRecords201.find(a=>a.source===e.refs[0])
+  if(burkeRecord)return btn('photo:'+burkeRecord.key,'Open · '+burkeRecord.title,'class="alink"')+refs(e)
   if(e.refs.includes('burkeColumn199'))return btn('photo:'+campusStory199.key,'Read the Worcester Telegram clipping','class="alink"')+refs(e)
   if(e.refs.includes('lisaIndex199'))return btn('photo:'+lisaPage199.key,'Open Lisa’s yearbook page','class="alink"')+refs(e)
   if(e.refs.includes('brianGlobe198'))return btn('photo:'+brianAd198.key,'View the Classic Shine ad','class="alink"')+refs(e)
