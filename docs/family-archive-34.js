@@ -7827,12 +7827,12 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
-  const familyItems=familyPhotos205.filter(a=>a.source===e.refs[0]&&e.ids.includes(a.id))
-  if(familyItems.length)return familyItems.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
-  const aviation=burkeAviation203.filter(a=>a.source===e.refs[0]||(e.refs[0]==='burkeBase203'&&a.source==='burkeDistrict203'))
-  if(aviation.length)return aviation.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
-  const burkeRecord=burkeRecords201.find(a=>a.source===e.refs[0])
-  if(burkeRecord)return btn('photo:'+burkeRecord.key,'Open · '+burkeRecord.title,'class="alink"')+refs(e)
+  const primary=e.refs[0]
+  if(/^(?:anne|gene|maureen).*205$|^(?:burke|thoreen).*(?:201|203)$/.test(primary)){
+   const items=[...familyPhotos205,...burkeAviation203,...burkeRecords201].filter(a=>
+    a.source===primary||(primary==='burkeBase203'&&a.source==='burkeDistrict203'))
+   return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
+  }
   if(e.refs.includes('burkeColumn199'))return btn('photo:'+campusStory199.key,'Read the Worcester Telegram clipping','class="alink"')+refs(e)
   if(e.refs.includes('lisaIndex199'))return btn('photo:'+lisaPage199.key,'Open Lisa’s yearbook page','class="alink"')+refs(e)
   if(e.refs.includes('brianGlobe198'))return btn('photo:'+brianAd198.key,'View the Classic Shine ad','class="alink"')+refs(e)
