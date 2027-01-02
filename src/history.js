@@ -2756,6 +2756,27 @@ add(153,'1 Jan 1975','A police officer in Roslindale','Boston listed John F. Ryn
 add(rynne124.martin,'1 Dec 1981','Martin James O’Brien retires from Ladder 9','General Orders No. 94 places Martin in Ladder 9. The department roster records his service from April 7, 1948, to December 1, 1981. During those years Ladder 9 moved from 333 Main Street to 440 Bunker Hill Street in 1961 and to 525 Main Street in 1970.','jrRoster190','jrOrder190','jrLadder190')
 add(rynne124.martin,'31 Mar 2017','Remembering Marty in Charlestown','A local columnist who knew Marty for over forty years recalled his quiet manner, a full church at St. Francis de Sales and the eulogy given by his son Marty Jr.','jrTown190')
 
+const shelleyDir191='photos/research/shelley-burke/'
+const shelleyBook191=shelleyDir191+'Shelley-Burke-Gallagher.pdf'
+Object.assign(library,{
+ shelleyIndex191:['Ancestry · Index to Public Records, Michelle Burke Gallagher','https://www.ancestry.com/search/collections/62209/records/224097812'],
+ shelleyTown191:['Town of Milton · Assessors Department','https://www.miltonma.gov/173/Assessors-Department'],
+ shelleySources191:['Milton reports and Beaufort directory · Source notes, p. 2',shelleyBook191+'#page=2'],
+ shelleyMuseum191:['Forbes House Museum · FY2023 donors','https://www.forbeshousemuseum.org/fy2023-donors/'],
+ nedTeam191:['Dennis-Yarmouth Regional High School · 1978, boys’ gymnastics, p. 117','https://www.ancestry.com/imageviewer/collections/1265/images/sid_9066_1978_0121?pid=1007159551'],
+ nedIndex191:['Ancestry · Ned Burke, 1978 team caption','https://www.ancestry.com/search/collections/1265/records/1007159551']
+})
+add(edmundBurke170,'1978','Ned in the front row','The Dennis-Yarmouth gymnastics team caption lists Ned Burke third in the front row, seated at the far right. His senior entry on page 176 gives Ned and Ed as nicknames and lists four years of gymnastics.','nedTeam191','nedIndex191','dyBurke170')
+add(535,'2018–2020','Michelle Burke Gallagher in Milton','The Index to Public Records lists Michelle Burke Gallagher in Milton during these years. Her father’s 1993 obituary also places her in Milton under her married name.','shelleyIndex191','burkeNotice170')
+for(const [title,body,...sources] of [
+ ['Brian and Michelle Gallagher in Milton','Indexed excerpts from Milton’s 2022 and 2023 valuation reports list Brian and Michelle Gallagher together under the Gallagher Family Trust. The original pages were unavailable to check. The entries do not establish whether this Michelle is Shelley or how Brian is related to her.','shelleySources191','shelleyTown191'],
+ ['Brooks Gallagher and the Beaufort connection','Shelley’s son Brooks played lacrosse in Milton. A public directory links a Brooks Gallagher to both Milton and Beaufort, South Carolina. The name and town fit, but the listing does not confirm that this is Shelley’s son or that Shelley lived in Beaufort.','shelleySources191','shelleyCleanup189','brooksTeam189'],
+ ['A memorial gift at Forbes House Museum','The museum’s 2023 donor list names Michelle Gallagher in memory of June N. Robinson. Shelley worked on a museum committee in 2011. The donor list gives no further identifying details.','shelleyMuseum191','milton170']
+]){
+ add(535,'?',title,body,...sources)
+ Object.assign(entries.at(-1),{showInStory:true,expanded:true})
+}
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')

@@ -4436,6 +4436,27 @@ add(153,'1 Jan 1975','A police officer in Roslindale','Boston listed John F. Ryn
 add(rynne124.martin,'1 Dec 1981','Martin James O’Brien retires from Ladder 9','General Orders No. 94 places Martin in Ladder 9. The department roster records his service from April 7, 1948, to December 1, 1981. During those years Ladder 9 moved from 333 Main Street to 440 Bunker Hill Street in 1961 and to 525 Main Street in 1970.','jrRoster190','jrOrder190','jrLadder190')
 add(rynne124.martin,'31 Mar 2017','Remembering Marty in Charlestown','A local columnist who knew Marty for over forty years recalled his quiet manner, a full church at St. Francis de Sales and the eulogy given by his son Marty Jr.','jrTown190')
 
+const shelleyDir191='photos/research/shelley-burke/'
+const shelleyBook191=shelleyDir191+'Shelley-Burke-Gallagher.pdf'
+Object.assign(library,{
+ shelleyIndex191:['Ancestry · Index to Public Records, Michelle Burke Gallagher','https://www.ancestry.com/search/collections/62209/records/224097812'],
+ shelleyTown191:['Town of Milton · Assessors Department','https://www.miltonma.gov/173/Assessors-Department'],
+ shelleySources191:['Milton reports and Beaufort directory · Source notes, p. 2',shelleyBook191+'#page=2'],
+ shelleyMuseum191:['Forbes House Museum · FY2023 donors','https://www.forbeshousemuseum.org/fy2023-donors/'],
+ nedTeam191:['Dennis-Yarmouth Regional High School · 1978, boys’ gymnastics, p. 117','https://www.ancestry.com/imageviewer/collections/1265/images/sid_9066_1978_0121?pid=1007159551'],
+ nedIndex191:['Ancestry · Ned Burke, 1978 team caption','https://www.ancestry.com/search/collections/1265/records/1007159551']
+})
+add(edmundBurke170,'1978','Ned in the front row','The Dennis-Yarmouth gymnastics team caption lists Ned Burke third in the front row, seated at the far right. His senior entry on page 176 gives Ned and Ed as nicknames and lists four years of gymnastics.','nedTeam191','nedIndex191','dyBurke170')
+add(535,'2018–2020','Michelle Burke Gallagher in Milton','The Index to Public Records lists Michelle Burke Gallagher in Milton during these years. Her father’s 1993 obituary also places her in Milton under her married name.','shelleyIndex191','burkeNotice170')
+for(const [title,body,...sources] of [
+ ['Brian and Michelle Gallagher in Milton','Indexed excerpts from Milton’s 2022 and 2023 valuation reports list Brian and Michelle Gallagher together under the Gallagher Family Trust. The original pages were unavailable to check. The entries do not establish whether this Michelle is Shelley or how Brian is related to her.','shelleySources191','shelleyTown191'],
+ ['Brooks Gallagher and the Beaufort connection','Shelley’s son Brooks played lacrosse in Milton. A public directory links a Brooks Gallagher to both Milton and Beaufort, South Carolina. The name and town fit, but the listing does not confirm that this is Shelley’s son or that Shelley lived in Beaufort.','shelleySources191','shelleyCleanup189','brooksTeam189'],
+ ['A memorial gift at Forbes House Museum','The museum’s 2023 donor list names Michelle Gallagher in memory of June N. Robinson. Shelley worked on a museum committee in 2011. The donor list gives no further identifying details.','shelleyMuseum191','milton170']
+]){
+ add(535,'?',title,body,...sources)
+ Object.assign(entries.at(-1),{showInStory:true,expanded:true})
+}
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
@@ -6407,6 +6428,13 @@ const jrPhotos190=[
 franWedding186[0].related.push(154,156,349)
 maryPhotos187.find(a=>a.source==='marySister187').related.push(154,rynne124.michelle)
 
+const nedPhotos191=profileRecords184(edmundBurke170,shelleyDir191,shelleyBook191,[
+ ['ned-burke-gymnastics-1978.jpg','nedTeam191','Ned Burke on the boys’ gymnastics team','Dennis-Yarmouth Regional High School · 1978, p. 117','Ned is seated at the far right, third in the front row. The names appear beside the team in the lower left of page 117. Shelley’s brother is pictured here.',3,'yearbook'],
+ ['gymnastics-p117-preview.jpg','nedTeam191','Boys’ gymnastics · Page 117 preview','Dennis-Yarmouth Regional High School · 1978','The team and caption appear at the foot of the page. Open the original on Ancestry for the full page. The individual action photographs have separate captions.',3,'group'],
+ ['ned-burke-senior-entry.jpg','dyBurke170','Ned’s senior portrait and activities','Dennis-Yarmouth Regional High School · 1978, p. 176','The entry spells his name Edmond Burke, lists Ned and Ed as nicknames and records four years on the gymnastics team.',3,'yearbook']
+])
+for(const a of nedPhotos191){a.related=[535];yearbookPhotos.add(a)}
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -7418,6 +7446,7 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
+  if(e.refs.includes('nedTeam191'))return tagGrid(nedPhotos191)+refs(e)
   if(e.refs.includes("shelleyCleanup189"))return refs(e)
   if(e.refs.some(k=>/^jr.*190$/.test(k))){
    const scans=jrPhotos190.filter(a=>e.refs.includes(a.source))
@@ -7719,6 +7748,7 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    ([535,edmundBurke170].includes(i)?'<div class="tagRelated"><h3>'+(i===535?'Shelley’s brother Ned · 1978':'Boys’ gymnastics · 1978')+'</h3>'+tagGrid([nedPhotos191[0],nedPhotos191[2]])+direct(shelleyBook191,'Shelley Burke Gallagher and family (PDF)')+'</div>':'')+
     ([154,153,rynne124.michelle,rynne124.martin].includes(i)?'<div class="tagRelated"><h3>Rynne and O’Brien records</h3>'+direct(jrAlbum190,'John J. Rynne and his family (PDF)')+'</div>':'')+
     (i===151?'<div class="tagRelated"><h3>Tiffany’s album</h3>'+direct(tifAlbum189,'From Haverhill High to Fitchburg State (PDF)')+'</div>':'')+
     ([349,350].includes(i)?'<div class="tagRelated"><h3>Tim’s album</h3>'+direct(timAlbum188,'Hockey and lacrosse at Lincoln-Sudbury (PDF)')+'</div>':'')+
@@ -7757,7 +7787,7 @@ const atlasRoute=(()=>{
     (draftCards166.has(i)?'<section class="tagRelated"><h3>Draft registration · '+draftCards166.get(i)[0].when+'</h3><p>'+draftCards166.get(i)[0].caption.split(' Contact details')[0]+'</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+draftCards166.get(i).map((a,j)=>btn('photo:'+a.key,'<img style="display:block;width:100%;height:115px;object-fit:contain;margin-bottom:5px" src="'+a.file+'" alt="'+a.title+'">'+(j?'Reverse':'Front')+' ↗','class="alink" style="min-width:0"')).join('')+'</div></section>':'')+
     watch35(i)+((bio||folio.length)?'<h3>Life events</h3>'+bio:'')+
     folio.map(e=>'<div class="astory"><small>'+e.date+'</small><h4>'+e.title+'</h4><p>'+e.body+'</p>'+storySources78(e)+'</div>').join('')+
-    leads.map(e=>'<details class="astory"><summary>Open research · '+e.title+'</summary><p>'+e.body+'</p>'+refs(e)+'</details>').join('')+
+    leads.map(e=>'<details class="astory"'+(e.expanded?' open':'')+'><summary>Open research · '+e.title+'</summary><p>'+e.body+'</p>'+refs(e)+'</details>').join('')+
     '<h3>Family</h3>'+[...new Map([...connections[i],...sibsOf(i).map(k=>[k,'Sibling'])])].slice(0,8).map(([k,r])=>pill(k,recordRole66(i,k,r))).join('')+btn('tab:Family','View all family connections','class="alink"')
   }
   panel(title+actions+'<div class="atabs">'+bar(['Story','Photos','Family','Sources','Notes'].map(k=>['tab:'+k,k]),'tab:'+tab)+'</div>'+content)

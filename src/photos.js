@@ -1930,6 +1930,13 @@ const jrPhotos190=[
 franWedding186[0].related.push(154,156,349)
 maryPhotos187.find(a=>a.source==='marySister187').related.push(154,rynne124.michelle)
 
+const nedPhotos191=profileRecords184(edmundBurke170,shelleyDir191,shelleyBook191,[
+ ['ned-burke-gymnastics-1978.jpg','nedTeam191','Ned Burke on the boys’ gymnastics team','Dennis-Yarmouth Regional High School · 1978, p. 117','Ned is seated at the far right, third in the front row. The names appear beside the team in the lower left of page 117. Shelley’s brother is pictured here.',3,'yearbook'],
+ ['gymnastics-p117-preview.jpg','nedTeam191','Boys’ gymnastics · Page 117 preview','Dennis-Yarmouth Regional High School · 1978','The team and caption appear at the foot of the page. Open the original on Ancestry for the full page. The individual action photographs have separate captions.',3,'group'],
+ ['ned-burke-senior-entry.jpg','dyBurke170','Ned’s senior portrait and activities','Dennis-Yarmouth Regional High School · 1978, p. 176','The entry spells his name Edmond Burke, lists Ned and Ed as nicknames and records four years on the gymnastics team.',3,'yearbook']
+])
+for(const a of nedPhotos191){a.related=[535];yearbookPhotos.add(a)}
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

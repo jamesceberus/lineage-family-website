@@ -7,6 +7,7 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
+  if(e.refs.includes('nedTeam191'))return tagGrid(nedPhotos191)+refs(e)
   if(e.refs.includes("shelleyCleanup189"))return refs(e)
   if(e.refs.some(k=>/^jr.*190$/.test(k))){
    const scans=jrPhotos190.filter(a=>e.refs.includes(a.source))
@@ -308,6 +309,7 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    ([535,edmundBurke170].includes(i)?'<div class="tagRelated"><h3>'+(i===535?'Shelley’s brother Ned · 1978':'Boys’ gymnastics · 1978')+'</h3>'+tagGrid([nedPhotos191[0],nedPhotos191[2]])+direct(shelleyBook191,'Shelley Burke Gallagher and family (PDF)')+'</div>':'')+
     ([154,153,rynne124.michelle,rynne124.martin].includes(i)?'<div class="tagRelated"><h3>Rynne and O’Brien records</h3>'+direct(jrAlbum190,'John J. Rynne and his family (PDF)')+'</div>':'')+
     (i===151?'<div class="tagRelated"><h3>Tiffany’s album</h3>'+direct(tifAlbum189,'From Haverhill High to Fitchburg State (PDF)')+'</div>':'')+
     ([349,350].includes(i)?'<div class="tagRelated"><h3>Tim’s album</h3>'+direct(timAlbum188,'Hockey and lacrosse at Lincoln-Sudbury (PDF)')+'</div>':'')+
@@ -346,7 +348,7 @@ const atlasRoute=(()=>{
     (draftCards166.has(i)?'<section class="tagRelated"><h3>Draft registration · '+draftCards166.get(i)[0].when+'</h3><p>'+draftCards166.get(i)[0].caption.split(' Contact details')[0]+'</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'+draftCards166.get(i).map((a,j)=>btn('photo:'+a.key,'<img style="display:block;width:100%;height:115px;object-fit:contain;margin-bottom:5px" src="'+a.file+'" alt="'+a.title+'">'+(j?'Reverse':'Front')+' ↗','class="alink" style="min-width:0"')).join('')+'</div></section>':'')+
     watch35(i)+((bio||folio.length)?'<h3>Life events</h3>'+bio:'')+
     folio.map(e=>'<div class="astory"><small>'+e.date+'</small><h4>'+e.title+'</h4><p>'+e.body+'</p>'+storySources78(e)+'</div>').join('')+
-    leads.map(e=>'<details class="astory"><summary>Open research · '+e.title+'</summary><p>'+e.body+'</p>'+refs(e)+'</details>').join('')+
+    leads.map(e=>'<details class="astory"'+(e.expanded?' open':'')+'><summary>Open research · '+e.title+'</summary><p>'+e.body+'</p>'+refs(e)+'</details>').join('')+
     '<h3>Family</h3>'+[...new Map([...connections[i],...sibsOf(i).map(k=>[k,'Sibling'])])].slice(0,8).map(([k,r])=>pill(k,recordRole66(i,k,r))).join('')+btn('tab:Family','View all family connections','class="alink"')
   }
   panel(title+actions+'<div class="atabs">'+bar(['Story','Photos','Family','Sources','Notes'].map(k=>['tab:'+k,k]),'tab:'+tab)+'</div>'+content)

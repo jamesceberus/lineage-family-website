@@ -98,6 +98,10 @@ if(jrPhotos190.length!==8||!jrPhotos190.every(a=>!photoPeople(a).length&&related
  !['franLedger186','jrFather190','jrRepeat190','marySister187'].every(k=>relatedPhotos(154).some(a=>a.source===k)&&factsFor(154).some(e=>e.refs.includes(k)))||
  !factsFor(rynne124.martin).some(e=>e.refs.includes('jrOrder190')))throw Error('John Rynne and Martin O’Brien records')
 
+if(!nedPhotos191.every(a=>relatedPhotos(535).includes(a)&&!photoPeople(a).includes(535)&&yearbookPhotos.has(a))||
+ ![nedPhotos191[0],nedPhotos191[2]].every(a=>photoPeople(a).join()===String(edmundBurke170))||
+ photoPeople(nedPhotos191[1]).length||!factsFor(edmundBurke170).some(e=>e.refs.includes('nedTeam191'))||
+ !['Brian and Michelle','Beaufort','memorial gift'].every(s=>issues.some(e=>e.ids.includes(535)&&e.title.includes(s)&&e.showInStory&&e.refs.every(k=>library[k]?.[1]))))throw Error('Shelley Gallagher leads or Ned Burke photographs')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})
