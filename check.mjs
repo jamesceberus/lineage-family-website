@@ -153,6 +153,14 @@ if(andrewPhotos192.length!==7||!andrewPhotos192.every((a,i)=>library[a.source]?.
 if(brooksRecords194.length!==3||!brooksRecords194.every(a=>relatedPhotos(39).includes(a)&&!photoPeople(a).length&&factsFor(39).some(e=>e.refs.includes(a.source)))||
  !['brooksPrize194','brooksRace194','brooksInterview194'].every(k=>factsFor(39).some(e=>e.refs.includes(k)))||
  !factsFor(39).every(e=>e.refs.every(k=>library[k]?.[1])))throw Error('Brunswick records for Brooks McDonnell Hennessy')
+{
+ const {deb,paul,father,mother,joyce,siblings}=reedFamily207
+ if(people[deb].partner!==paul||people[paul].partner!==deb||!otherNames20[deb].includes('Debbie Reed'))throw Error('Reed couple')
+ for(const i of siblings)if(![father,mother].every(j=>people[i].parents.includes(j)&&people[j].children.includes(i)))throw Error('Lockhart household')
+ for(const i of [deb,paul,joyce])if(!taggedPhotos(i).some(a=>a.key===portraits[i].key))throw Error('Missing Reed or Lockhart portrait')
+ if(reedPhotos207.length!==32||reedPhotos207.some(a=>!library[a.source]?.[1]?.startsWith('https://')||!factsFor(a.id).some(e=>e.refs.includes(a.source))||photoPeople(a).length!==(a.contextOnly?0:1)))throw Error('Reed and Lockhart images')
+ for(const i of [paul,...siblings,father,mother])if(!factsFor(i).every(e=>e.refs.every(k=>library[k]?.[1])))throw Error('Missing Reed citation')
+}
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})

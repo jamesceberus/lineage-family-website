@@ -8,6 +8,10 @@ const atlasRoute=(()=>{
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
   const primary=e.refs[0]
+  if(/^(?:deb|paul).*207$/.test(primary)){
+   const items=reedPhotos207.filter(a=>e.refs.includes(a.source)&&e.ids.includes(a.id))
+   return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')+'<br>').join('')+refs(e)
+  }
   if(/^(?:anne|gene|maureen).*205$|^(?:burke|thoreen).*(?:201|203)$/.test(primary)){
    const items=[...familyPhotos205,...burkeAviation203,...burkeRecords201].filter(a=>
     a.source===primary||(primary==='burkeBase203'&&a.source==='burkeDistrict203'))

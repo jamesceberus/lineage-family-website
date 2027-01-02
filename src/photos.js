@@ -2059,6 +2059,62 @@ const familyPhotos205=(()=>{
  return items
 })()
 
+const reedPhotos207=(()=>{
+ const {paul,deb,joyce}=reedFamily207
+ const items=[]
+ function item(id,file,source,title,when,caption,kind='record',also=[]){
+  const a={id,also,key:album.length,source:source+'207',title,when,caption,file:'photos/research/lockhart-reed/'+file}
+  if(kind!=='portrait')a.contextOnly=true
+  if(kind==='group')a.groupRecord=true
+  else if(kind!=='portrait'&&kind!=='action')a.namedInRecord=[id,...also]
+  if(['portrait','yearbook','group','action'].includes(kind))yearbookPhotos.add(a)
+  album.push(a)
+  items.push(a)
+  return a
+ }
+ const debbie=item(deb,'Deborah-Lockhart-1981.jpg','debSenior','Deborah S. Lockhart','Chelmsford High · Class of 1981','Debbie’s portrait appears at the lower right of page 68 in The Lion.','portrait')
+ const sister=item(joyce,'Joyce-Lockhart-1979.jpg','debJoyce','Joyce Lockhart','Chelmsford High · Class of 1979','Joyce’s portrait is the first in the second row on page 82.','portrait')
+ const senior=item(paul,'Paul-Reed-1978.jpg','paulSenior','Paul Reed','Lincoln-Sudbury · Class of 1978','The portrait key on page 90 identifies Paul in the second position on page 91.','portrait')
+ portrait20(deb,debbie,267,293,519,535,716)
+ portrait20(joyce,sister,262,273,509,525,705)
+ portrait20(paul,senior,242,264,475,483,694)
+ const previousPortrait=categories.Portraits,previousGroup=categories['Group photographs']
+ categories.Portraits=a=>[debbie,sister,senior].includes(a)||previousPortrait(a)
+ categories['Group photographs']=a=>items.includes(a)?!!a.groupRecord:previousGroup(a)
+ item(deb,'1981-Seniors.jpg','debSenior','Debbie’s senior page','The Lion · 1981, p. 68','Deborah S. Lockhart appears at bottom right. Street addresses have been omitted.','yearbook')
+ item(deb,'1981-Advisory.jpg','debAdvisory','Principal’s Advisory','The Lion · 1981, p. 25','The lower photograph lists D. Lockhart at the right of the seated front row.','group')
+ item(deb,'1979-Representatives.jpg','debReps','Sophomore representatives','The Lion · 1979, p. 135','The upper photograph lists D. Lockhart in the second row between L. Hartley and Ms. Nordengren.','group')
+ item(deb,'1979-Homeroom.jpg','debClass','Homeroom W 126','The Lion · 1979','The bottom photograph lists D. Lockhart in the first row between W. Lawler and D. Malone.','group')
+ item(deb,'1981-Activities.jpg','debActivities','Class representative','The Lion · 1981, p. 238','Look in the left column for the entry under Debbi Lockhart.','yearbook')
+ item(deb,'1981-Class-Will.jpg','debWill','The senior class will','The Lion · 1981, p. 107','Debbie Lockhart’s line follows Mark Livingston’s in the center column.','yearbook')
+ item(joyce,'1979-Joyce-Note.jpg','debNote','Joyce leaves Debbie to Mrs. Perry','The Lion · 1979, p. 115','Joyce’s entry in the senior class will ends with a thank-you to Mrs. Perry.','yearbook',[deb])
+ item(joyce,'1979-Joyce-Page.jpg','debJoyce','The labeled portrait rows','The Lion · 1979, p. 82','A detail of the upper left of the page shows Joyce below Susan Lewis.','yearbook')
+ for(const [file,source,title,when,caption,kind] of [
+  ['1978-Seniors-p91.jpg','paulSenior','Paul’s senior page','The Dyad · 1978, p. 91','Paul is second from the left in the bottom row. The individual candid shots are unlabeled.','yearbook'],
+  ['1978-Senior-Key-p90.jpg','paulKey','The portrait key','The Dyad · 1978, p. 90','The right column lists the six portraits on the facing page in order.','yearbook'],
+  ['1978-Index-p139.jpg','paulIndex','The senior index','The Dyad · 1978, p. 139','Paul’s entry in the middle column points to page 91.','yearbook'],
+  ['1977-Roster-p17.jpg','paulRoster','Paul in the school roster','The Dyad · 1977, p. 17','Paul and Scott Reed appear on consecutive lines in the middle column.','yearbook'],
+  ['1978-Hockey-p206.jpg','paulHockey','The hockey team','The Dyad · 1978, p. 206','The caption places Paul fifth in the back row counting the assistant coach.','group'],
+  ['1978-Team.jpg','paulTeam','The state champions','Lincoln-Sudbury · 1978','The caption places Paul second from the right in the front row, next to trainer Jeff Wallingford.','group'],
+  ['1978-Lacrosse-p274.jpg','paulTeam','The championship roster','The Dyad · 1978, p. 274','The team photograph, caption and scores of three playoff victories.','group'],
+  ['1978-Lacrosse-p275.jpg','paulPlay','On the field','The Dyad · 1978, p. 275','These game photographs accompany the roster. The players are not individually identified.','action'],
+  ['1978-05-30-Globe.png','paulQuarter','Two in the quarterfinal','Boston Globe · May 30, 1978','Paul and Dave MacMillan scored two goals apiece.'],
+  ['1978-06-04-Globe.png','paulFinal','The championship box score','Boston Sunday Globe · June 4, 1978','The scoring summary credits Paul with a third-quarter assist and the final goal.'],
+  ['1978-06-04-Springfield.png','paulSeconds','The view from Springfield','Sunday Republican · June 4, 1978','The second column gives the time remaining when Paul scored.'],
+  ['1979-04-09-Guidon.jpg','paulRoad','The spring trip to Virginia','Norwich Guidon · April 9, 1979','John Major described Paul’s two five-goal performances.'],
+  ['1979-04-21-Argus.png','paulArgus','A breakaway against St. Michael’s','The Times Argus · April 21, 1979','Giff Slater described Paul’s first two goals.'],
+  ['1979-05-03-Guidon.jpg','paulOpen','A goal in fifteen seconds','Norwich Guidon · May 3, 1979','The game account is below the picture on the right. The photograph has no names.'],
+  ['1980-05-04-Burlington.png','paulBates','Four goals and an assist','Burlington Free Press · May 4, 1980','Paul led the Norwich attack against Bates at Lewiston, Maine.'],
+  ['1980-05-10-Guidon.jpg','paulAttack','Paul’s sophomore season','Norwich Guidon · May 10, 1980','The reports on the left and lower right describe Paul’s position and scoring.'],
+  ['1981-Norwich-Roster.jpg','paulCollege','Reed and Orabona at Norwich','War Whoop · 1981','Both names appear in the right column. The photos do not have individual captions.','yearbook'],
+  ['1981-Norwich-Season.jpg','paulSeason','A 9–3 season','War Whoop · 1981','Team results and action photographs. Individual players are not identified.','action'],
+  ['1982-04-18-Argus.png','paulCaptain','Four players from Sudbury','The Times Argus · April 18, 1982','The first column names Paul as captain. The final column identifies his hometown.'],
+  ['1982-04-23-Burlington.png','paulBreak','The third-quarter lead','Burlington Free Press · April 23, 1982','Paul scored twice against New Hampshire College.'],
+  ['1982-05-02-Burlington.png','paulCast','Six points against Castleton','Burlington Free Press · May 2, 1982','Four goals and two assists in a 13–10 win.']
+ ])item(paul,file,source,title,when,caption,kind)
+ return items
+})()
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

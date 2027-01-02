@@ -3036,6 +3036,95 @@ const households205=(()=>{
  return {anne,ed,children,eugene,father,mother,sister}
 })()
 
+const reedFamily207=(()=>{
+ const paul=351,deb=528
+ const chelm=(year,page)=>'https://chelmhist.org/YearbookFiles/'+year+'_Chelmsford_High_Yearbook.pdf#page='+page
+ const town=(year,page)=>'https://chelmhist.org/DirectoryFiles/'+year+'_List_of_Residents.pdf#page='+page
+ const nu=(id,page)=>'https://archives.norwich.edu/digital/api/collection/p16663coll2/id/'+id+'/download#page='+page
+ const whoop=page=>'https://archives.norwich.edu/digital/api/collection/p16663coll6/id/7546/download#page='+page
+ const news=id=>'https://www.newspapers.com/image/'+id+'/'
+ Object.assign(library,{
+  debHome207:['Chelmsford · 1981 list of residents, p. 94',town(1981,95)],
+  debStudy207:['Chelmsford · 1982 list of residents, p. 76',town(1982,77)],
+  debTaylor207:['Lowell Sun · Gregory A. Taylor, November 2023','https://www.legacy.com/us/obituaries/lowellsun/name/gregory-taylor-obituary?id=53668944'],
+  debJoyce207:['Chelmsford High · The Lion, 1979, p. 82',chelm(1979,82)],
+  debNote207:['Chelmsford High · The Lion, 1979, p. 115',chelm(1979,117)],
+  debClass207:['Chelmsford High · The Lion, 1979, W 126',chelm(1979,131)],
+  debReps207:['Chelmsford High · The Lion, 1979, p. 135',chelm(1979,137)],
+  debSenior207:['Chelmsford High · The Lion, 1981, p. 68',chelm(1981,69)],
+  debIndex207:['Ancestry · Deborah S. Lockhart, 1981','https://www.ancestry.com/search/collections/1265/records/621756427'],
+  debAdvisory207:['Chelmsford High · The Lion, 1981, p. 25',chelm(1981,26)],
+  debWill207:['Chelmsford High · The Lion, 1981, p. 107',chelm(1981,108)],
+  debActivities207:['Chelmsford High · The Lion, 1981, p. 238',chelm(1981,239)],
+  paulRoster207:['Lincoln-Sudbury · The Dyad, 1977, p. 17',dyad188(1977,20)],
+  paulSenior207:['Lincoln-Sudbury · The Dyad, 1978, p. 91',dyad188(1978,94)],
+  paulKey207:['The Dyad · Portrait key, p. 90',dyad188(1978,93)],
+  paulIndex207:['The Dyad · Senior index, p. 139',dyad188(1978,142)],
+  paulHockey207:['The Dyad · Hockey, p. 206',dyad188(1978,209)],
+  paulTeam207:['The Dyad · Varsity boys’ lacrosse, p. 274',dyad188(1978,279)],
+  paulPlay207:['The Dyad · Lacrosse photographs, p. 275',dyad188(1978,280)],
+  paulQuarter207:['Boston Globe · May 30, 1978, p. 34',news(437023691)],
+  paulFinal207:['Boston Sunday Globe · June 4, 1978, p. 87',news(436994143)],
+  paulSeconds207:['Springfield Sunday Republican · June 4, 1978, sports section',news(1073231268)],
+  paulMIAA207:['MIAA · Boys’ lacrosse championship history','https://www.miaa.net/boys-lacrosse-history'],
+  paulRoad207:['Norwich Guidon · April 9, 1979, p. 8',nu(25912,8)],
+  paulArgus207:['The Times Argus · April 21, 1979, p. 11',news(659191006)],
+  paulOpen207:['Norwich Guidon · May 3, 1979, p. 6',nu(25901,6)],
+  paulBates207:['Burlington Free Press · May 4, 1980, p. 26',news(199384186)],
+  paulAttack207:['Norwich Guidon · May 10, 1980, p. 8',nu(25801,8)],
+  paulSeason207:['Norwich · War Whoop, 1981, scan 266',whoop(266)],
+  paulCollege207:['Norwich · War Whoop, 1981, scan 267',whoop(267)],
+  paulFive207:['Burlington Free Press · May 3, 1981, p. 30',news(200689830)],
+  paulLyndon207:['The Times Argus · May 5, 1981, p. 11',news(659155273)],
+  paulCaptain207:['The Times Argus · April 18, 1982, p. 12',news(658263417)],
+  paulBreak207:['Burlington Free Press · April 23, 1982, p. 24',news(200699576)],
+  paulCast207:['Burlington Free Press · May 2, 1982, p. 26',news(200690663)]
+ })
+ function aliases(i,forms){
+  otherNames20[i]=[...new Set([...(otherNames20[i]||[]),...forms])]
+  people[i].alias=otherNames20[i].join(' ')
+ }
+ Object.assign(people[deb],{name:'Deborah S. Lockhart Reed',first:'Deborah',source:'debTaylor207'})
+ aliases(deb,['Debbie Reed','Deborah Reed','Deborah S. Reed','Deborah Lockhart','Deborah S. Lockhart','Debbie Lockhart','Debbi Lockhart'])
+ library[deb]=library.debTaylor207
+ function relative(slug,name,kin,female,forms=[]){
+  const i=people.length,source='debHome207'
+  people.push({i,id:'reed-lockhart-'+slug,name,kin,first:name.split(' ')[0],female,branch:'Ryan',extended:true,parents:[],children:[],living:slug!=='robert',b:'',bp:'',d:'',dp:'',source})
+  library[i]=library[source]
+  aliases(i,forms)
+  return i
+ }
+ const father=relative('robert','Robert E. Lockhart','Debbie’s father',false,['Robert Lockhart'])
+ const mother=relative('virginia','Virginia Lockhart','Debbie’s mother',true)
+ const lynn=relative('lynn','Lynn M. Lockhart','Debbie’s sister',true,['Lynn Lockhart','Lynn M. Taylor','Lynn Taylor'])
+ const peter=relative('peter','Peter J. Lockhart','Debbie’s brother',false,['Peter Lockhart'])
+ const joyce=relative('joyce','Joyce A. Lockhart','Debbie’s sister',true,['Joyce Lockhart','Joyce O’Connor',"Joyce O'Connor"])
+ const siblings=[lynn,peter,joyce,deb]
+ for(const [i,partner] of [[father,mother],[mother,father]])Object.assign(people[i],{partner,pairRole:'Spouse',children:[...siblings]})
+ for(const i of siblings)people[i].parents=[father,mother]
+ add(joyce,'1979','Joyce at Chelmsford High','The senior page places Joyce Lockhart beside Philip LoPilato. Two years later her sister Debbie appeared in the same school’s yearbook.','debJoyce207','debSenior207','debHome207')
+ add([deb,joyce],'1979','Joyce’s parting gift to Mrs. Perry','In her senior class will, Joyce Lockhart left Mrs. Perry “Debbie for a whole two years of headaches.” She ended her note by thanking the teacher. Debbie graduated two years later.','debNote207','debSenior207')
+ add(deb,'1979','Representing the Class of 1981','Debbie appears in the sophomore representatives’ photograph and the W 126 homeroom group. Her senior activities entry spells her name Debbi and lists her second year as a class representative.','debReps207','debClass207','debActivities207')
+ add(deb,'1981','Deborah, Debbie and Debbi','Chelmsford High printed Deborah S. Lockhart beneath her senior portrait. She used Debbie in the senior class will. The portrait page and the town’s register place her in the same Lockhart household.','debSenior207','debWill207','debIndex207','debHome207')
+ add(deb,'1981','On the principal’s advisory group','The yearbook names D. Lockhart in the front row of the Principal’s Advisory photograph, seated beside Mr. Simonian.','debAdvisory207','debSenior207')
+ add([father,mother,...siblings],'1981','The Lockharts in Chelmsford','The town recorded Robert E. and Virginia Lockhart with Lynn M., Peter J., Joyce A. and Deborah S. at one home. The following year it listed Deborah as a student.','debHome207','debStudy207')
+ add([father,mother,...siblings,paul],'2023','From Chelmsford to Cape Cod','Gregory Taylor’s obituary identifies his wife as Lynn M. Lockhart Taylor and names Robert and Virginia as his parents-in-law. It also names Peter Lockhart, Joyce O’Connor and Deborah Reed, whose husband was Paul. The names match the Chelmsford household.','debTaylor207','debHome207')
+ add([paul,deb],'2024','Paul and Debbie in Osterville','Theresa Reed-Hinckley’s obituary recalls how she and Crawford raised Tim, Dave and Paul in Sudbury. It names Paul and Debbie Reed of Osterville, the same couple listed as Paul and Deborah in the Taylor family notice.','debTaylor207','reed12')
+ add(paul,'1978','Paul’s senior portrait','The senior index points to page 91. The facing page places Paul Reed second in the row of six portraits, between Susan Pike and Stephan Moylan. The 1977 roster lists Paul and Scott Reed separately.','paulSenior207','paulKey207','paulIndex207','paulRoster207')
+ add(paul,'1978','Hockey at Lincoln-Sudbury','Paul played on the school hockey team, as his older brothers Tim and Dave had before him. Their father Crawford helped start the Sudbury Youth Hockey League and coached for fifteen years.','paulHockey207','timBrothers188','timFather188','reed12')
+ add(paul,'May 1978','Two goals in the quarterfinal','Paul scored twice in Lincoln-Sudbury’s 16–4 win. The Globe identifies the opponent as Weymouth North, while the yearbook prints Weymouth South.','paulQuarter207','paulTeam207')
+ add(paul,'3 Jun 1978','A state championship with 36 seconds left','At Tufts, Paul assisted Steve Glover in the third quarter. Longmeadow later drew level at 12. Glover put Lincoln-Sudbury ahead, then Paul scored off a pass from Tim Hammer with 36 seconds remaining. The final score was 14–12.','paulFinal207','paulSeconds207','paulMIAA207')
+ add(paul,'1978','The team behind the title','The yearbook names Paul in the front row, next to the trainer. Goalie Justin Orabona and Ron Hamm also appear in the caption. The three played together again at Norwich University.','paulTeam207','paulPlay207','paulCaptain207')
+ add(paul,'Mar 1979','Two five-goal games in Virginia','On Norwich’s spring trip, Paul scored five goals in a 9–9 tie with Roanoke. The next day he scored five more in a 14–3 win over William & Mary’s junior varsity.','paulRoad207')
+ add(paul,'20 Apr 1979','Fifteen seconds into the opener','Paul broke away to score the first goal against St. Michael’s. The student paper timed it at 15 seconds. He scored again before halftime as Norwich went on to win 18–6.','paulOpen207','paulArgus207')
+ add(paul,'1980','On the attack for Norwich','The Norwich Guidon credited sophomore attacker Paul Reed with six goals against Massachusetts Maritime. He led Norwich with four goals and an assist in the season finale against Bates.','paulAttack207','paulBates207')
+ add(paul,'1981','Nine wins for the Cadets','Norwich’s yearbook lists Paul and his former high school teammate Justin Orabona on the roster. Paul scored five goals against Castleton, then added four goals and three assists against Lyndon State. Norwich finished 9–3.','paulCollege207','paulSeason207','paulFive207','paulLyndon207')
+ add(paul,'17 Apr 1982','Ten points as captain','Norwich captain Paul Reed scored six goals and assisted on four in a 20–3 victory over Lyndon State. The Times Argus identifies him and three teammates as Sudbury players, including goalie Justin Orabona.','paulCaptain207','paulTeam207')
+ add(paul,'Apr 1982','Breaking a tie against New Hampshire College','Paul broke a 3–3 tie early in the third quarter and scored twice in a 10–3 win. Against Castleton State, he contributed four goals and two assists in a 13–10 victory.','paulBreak207','paulCast207')
+ add(paul,'17 Jul 1988','From Sudbury to Laurel Springs','Crawford Reed’s obituary places his son Paul C. in Laurel Springs, New Jersey. The family’s Sudbury history, the brothers’ school and the Norwich hometown report strongly support identifying him as the player in these records.','timFather188','reed12','paulCaptain207')
+ return {paul,deb,joyce,father,mother,siblings}
+})()
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
