@@ -150,7 +150,6 @@ add(27,'?','Did Catherine outlive Thomas?','The tree puts Catherine’s death in
 add(28,'?','Was Catherine’s father Senator Bradley?','A Brooklyn history identifies Catherine’s father as a state senator. The legislative directory describes Daniel Bradley as a widowed real estate and insurance agent from Londonderry, born on March 17, 1833. The tree gives March 7 and a death in 1896. A later account reports 1908. Keep the dates separate until an obituary or certificate confirms his family.','brooklyn','legislature','dan',28)
 add(29,'?','Dwane or Duane?','A biography of Senator Bradley names his wife as Julia Duane and their daughter as Catherine, wife of Thomas Murray. The tree uses Dwane. Its 1870 entries put Julia in New Haven and Daniel in Brooklyn. Compare their marriage notice and Catherine’s baptism before changing the spelling.','dan',29,28)
 Object.assign(library,{
- jim:['Jim Hennessy · LinkedIn profile and recommendations','https://www.linkedin.com/in/hennessyjim/'],
  letter:['Jim Hennessy · Letter to the New Canaanite, November 27, 2023','https://newcanaanite.com/letters-to-the-editor-90-8900653'],
  club2019:['Exchange Club of New Canaan · Gallery, June 2019','https://newcanaanexchangeclub.com/wp-content/uploads/2020/05/2019-06-18-19-55-17_orig-1.jpg'],
  club2026:['Exchange Club of New Canaan · Board, 2026–27','https://newcanaanexchangeclub.com/about-us/board-2026-2027/'],
@@ -177,10 +176,10 @@ Object.assign(library,{
 })
 add(30,'27 Nov 2023','The Christmas tree that got away','At the Exchange Club sale in Kiwanis Park, a customer bought greenery and a large tree. Only after he drove away did he realize the volunteers had missed the tree on his bill. He came back and insisted on paying. In a letter to the local paper, Jim explained why he loved living in a town where people would argue that they owed you more. The sale supported grants to local charities.','letter','lot')
 add(30,'','Jim and Janis','In the family tree he is James Michael Hennessy. His mother’s obituary calls him James M., while his brother John’s calls him Jim. Both name Janis alongside him. The family tree records their marriage at a church on Park Avenue in Manhattan.',30,'barbara','johnIII')
-add(30,'','Technology on the trading floor','Jim lists NYU’s Stern School of Business and work at Milestone on his professional profile. He also describes a project building a trading system for a New York bank. A former Capco colleague recalls Jim helping a client organize the people and processes behind a global project.','jim')
-add(30,'2012','Preparing for emergencies in New Canaan','Jim dates his volunteer work with New Canaan’s Community Emergency Response Team to 2012. The organization also lists him on its board.','jim','cert')
-add(30,'Mar 2019','A new website for the Exchange Club','Jim began working on external communications for the Exchange Club of New Canaan. He led the redesign of its website and helped with security cameras for its biggest fundraiser, the Christmas tree sale. In a photograph from June, Jim stands at the far right of the group.','jim','lot','club2019')
-add(30,'Mar 2020','Getting food to local organizations','Jim began volunteering with Food Rescue US. His part was the drive between a business with food to donate and a local organization that could get it to people who needed it.','jim','rescue')
+add(30,'','Technology on the trading floor','Jim recalls studying at NYU’s Stern School of Business, working at Milestone and helping build a trading system for a New York bank. A former Capco colleague recalls Jim helping a client organize the people and processes behind a global project.')
+add(30,'2012','Preparing for emergencies in New Canaan','Jim dates his volunteer work with New Canaan’s Community Emergency Response Team to 2012. The organization also lists him on its board.','cert')
+add(30,'Mar 2019','A new website for the Exchange Club','Jim began working on external communications for the Exchange Club of New Canaan. He led the redesign of its website and helped with security cameras for its biggest fundraiser, the Christmas tree sale. In a photograph from June, Jim stands at the far right of the group.','lot','club2019')
+add(30,'Mar 2020','Getting food to local organizations','Jim began volunteering with Food Rescue US. His part was the drive between a business with food to donate and a local organization that could get it to people who needed it.','rescue')
 add(30,'2025','On the Exchange Club board','The Exchange Club lists Jim as director of IT and website management for both 2025–26 and 2026–27. In the second board photo he’s just visible in the back row, behind the man in a blue shirt.','club','club2026')
 add([31,32,30,33,34,35],'','Six children, two family accounts','John and Barbara settled in New Canaan, Connecticut, after time in Norwalk. Barbara’s obituary names all six children. Ten years later, John III’s memorial names his five siblings in the same order.','barbara','johnIII',31,32,30,33,34,35)
 add(31,'1973','From New Canaan to Kenyon','John graduated from St. Luke’s School in New Canaan before heading to Kenyon College in Ohio.','johnIII')
@@ -853,7 +852,6 @@ for(const [id,year,page] of [[5029,1966,146],[5261,1966,378],[5456,1967,180],[55
  library['sekreta'+id]=['University of San Francisco · The Don, '+year+', '+(page==='index'?'McMahon index':'p. '+page),usf86+id]
 }
 Object.assign(library,{
- sekretaWork86:['Kathleen Sekreta · Education and experience','https://www.linkedin.com/in/kathleen-sekreta-1aaa9625'],
  sekretaPilot86:['Museum of Women Pilots · 99 News, September–October 1997, p. 23','https://www.museumofwomenpilots.org/ninety-nines-magazine.htm?year=1997'],
  sekretaTheatre14:['Village Theatre · Annual report, 2013–14','https://villagetheatre.org/wp-content/uploads/2020/05/Annual-Report-2013-2014.pdf#page=10'],
  sekretaTheatre17:['Village Theatre · Annual report, 2016–17','https://villagetheatre.org/wp-content/uploads/2020/05/VT_2016-17AnnualReport.pdf#page=6'],
@@ -862,7 +860,7 @@ Object.assign(library,{
 const sekretaAliases86=['Kathleen Rose McMahon','Kathleen McMahon','Kathleen R. McMahon','Cathy McMahon','Kathleen Rose Sekreta','Kathleen McMahon Sekreta','Kathleen Rose McMahon Sekreta']
 people[432].alias+=' '+sekretaAliases86.join(' ')
 otherNames20[432]=[...new Set([...(otherNames20[432]||[]),...sekretaAliases86])]
-add(432,'','Kathleen’s place in the family','Kathleen is one of six children of Dr. Frank and Mary Jeanne McMahon. Her brother Dennis married Linda Landucci, Elaine Hennessy’s sister. That makes Kathleen an aunt to Stephanie and Philip McMahon. Dennis’s family notice names her as Kathleen Sekreta. Her professional profile lists the University of San Francisco and InSpectre Solutions.','den18','sekretaWork86')
+add(432,'','Kathleen’s place in the family','Kathleen is one of six children of Dr. Frank and Mary Jeanne McMahon. Her brother Dennis married Linda Landucci, Elaine Hennessy’s sister. That makes Kathleen an aunt to Stephanie and Philip McMahon. Dennis’s family notice names her as Kathleen Sekreta.','den18')
 add(432,'1966','One wrong letter','The University of San Francisco yearbook printed “Kathleen McMuhon” below a Basic Nursing portrait. The index spells her name McMahon and points to that same page. A year later, her nursing portrait carries the correct spelling.','sekreta5029','sekreta5261','sekreta5456')
 add(432,'1967','Concerts and campus service','Kathleen joined Tri Gamma, a service and social group for nursing students. She also helped organize campus events. Her committee’s yearbook page shows two other students vacuuming the stage for a Righteous Brothers concert.','sekreta5557','sekreta5575','sekreta5689','sekreta13322')
 add(432,'1968','Cathy in the captions','The senior portrait names Kathleen Rose McMahon of Fremont and lists nursing as her major. It also records her work with the Student Western Addition Project, a neighborhood volunteer program. Two committee pictures call her Cathy. The yearbook index ties both to her senior portrait.','sekreta13143','sekreta5156','sekreta13299','sekreta13302','sekreta13401')
@@ -1651,7 +1649,6 @@ add(land.nilda,'4 Aug 1961','San Francisco County','Nilda died at age 43 in San 
  add(george,'1979','A Marine Corps career','Bill served in Korea and Vietnam. He retired as a colonel in 1979 at the Marine Corps Recruit Depot in San Diego, his final posting.','houck117')
 }
 Object.assign(library,{
- purcellProfile118:['Michael Purcell · Education and career on LinkedIn','https://www.linkedin.com/in/michael-purcell-a7770914/'],
  grammar118:['Launceston Grammar · School history','https://www.lcgs.tas.edu.au/history'],
  monash118:['Monash · Commerce and Economics, 2009 handbook','https://www3.monash.edu/pubs/2009handbooks/courses/1319.html'],
  exchange118:['Boston College · Exchange partners','https://www.bc.edu/content/bc-web/sites/global/sites/office-of-global-education/exchange-students/international-partners.html'],
@@ -1662,13 +1659,13 @@ Object.assign(library,{
  brazil118:['Central Bank of Brazil · New York investor lunch, 2018','https://www.bcb.gov.br/conteudo/agendas/Documents/IG_LdP_Market%20News_16.4.pdf'],
  aliCiti118:['Citi · Jane Fraser’s Women’s Bond Club speech','https://www.citigroup.com/global/news/perspectives/2021/keynote-at-the-women-s-bond-club-centennial-celebration-virtual-gala']
 })
-add(387,'1998–2003','School in Tasmania','Michael spent six years at Launceston Church Grammar School in northern Tasmania, according to his professional profile.','purcellProfile118','grammar118')
-add(387,'2005–2009','From Melbourne to Monash','Michael studied at the University of Melbourne in 2005. From 2006 to 2009 he pursued a double degree in commerce and economics at Monash University, focusing on finance and economics. Monash’s handbook describes a four-year program at Clayton.','purcellProfile118','monash118')
-add(387,'2007–08','A year at Boston College','Michael lists Boston College during his time at Monash. The two universities are exchange partners, which could explain the overlap. His profile does not specify the arrangement.','purcellProfile118','exchange118')
+add(387,'1998–2003','School in Tasmania','Michael reported spending six years at Launceston Church Grammar School in northern Tasmania.','grammar118')
+add(387,'2005–2009','From Melbourne to Monash','Michael reported studying at the University of Melbourne in 2005. From 2006 to 2009 he pursued a double degree in commerce and economics at Monash University, focusing on finance and economics. Monash’s handbook describes a four-year program at Clayton.','monash118')
+add(387,'2007–08','A year at Boston College','Michael lists Boston College during his time at Monash. The two universities are exchange partners, which could explain the overlap. The exact arrangement is unclear.','exchange118')
 add(387,'21 Apr 2015','A question for Australia’s central bank governor','At an American Australian Association luncheon in New York, Michael took the microphone and asked Governor Glenn Stevens how much room the Reserve Bank still had to cut interest rates effectively. Stevens answered that many households had already borrowed against future income.','rba118','audio118','lunch118')
-add(387,'16 Apr 2018','Trading currencies and interest rates','Brazil’s central bank listed Michael among the guests at an investor lunch in New York with its president, Ilan Goldfajn. The guest list identifies Michael’s work at Citigroup in foreign exchange and interest rate trading.','brazil118','purcellProfile118')
+add(387,'16 Apr 2018','Trading currencies and interest rates','Brazil’s central bank listed Michael among the guests at an investor lunch in New York with its president, Ilan Goldfajn. The guest list identifies Michael’s work at Citigroup in foreign exchange and interest rate trading.','brazil118')
 add(381,'22 Sep 2021','Recognition at the Women’s Bond Club','At the club’s centennial celebration, Citi CEO Jane Fraser singled out Ali Fox as one of three Citi colleagues honored as rising stars.','aliCiti118')
-add(387,'?','Mannix College in 2006 · probable match','Mannix, a residential college at Monash, lists a Michael Purcell in 2006. That was Michael’s first year at the university. The name and year fit, but the list gives no hometown or other identifying detail.','mannix118','purcellProfile118')
+add(387,'?','Mannix College in 2006 · probable match','Mannix, a residential college at Monash, lists a Michael Purcell in 2006. That was Michael’s first year at the university. The name and year fit, but the list gives no hometown or other identifying detail.','mannix118')
 entries[entries.length-1].showInStory=true
 Object.assign(library,{
  kellyMidd120:['Middlebury College · Kelly Hennessy ’15.5, episode 6','https://www.middlebury.edu/cci-archive/about-cci/signature-programs/middvantage/exploring-careers-capitol-hill#midd-video-label-20325'],
@@ -1971,12 +1968,11 @@ Object.assign(library,{
  karenMarin09_144:['Marin County · Ross Valley watershed records, 2009, p. 124','https://marin.granicus.com/MetaViewer.php?clip_id=3998&meta_id=418790&view_id=9#page=124'],
  karenMarin11_144:['Marin County · Ross Valley watershed records, 2011, p. 136','https://marin.granicus.com/MetaViewer.php?clip_id=4854&meta_id=522359&view_id=9#page=136']
 })
-library.karenCollege145=['Karen Landucci · Education and experience on LinkedIn','https://www.linkedin.com/in/karen-landucci-8104414/']
 library.warbler145=['Eastern Illinois University · The Warbler, 1979, p. 277','https://thekeep.eiu.edu/warbler/58/']
-add(land.karen,'1975–1979','Eastern Illinois University','Karen attended Eastern Illinois University in Charleston, Illinois, from 1975 to 1979. Her senior yearbook lists her as Karen Isenburg of Sidney, Illinois, and gives her field of study as Recreation.','karenCollege145','warbler145')
+add(land.karen,'1979','Eastern Illinois University','The 1979 Eastern Illinois University yearbook lists Karen Isenburg of Sidney, Illinois, as a senior studying Recreation.','warbler145')
 add(land.karen,'1998','Karen’s start in California real estate','California’s Department of Real Estate lists Karen Lynn Burkey as a former name for Karen Lynn Landucci. Her family confirmed the identification. The department dates her first salesperson license to November 1998, citing secondary records.','karenBroker144')
 add(land.karen,'12 Jul 2001','Becoming a broker','Karen received her California real estate broker license on July 12, 2001. The license expired in July 2021.','karenBroker144')
-add(land.karen,'2018','Pacific Mortgage Consultants','California licensed Pacific Mortgage Consultants Inc. in April 2003. The company’s record names Karen as one of two licensed officers. Karen describes her role as managing broker. Her officer license expired in January 2018.','karenCompany144','karenBroker144','karenCollege145')
+add(land.karen,'2018','Pacific Mortgage Consultants','California licensed Pacific Mortgage Consultants Inc. in April 2003. The company’s record names Karen as one of two licensed officers. Her officer license expired in January 2018.','karenCompany144','karenBroker144')
 add(land.karen,'2009','Karen and Rick in Marin County','Marin County listed Karen L. Landucci and Richard W. Landucci together as trustees in 2009 and again in 2011. In 2020, the family remembered them together in the obituary for Rick’s mother, Norma.','karenMarin09_144','karenMarin11_144','norma')
 Object.assign(library,{
  karenNames147:['U.S. Index to Public Records, 1994–2019 · Karen L. Landucci','https://www.ancestry.com/search/collections/62209/records/224179380'],
