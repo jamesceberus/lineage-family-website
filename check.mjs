@@ -161,9 +161,27 @@ if(brooksRecords194.length!==3||!brooksRecords194.every(a=>relatedPhotos(39).inc
  if(reedPhotos207.length!==32||reedPhotos207.some(a=>!library[a.source]?.[1]?.startsWith('https://')||!factsFor(a.id).some(e=>e.refs.includes(a.source))||photoPeople(a).length!==(a.contextOnly?0:1)))throw Error('Reed and Lockhart images')
  for(const i of [paul,...siblings,father,mother])if(!factsFor(i).every(e=>e.refs.every(k=>library[k]?.[1])))throw Error('Missing Reed citation')
 }
+{
+ const {adele,martin,matthew,della,james,maureen,gordon}=queens210
+ if(people[488].partner!=null||people[488].children.length||relatedPhotos(488).some(a=>a.source==='fxQueens'))throw Error('Incorrect link to Francis Xavier')
+ for(const [a,b,kids] of [[adele,martin,[james,maureen]],[matthew,della,[adele]]]){
+  if(people[a].partner!==b||people[b].partner!==a)throw Error('Queens spouses')
+  for(const k of kids)if(![a,b].every(i=>people[k].parents.includes(i)&&people[i].children.includes(k)))throw Error('Queens descent')
+ }
+ if(people[maureen].other!==gordon||people[gordon].partner!==maureen||!factsFor(gordon).some(e=>e.date==='Sep 1960'))throw Error('Queens license history')
+ if(queensRecords210.some(a=>photoPeople(a).length||!library[a.source]?.[1]))throw Error('Queens records')
+ for(const i of Object.values(queens210))if(!factsFor(i).every(e=>e.refs.every(k=>library[k]?.[1])))throw Error('Unlinked Queens citation')
+}
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})
+// A detached branch must remain visible without creating a route to the main family.
+const graph = js.slice(0,js.indexOf('let treeId=null,treeTrail=[]')) + readFileSync('src/panorama.js','utf8')
+vm.runInNewContext(graph + `
+ const {point}=panoramaLayout()
+ if(people.some(p=>!Number.isFinite(point[p.i]?.x)||!Number.isFinite(point[p.i]?.y)))throw Error('Incomplete tree layout')
+ if(kinPath(488,489).length||!kinPath(489,578).length)throw Error('Queens family path')
+`,{document:noEvents,window:noEvents,console,URL,structuredClone,Intl})
 const files = new Set(readdirSync('docs',{recursive:true}))
 for (const ref of data.paths) {
   if (/^(https?:|data:)/.test(ref)) continue

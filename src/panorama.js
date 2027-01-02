@@ -2,7 +2,8 @@
 // horizontally, but always derive descent from the recorded parent IDs.
 function panoramaLayout(){
  const W=160,H=128,pitch=227,step=W+24,gap=40
- const level=new Map([[45,5]]),queue=[45]
+ // Seed the independent Queens family without implying a kinship to the Bronx family.
+ const level=new Map([[45,5],[queens210.adele,2]]),queue=[...level.keys()]
  for(const i of queue)for(const [j,r] of connections[i]){
   if(level.has(j))continue
   level.set(j,level.get(i)+({Child:1,Parent:-1,Grandchild:2,Grandparent:-2}[r]||0));queue.push(j)
@@ -28,7 +29,7 @@ function panoramaLayout(){
  [575,3,6,10,13,18,21,25,28,605,607,609,611],
  [457,56,58,60,62,529,2,9,17,24,628,601,629,630,631,632,633,634,635,636,637,603,uber62.juan],
  [459,461,460,452,409,land.lauraE,godfreyLarson188,52,54,516,518,531,bronx67,488,1,492,16,536,538,613,614,615,616,617,618,619,598,620,621,622,623,624,uber62.jay,uber62.phil,uber62.marie,uber62.dom,brownFamily.savino,heaton90.arthur,heaton90.will,uber62.petra,uber62.antonia,uber62.joe,552,296,285,286,288,290,292,294],
- [467,466,465,464,454,455,456,411,412,413,429,415,148,152,157,50,514,524,525,490,491,147,0,494,496,543,532,544,545,546,547,540,541,542,uber62.fran,uber62.mike,626,627,373,heaton90.kenneth,heaton90.michael,heaton90.anthony,uber62.rich,uber62.renee,uber62.teresa,550,441,478,73,81,404,399,408,90,92,97,400,108,407,113,115,118,405,126,128,402,406,134,142,299],
+ [467,466,465,464,454,455,456,411,412,413,429,415,148,152,157,50,514,524,525,147,0,494,496,543,532,544,545,546,547,540,541,542,uber62.fran,uber62.mike,626,627,373,heaton90.kenneth,heaton90.michael,heaton90.anthony,uber62.rich,uber62.renee,uber62.teresa,550,441,478,73,81,404,399,408,90,92,97,400,108,407,113,115,118,405,126,128,402,406,134,142,299],
  [471,468,469,417,418,420,432,433,434,435,436,424,425,427,150,343,154,155,156,349,350,351,520,522,64,66,30,33,31,32,534,34,535,edmundBurke170,35,498,499,500,501,502,503,504,505,506,375,376,377,heaton90.tony,heaton90.ken,378,379,554,555,440,443,445,446,447,448,444,480,481,482]
  ]
  const children=g=>g.ids.flatMap(i=>linksOf(i,'Child'))
@@ -134,7 +135,6 @@ function panoramaLayout(){
 // Lay out only the people one step from the selected person, plus siblings.
 // Real parent links determine the forks. Dashed lines never imply parentage.
 function recordRole66(id,i,role){
- if((id===488&&[489,490,491].includes(i))||(i===488&&[489,490,491].includes(id)))return 'Possible '+role.toLowerCase()
  return role
 }
 function closeFamilyLayout(id){

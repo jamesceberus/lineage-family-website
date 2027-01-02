@@ -960,14 +960,16 @@ function siblingsOfParents(){
   return f[key]=i
  }
  const couple=(a,b)=>{people[a].partner=b;people[b].partner=a;people[a].pairRole=people[b].pairRole='Spouse';return [a,b]}
- const h=couple(member('francis','Francis Xavier Hennessy','12418501150',[2,5],'31 Oct 1907','14 Jun 1957'),member('adele','Adele R. Maroney','12418502175',[],'17 Nov 1905','16 Apr 1946',true,['Adele Hennessy']))
+ member('francis','Francis Xavier Hennessy','12418501150',[2,5],'31 Oct 1907','14 Jun 1957')
+ const h=[member('adele','Adele Maroney','12418502175',[],'17 Nov 1904','',true,['Adele Hennessy','Adele Hennessey','Adele R. Maroney','Adele E. Maroney','Della Elizabeth Maroney','Adele Marony'])]
+ people[f.adele].living=false
  member('james','James Hennessy','fxQueens',h,'Abt 1928','',false,['James Hennessey'])
  member('mureen','Maureen Adele Hennessey','400194781841',h,'25 Feb 1934','7 Feb 2005',true,['Mureen Hennessy','Maureen Hennessy','Maureen Hennessey','Maureen Kennedy','Maureen A. Kennedy','Maureen Adele Kennedy','Maureen Gordon','Maureen Adele Gordon'])
  const o=couple(member('john',"John Joseph O'Grady Jr.",'12418501009',[9,12],'14 Jan 1904','28 Jun 1972'),member('terese',"Terese Dolores O'Rourke",'400124190089',[],'22 Dec 1903','8 Sep 1978',true,["Terese O'Grady"]))
  const c=couple(member('maureen',"Maureen Ellin O'Grady",'12418501007',o,'5 Apr 1932','31 Dec 2021',true,['Maureen Clancy',"Maureen O'Grady Clancy",'Maureen E. Clancy']),member('cummin','Cummin Clancy','results39',[],'9 Nov 1922','15 Feb 2013'))
  const j=couple(member('jack',"John Joseph O'Grady III",'12418501008',o,'21 Mar 1933','2015',false,["Jack O'Grady","John J. O'Grady III"]),member('molly',"Mary O'Grady",'jack39',[],'','',true,["Molly O'Grady"]))
  for(const [i,bp,dp] of [
-  [f.francis,NYC,NYC],[f.adele,NY,'New York County, New York, USA'],[f.james,NY,''],[f.mureen,BK,BK],
+  [f.francis,NYC,NYC],[f.adele,BK,''],[f.james,NY,''],[f.mureen,BK,BK],
   [f.john,NYC,'Port Washington, New York, USA'],[f.terese,NYC,'Port Washington, New York, USA'],
   [f.maureen,'Queens, New York, USA','Garden City, New York, USA'],[f.cummin,'Oughterard, Galway, Ireland','Garden City, New York, USA'],[f.jack,'Queens, New York, USA','']
  ])Object.assign(people[i],{bp,dp})

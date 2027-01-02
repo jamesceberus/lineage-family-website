@@ -1610,14 +1610,16 @@ function siblingsOfParents(){
   return f[key]=i
  }
  const couple=(a,b)=>{people[a].partner=b;people[b].partner=a;people[a].pairRole=people[b].pairRole='Spouse';return [a,b]}
- const h=couple(member('francis','Francis Xavier Hennessy','12418501150',[2,5],'31 Oct 1907','14 Jun 1957'),member('adele','Adele R. Maroney','12418502175',[],'17 Nov 1905','16 Apr 1946',true,['Adele Hennessy']))
+ member('francis','Francis Xavier Hennessy','12418501150',[2,5],'31 Oct 1907','14 Jun 1957')
+ const h=[member('adele','Adele Maroney','12418502175',[],'17 Nov 1904','',true,['Adele Hennessy','Adele Hennessey','Adele R. Maroney','Adele E. Maroney','Della Elizabeth Maroney','Adele Marony'])]
+ people[f.adele].living=false
  member('james','James Hennessy','fxQueens',h,'Abt 1928','',false,['James Hennessey'])
  member('mureen','Maureen Adele Hennessey','400194781841',h,'25 Feb 1934','7 Feb 2005',true,['Mureen Hennessy','Maureen Hennessy','Maureen Hennessey','Maureen Kennedy','Maureen A. Kennedy','Maureen Adele Kennedy','Maureen Gordon','Maureen Adele Gordon'])
  const o=couple(member('john',"John Joseph O'Grady Jr.",'12418501009',[9,12],'14 Jan 1904','28 Jun 1972'),member('terese',"Terese Dolores O'Rourke",'400124190089',[],'22 Dec 1903','8 Sep 1978',true,["Terese O'Grady"]))
  const c=couple(member('maureen',"Maureen Ellin O'Grady",'12418501007',o,'5 Apr 1932','31 Dec 2021',true,['Maureen Clancy',"Maureen O'Grady Clancy",'Maureen E. Clancy']),member('cummin','Cummin Clancy','results39',[],'9 Nov 1922','15 Feb 2013'))
  const j=couple(member('jack',"John Joseph O'Grady III",'12418501008',o,'21 Mar 1933','2015',false,["Jack O'Grady","John J. O'Grady III"]),member('molly',"Mary O'Grady",'jack39',[],'','',true,["Molly O'Grady"]))
  for(const [i,bp,dp] of [
-  [f.francis,NYC,NYC],[f.adele,NY,'New York County, New York, USA'],[f.james,NY,''],[f.mureen,BK,BK],
+  [f.francis,NYC,NYC],[f.adele,BK,''],[f.james,NY,''],[f.mureen,BK,BK],
   [f.john,NYC,'Port Washington, New York, USA'],[f.terese,NYC,'Port Washington, New York, USA'],
   [f.maureen,'Queens, New York, USA','Garden City, New York, USA'],[f.cummin,'Oughterard, Galway, Ireland','Garden City, New York, USA'],[f.jack,'Queens, New York, USA','']
  ])Object.assign(people[i],{bp,dp})
@@ -2296,7 +2298,7 @@ function francisRecords(){
  add([1,2,5],'14 Jun 1902','John’s middle name on the birth return','A Manhattan return for the birthday in the family tree names John and Nora McCarthy and records their first child. The handwritten name reads John Anthony. Later records in this family use John Francis. The middle name remains an open question.','fxJohn',1)
  add([489,490,491],'1935','A move from Massachusetts','When the census taker visited Ridgewood in 1940, all four members of the Hennessy household gave Winthrop in Suffolk County, Massachusetts, as their home five years earlier.','fxQueens')
  add([489,490,491],'1940','Selling gas and oil in Queens','Francis worked as a salesman in the gas and oil business. The census records one year of college and 52 weeks of work in 1939. Francis and Adele rented their Menahan Street home for $35 a month.','fxQueens')
- add([488,uncle,caroline],'7 Sep 1920','The lawyer who married Caroline','Two men in this family shared the name Francis Xavier Hennessy. The Bronx license for Caroline Berrian identifies her groom as a 33-year-old lawyer, the older Francis. His nephew, John Francis’s brother, was still a boy.','fxLawyer','fxDeath','fxQueens')
+ add([488,uncle,caroline],'7 Sep 1920','The lawyer who married Caroline','Two men in this family shared the name Francis Xavier Hennessy. The Bronx license for Caroline Berrian identifies her groom as a 33-year-old lawyer, the older Francis. His nephew, John Francis’s brother, was still a boy.','fxLawyer','fxDeath','fxBronx')
  add([uncle,2,3,4],'1920','The brothers’ marriage records','John Joseph’s 1901 marriage return and Francis Xavier’s 1920 license both name John Hennessy and Catherine Murphy as the groom’s parents. The family tree identifies the men as brothers.','fxMarriage','fxLawyer','older39',2)
  add([uncle,caroline],'6 Jul 1948','Caroline signed his death certificate','Francis practiced law in New York and served in the First World War. His wife Caroline gave the information for his death certificate. It records his burial at Gate of Heaven Cemetery on July 9. It gives January 24, 1887 as his birth date. His age on the marriage license also points to 1887, while the family tree gives January 27, 1889.','fxDeath','fxLawyer','older39')
  add([junior,uncle,caroline],'1922','Another Francis in the Bronx','The family tree names Francis X. Hennessy Jr. as the son of Francis and Caroline. His battalion roster lists the same Crosby Avenue home as his father’s death certificate.','older39','caroline39','fxRoster','fxDeath')
@@ -2674,8 +2676,6 @@ const kennedy66=(()=>{
  add(m,'1959','A second surname in the records','In October 1959 the Social Security index lists Maureen under Gordon, the groom’s surname on the 1958 license. By June 1965 the index lists her as Maureen Kennedy.','ss66')
  add([m,k],'28 Dec 1960','Two entries for license 10911','The Queens clerk entered Maureen Hennessey in the brides’ index and Eugene T. Kennedy in the grooms’ index. Both entries carry the same number and date. The wedding date is still unknown.','bride66','groom66')
  add(m,'7 Feb 2005','Maureen A. Kennedy','The Social Security index gives February 7 as her date of death, eighteen days before her 71st birthday. The family tree lists Brooklyn as the place of death.','ss66',491)
- add([m,488,489,490],'?','Which Francis was Maureen’s father?','Maureen’s Social Security index names Francis M. Hennessey and Adele R. Maroney. The 1930 and 1940 censuses both point to a Massachusetts-born father. John’s brother Francis Xavier appears to have been born in New York. The tree’s link to him is tentative. A marriage record for Adele naming the groom’s parents could settle this.','ss66','queens30','fxQueens','fxBronx',488,491)
- entries.at(-1).showInStory=true
  return k
 })()
 // Separate the two boys using their households, preserving the Queens profile at 490.
@@ -4710,9 +4710,6 @@ const households205=(()=>{
  add(eugene,'16 Jul 1952','A New York National Guard card','A card for Private Eugene Thomas Kennedy lists Company B, 101st Armored Cavalry, from July 16, 1952 to April 22, 1953. The address matches the Kennedy family’s 1950 census entry. The card gives January 11, 1935, one year earlier than the birth index. The matching address and birthday make this a likely identification.','geneGuard205','gene50_205','geneBirth205')
  add([eugene,491],'5 Jun 1980','Maureen and Eugene in New York City','The Standard-Speaker obituary for Francis M. Hennessey of Lansford, Pennsylvania, names his daughter Maureen as Mrs. Eugene Kennedy of New York City. It also names a son, James R. The couple’s separate public records place Eugene T. and Maureen A. Kennedy in the same Manhattan apartment.','geneNotice205','geneHome205','maureenHome205','geneMarriage205')
  add(eugene,'16 Jan 2008','A Brooklyn connection','Eugene died five days after his 72nd birthday. His last recorded residence was in Brooklyn, in the same postal district listed for Maureen when she died in 2005.','geneDeath205','maureenDeath205')
- const question=entries.find(e=>e.title==='Which Francis was Maureen’s father?')
- question.body='Maureen’s Social Security file names Francis M. Hennessey and Adele R. Maroney. A 1980 obituary for Francis M. Hennessey, born in Winthrop, Massachusetts, names his daughter Maureen Kennedy and her husband Eugene. That evidence casts doubt on the existing link to Francis Xavier Hennessy of New York. The parent link remains provisional.'
- question.refs.push('geneNotice205')
  return {anne,ed,children,eugene,father,mother,sister}
 })()
 
@@ -4803,6 +4800,53 @@ const reedFamily207=(()=>{
  add(paul,'Apr 1982','Breaking a tie against New Hampshire College','Paul broke a 3–3 tie early in the third quarter and scored twice in a 10–3 win. Against Castleton State, he contributed four goals and two assists in a 13–10 victory.','paulBreak207','paulCast207')
  add(paul,'17 Jul 1988','From Sudbury to Laurel Springs','Crawford Reed’s obituary places his son Paul C. in Laurel Springs, New Jersey. The family’s Sudbury history, the brothers’ school and the Norwich hometown report strongly support identifying him as the player in these records.','timFather188','reed12','paulCaptain207')
  return {paul,deb,joyce,father,mother,siblings}
+})()
+
+// The Queens family is a distinct household. Append its members to preserve profile URLs.
+const queens210=(()=>{
+ const adele=489,james=490,maureen=491,gordon=dorothy68.g
+ const rec=(db,id)=>'https://www.ancestry.com/search/collections/'+db+'/records/'+id
+ Object.assign(library,{
+  marBirth210:['NYC Municipal Archives · Brooklyn birth certificate 26399','https://a860-historicalvitalrecords.nyc.gov/view/1581613'],
+  mar05_210:['1905 state census · Dela Moroney, Brooklyn',rec(7364,3735114)],
+  mar15_210:['1915 state census · Adele E. Maroney, Queens',rec(2703,8998887)],
+  mar20_210:['1920 census · Adele E. Marony, Gates Avenue',rec(6061,48620656)],
+  mar25_210:['1925 state census · Queens, page 28, line 38',rec(2704,21120273)],
+  mar30_210:['1930 census · Adele Hennessey, households 273 and 274',rec(6224,44510577)],
+  mar42_210:['National Archives · Francis Martin Hennessey’s registration card',rec(2238,195367250)],
+  marWife210:['WWII draft registration index · Mrs. Adele Hennessey',rec(2238,225367250)],
+  marCity210:['NYC Municipal Archives · Death index, 1946 Manhattan coverage','https://data.cityofnewyork.us/resource/797j-9xvg.json?%24select=month%2C+count%28%2A%29+as+entries&%24where=year%3D%271946%27+and+county%3D%27manhattan%27&%24group=month'],
+  gMan210:['Queens license 5841 · Francis Gordon',rec(61406,5222128)],
+  gBride210:['Queens license 5841 · Maureen Hennessey',rec(61406,905222128)]
+ })
+ function person(id,name,source,female,alias,b='',bp='',d=''){
+  const i=people.length
+  people.push({i,id,name,first:name.split(' ')[0],source,female,alias:alias.join(' '),b,bp,d,dp:'',living:false,extended:true,branch:'Hennessy',kin:'Queens, New York',parents:[],children:[],pairRole:'Spouse'})
+  library[i]=library[source];otherNames20[i]=alias
+  return i
+ }
+ const martin=person('francis-martin-hennessey','Francis Martin Hennessey','mar42_210',false,['Francis M. Hennessey','Francis Martin Hennessy'],'20 May 1904','Winthrop, Massachusetts','1980')
+ const matthew=person('matthew-francis-maroney','Matthew Francis Maroney','marBirth210',false,['Matthew F. Maroney','Matthew Marony','Matthew Moroney'],'','New Jersey')
+ const della=person('della-maria-fallon','Della Maria Fallon','marBirth210',true,['Della Maroney','Della Maria Maroney','Adele Marrony'],'','Ireland')
+ Object.assign(people[matthew],{partner:della,children:[adele]})
+ Object.assign(people[della],{partner:matthew,children:[adele]})
+ Object.assign(people[adele],{parents:[matthew,della],partner:martin,pairRole:'Spouse',source:'marBirth210',kin:'Queens, New York'})
+ Object.assign(people[martin],{partner:adele,children:[james,maureen]})
+ for(const i of [james,maureen])people[i].parents=[martin,adele]
+ for(const e of entries){
+  if(e.ids.includes(adele)&&['fxQueens','queens30'].includes(e.refs[0]))e.ids.push(martin)
+  if(e.refs[0]==='geneNotice205')e.ids.push(martin,james)
+  if(e.refs[0]==='gBride68')e.refs.push('gMan210','gBride210')
+ }
+ add([adele,matthew,della],'17 Nov 1904','Della Elizabeth on Linden Street','A Brooklyn doctor recorded Della Elizabeth Maroney as the daughter of Matthew Francis Maroney, a gas fitter, and Della Maria Fallon of Ireland. The original reads November 17, 1904. The baby was already in the household by June 1905, before the November 1905 birth date in the family tree.','marBirth210','mar05_210',adele)
+ add([adele,matthew,della],'1920','From Della to Adele','Adele E. appears with Matthew and Della in Queens in 1915 and again on Gates Avenue in 1920. Her father was born in New Jersey and her mother in Ireland. The initial R. in her daughter Maureen’s later Social Security record remains unexplained.','mar20_210','mar15_210','ss66')
+ add([adele,matthew,della],'1925','A bookkeeper at twenty','On line 38 of the state census, Adele appears between her brothers John and Matthew. The household at 1911 Ralph Street also included Florence, Eleanor, Thomas and two Donnelly cousins.','mar25_210')
+ add([adele,matthew,della,martin,james],'1930','Two families under one roof','The enumerator listed Matthew and Della Maroney as household 273. Directly below, at the same number, Francis and Adele Hennessey lived with their son James and a lodger. The shared address and the birthplaces of Adele’s parents link the two families.','mar30_210','mar25_210','mar20_210')
+ add([martin,adele,james,maureen],'16 Feb 1942','Francis names his wife on his draft card','Francis Martin Hennessey of Ridgewood gave Winthrop, Massachusetts, as his birthplace and Gulf Oil as his employer. He named Mrs. Adele Hennessey as his wife. Maureen’s Social Security record and her father’s obituary connect this couple to Maureen and James. The card records registration only.','mar42_210','marWife210','fxQueens','ss66','geneNotice205')
+ add(adele,'1946','An unconfirmed death date','The family tree gives April 16, 1946, in Manhattan. Thousands of entries in the city’s Manhattan death index for that year lack a month. A certificate or funeral notice is still needed to confirm the date.',adele,'marCity210')
+ add(gordon,'Oct 1959','Maureen uses the Gordon surname','Maureen’s Social Security record lists her as Maureen Ade Gordon in October 1959, after the Queens license issued the previous summer.','ss66','gBride210','gMan210')
+ add([gordon,maureen],'Sep 1960','Francis Gordon in Maureen’s record','The name Francis Gordon appears in the September 1960 notes on Maureen’s Social Security entry. The index gives no explanation. In December, a second Queens license paired Maureen with Eugene T. Kennedy. These records leave the outcome of the first license open.','ss66','gBride68','gGroom68','bride66','groom66')
+ return {martin,adele,james,maureen,matthew,della,gordon}
 })()
 
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
@@ -5345,7 +5389,7 @@ for(const [id,file,title,when,caption,source,kind] of [
 // Document images accompany the subjects without counting as portraits or face tags.
 for(const [id,also,file,title,when,caption,source] of [
  [488,[2,5],'bronx','Frank’s Bronx birth return','September 10, 1907','The likely birth record for Francis. Look for Nora McCarthy in the right column. The clerk indexed the surname as Hennessey.','fxBronx'],
- [488,[489,490,491],'queens','Four names on Menahan Street','Ridgewood · 1940','Lines 58–61 show Maureen’s family. The father’s identification as John’s brother remains uncertain. The lower left panel gives the family’s residence in 1935. Open the source to see the entire page.','fxQueens'],
+ [queens210.martin,[489,490,491],'queens','Four names on Menahan Street','Ridgewood · 1940','Lines 58–61 show Maureen’s family. Francis Martin Hennessey worked in the gas and oil business. The lower left panel gives the family’s residence in 1935. Open the source to see the entire page.','fxQueens'],
  [2,[5,488,1],'signatures','John and Norah sign the register','Manhattan · April 22, 1901','The reverse of their marriage certificate carries the signatures of the couple and both witnesses.','fxMarriage'],
  [531,[],'historian','The battery historians','230th Field Artillery Battalion','The staff credits in On the Way name Francis X. Hennessy as the historian for Able Battery.','fxWar']
 ])album.push({id,also,file:'photos/research/fx-'+file+'.jpg',title,when,caption,source,key:album.length,contextOnly:true})
@@ -6961,6 +7005,22 @@ const reedPhotos207=(()=>{
  return items
 })()
 
+const queensFiles210='photos/research/queens-maroney/'
+const queensRecords210=(()=>{
+ const {adele,martin,matthew,della,james}=queens210
+ const items=[]
+ for(const [id,also,year,source,title,caption] of [
+  [adele,[matthew,della],'1904','marBirth210','Della Elizabeth Maroney’s birth certificate','Brooklyn certificate 26399 names Matthew Francis Maroney and Della Maria Fallon. The handwritten date reads November 17.'],
+  [adele,[matthew,della],'1925','mar25_210','Adele’s work as a bookkeeper','Line 38 lists Adele, age 20, in the Maroney household at 1911 Ralph Street.'],
+  [adele,[matthew,della,martin,james],'1930','mar30_210','The Maroneys and Hennesseys','Households 273 and 274 appear at the same address. James is listed beneath his mother, Adele.'],
+  [martin,[adele],'1942','mar42_210','Francis Martin Hennessey’s draft card','Line 7 identifies Mrs. Adele Hennessey as his wife. Francis signed at the bottom. Telephone numbers are obscured.']
+ ]){
+  const item={id,also,source,title,caption,when:year,key:album.length,contextOnly:true,file:queensFiles210+year+'.jpg',pdf:queensFiles210+'Adele-Maroney.pdf'}
+  album.push(item);items.push(item)
+ }
+ return items
+})()
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -7759,7 +7819,8 @@ const earth36="M21129,10740 21092,10729 21019,10729 20966,10715 20936,10719 2090
 // horizontally, but always derive descent from the recorded parent IDs.
 function panoramaLayout(){
  const W=160,H=128,pitch=227,step=W+24,gap=40
- const level=new Map([[45,5]]),queue=[45]
+ // Seed the independent Queens family without implying a kinship to the Bronx family.
+ const level=new Map([[45,5],[queens210.adele,2]]),queue=[...level.keys()]
  for(const i of queue)for(const [j,r] of connections[i]){
   if(level.has(j))continue
   level.set(j,level.get(i)+({Child:1,Parent:-1,Grandchild:2,Grandparent:-2}[r]||0));queue.push(j)
@@ -7785,7 +7846,7 @@ function panoramaLayout(){
  [575,3,6,10,13,18,21,25,28,605,607,609,611],
  [457,56,58,60,62,529,2,9,17,24,628,601,629,630,631,632,633,634,635,636,637,603,uber62.juan],
  [459,461,460,452,409,land.lauraE,godfreyLarson188,52,54,516,518,531,bronx67,488,1,492,16,536,538,613,614,615,616,617,618,619,598,620,621,622,623,624,uber62.jay,uber62.phil,uber62.marie,uber62.dom,brownFamily.savino,heaton90.arthur,heaton90.will,uber62.petra,uber62.antonia,uber62.joe,552,296,285,286,288,290,292,294],
- [467,466,465,464,454,455,456,411,412,413,429,415,148,152,157,50,514,524,525,490,491,147,0,494,496,543,532,544,545,546,547,540,541,542,uber62.fran,uber62.mike,626,627,373,heaton90.kenneth,heaton90.michael,heaton90.anthony,uber62.rich,uber62.renee,uber62.teresa,550,441,478,73,81,404,399,408,90,92,97,400,108,407,113,115,118,405,126,128,402,406,134,142,299],
+ [467,466,465,464,454,455,456,411,412,413,429,415,148,152,157,50,514,524,525,147,0,494,496,543,532,544,545,546,547,540,541,542,uber62.fran,uber62.mike,626,627,373,heaton90.kenneth,heaton90.michael,heaton90.anthony,uber62.rich,uber62.renee,uber62.teresa,550,441,478,73,81,404,399,408,90,92,97,400,108,407,113,115,118,405,126,128,402,406,134,142,299],
  [471,468,469,417,418,420,432,433,434,435,436,424,425,427,150,343,154,155,156,349,350,351,520,522,64,66,30,33,31,32,534,34,535,edmundBurke170,35,498,499,500,501,502,503,504,505,506,375,376,377,heaton90.tony,heaton90.ken,378,379,554,555,440,443,445,446,447,448,444,480,481,482]
  ]
  const children=g=>g.ids.flatMap(i=>linksOf(i,'Child'))
@@ -7891,7 +7952,6 @@ function panoramaLayout(){
 // Lay out only the people one step from the selected person, plus siblings.
 // Real parent links determine the forks. Dashed lines never imply parentage.
 function recordRole66(id,i,role){
- if((id===488&&[489,490,491].includes(i))||(i===488&&[489,490,491].includes(id)))return 'Possible '+role.toLowerCase()
  return role
 }
 function closeFamilyLayout(id){
@@ -7973,6 +8033,10 @@ const atlasRoute=(()=>{
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
   const primary=e.refs[0]
+  if(/^mar.*210$/.test(primary)){
+   const item=queensRecords210.find(a=>a.source===primary)
+   return (item?btn('photo:'+item.key,'Open · '+item.title,'class="alink"')+'<br>':'')+refs(e)
+  }
   if(/^(?:deb|paul).*207$/.test(primary)){
    const items=reedPhotos207.filter(a=>e.refs.includes(a.source)&&e.ids.includes(a.id))
    return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')+'<br>').join('')+refs(e)
@@ -8284,9 +8348,11 @@ const atlasRoute=(()=>{
    content='<p>These notes stay in this browser. Only you can read them here.</p><textarea id="anote" placeholder="Write a family memory…" aria-label="Family memory"></textarea>'+btn('save','Save note','class="asave"')+'<small role="status" id="asaved"></small>'
   }else{
    const bio=[p.bp||p.b?'<p><b>Born</b> '+[p.living?year(p.b):p.b,p.bp].filter(Boolean).join(' · ')+'</p>':'',p.dp||p.d?'<p><b>Died</b> '+[p.d,p.dp].filter(Boolean).join(' · ')+'</p>':''].join('')
-   content=(i!==center?btn('path',icon('cousins')+' Connection to '+people[center].first+' <b>›</b>','class="apath"'):'')+
-    (i!==center?'<div id="apathRows" hidden>'+path.map((id,j)=>pill(id,j?connections[path[j-1]].get(id):'Starting person')).join('')+'</div>':'')+
+   content=(i!==center&&path.length?btn('path',icon('cousins')+' Connection to '+people[center].first+' <b>›</b>','class="apath"'):'')+
+    (i!==center&&path.length?'<div id="apathRows" hidden>'+path.map((id,j)=>pill(id,j?connections[path[j-1]].get(id):'Starting person')).join('')+'</div>':'')+
     (i===8?'<div class="tagHead"><h3>Family records</h3>'+btn('tab:Photos','View all records','class="tagOpen"')+'</div>'+tagGrid([records68.birth68,records68.wedding68,records68.home68])+'<div class="tagRelated"><a class="alink" href="'+records68.birth68.pdf+'" target="_blank" rel="noreferrer">Open Dorothy’s records (PDF) ↗</a></div>':'')+
+    ([489,queens210.martin,queens210.matthew,queens210.della].includes(i)?'<div class="tagRelated"><h3>Brooklyn and Queens records</h3>'+tagGrid(queensRecords210.filter(a=>a.id===i||a.also.includes(i)))+direct(queensFiles210+'Adele-Maroney.pdf','Adele and her family (PDF)')+'</div>':'')+
+    ([491,dorothy68.g].includes(i)?'<div class="tagRelated">'+direct(queensFiles210+'Francis-Gordon.pdf','Francis J. Gordon and Maureen · Queens records (PDF)')+'</div>':'')+
     ([491,dorothy68.g].includes(i)?'<div class="tagRelated">'+btn('photo:'+records68.gordon68.key,'1958 license · Francis J. Gordon','class="alink"')+'</div>':'')+
     (relatedPhotos(i).includes(twoJames67)?'<div class="tagRelated">'+btn('photo:'+twoJames67.key,'Compare the two James households','class="alink"')+'</div>':'')+
     ([491,kennedy66].includes(i)?'<div class="tagRelated">'+btn('photo:'+license66.key,'1960 license · Eugene T. Kennedy','class="alink"')+'</div>':'')+
@@ -8633,8 +8699,8 @@ const atlasRoute=(()=>{
  function bigTree(id){
   const el=$("#aboard")
   const ink=i=>({"O'Grady":2,Landucci:1,Ryan:2,McGuire:2,'Brown & Fox':3,Burke:4,Murray:5,Ford:5,Sheridan:5,McDonnell:1})[people[i].branch]||0
-  const names=['Hennessy','McDonnell','Ryan','McGuire','Murray','Sullivan','Landucci','Dubost','Brown','Fox','Burke','Mahoney','Ford','Pearce','Hull','Murnane','Sheridan','McMahon','Gignoux','Larson',"O'Grady",'Clancy','Francis Hennessy']
-  const jumps=[0,16,50,51,24,74,47,454,49,377,48,burke.maggie,323,195,241,129,336,431,182,149,492,494,488]
+  const names=['Hennessy','McDonnell','Ryan','McGuire','Murray','Sullivan','Landucci','Dubost','Brown','Fox','Burke','Mahoney','Ford','Pearce','Hull','Murnane','Sheridan','McMahon','Gignoux','Larson',"O'Grady",'Clancy','Francis Xavier Hennessy','Maroney & Hennessey (Queens)']
+  const jumps=[0,16,50,51,24,74,47,454,49,377,48,burke.maggie,323,195,241,129,336,431,182,149,492,494,488,489]
   const jumpList=names.map((title,i)=>[title,jumps[i]]).sort((a,b)=>a[0].localeCompare(b[0]))
   $('#bcommand').innerHTML=menu('branches',btn('pick','Find anyone…')+jumpList.map(([t,i])=>btn('jump:'+i,t)).join(''))+btn('menu:branches',icon('tree')+' Branches ⌄')
   if(familyMode)return drawFamily(id)

@@ -8,6 +8,10 @@ const atlasRoute=(()=>{
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
   const primary=e.refs[0]
+  if(/^mar.*210$/.test(primary)){
+   const item=queensRecords210.find(a=>a.source===primary)
+   return (item?btn('photo:'+item.key,'Open · '+item.title,'class="alink"')+'<br>':'')+refs(e)
+  }
   if(/^(?:deb|paul).*207$/.test(primary)){
    const items=reedPhotos207.filter(a=>e.refs.includes(a.source)&&e.ids.includes(a.id))
    return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')+'<br>').join('')+refs(e)
@@ -319,9 +323,11 @@ const atlasRoute=(()=>{
    content='<p>These notes stay in this browser. Only you can read them here.</p><textarea id="anote" placeholder="Write a family memory…" aria-label="Family memory"></textarea>'+btn('save','Save note','class="asave"')+'<small role="status" id="asaved"></small>'
   }else{
    const bio=[p.bp||p.b?'<p><b>Born</b> '+[p.living?year(p.b):p.b,p.bp].filter(Boolean).join(' · ')+'</p>':'',p.dp||p.d?'<p><b>Died</b> '+[p.d,p.dp].filter(Boolean).join(' · ')+'</p>':''].join('')
-   content=(i!==center?btn('path',icon('cousins')+' Connection to '+people[center].first+' <b>›</b>','class="apath"'):'')+
-    (i!==center?'<div id="apathRows" hidden>'+path.map((id,j)=>pill(id,j?connections[path[j-1]].get(id):'Starting person')).join('')+'</div>':'')+
+   content=(i!==center&&path.length?btn('path',icon('cousins')+' Connection to '+people[center].first+' <b>›</b>','class="apath"'):'')+
+    (i!==center&&path.length?'<div id="apathRows" hidden>'+path.map((id,j)=>pill(id,j?connections[path[j-1]].get(id):'Starting person')).join('')+'</div>':'')+
     (i===8?'<div class="tagHead"><h3>Family records</h3>'+btn('tab:Photos','View all records','class="tagOpen"')+'</div>'+tagGrid([records68.birth68,records68.wedding68,records68.home68])+'<div class="tagRelated"><a class="alink" href="'+records68.birth68.pdf+'" target="_blank" rel="noreferrer">Open Dorothy’s records (PDF) ↗</a></div>':'')+
+    ([489,queens210.martin,queens210.matthew,queens210.della].includes(i)?'<div class="tagRelated"><h3>Brooklyn and Queens records</h3>'+tagGrid(queensRecords210.filter(a=>a.id===i||a.also.includes(i)))+direct(queensFiles210+'Adele-Maroney.pdf','Adele and her family (PDF)')+'</div>':'')+
+    ([491,dorothy68.g].includes(i)?'<div class="tagRelated">'+direct(queensFiles210+'Francis-Gordon.pdf','Francis J. Gordon and Maureen · Queens records (PDF)')+'</div>':'')+
     ([491,dorothy68.g].includes(i)?'<div class="tagRelated">'+btn('photo:'+records68.gordon68.key,'1958 license · Francis J. Gordon','class="alink"')+'</div>':'')+
     (relatedPhotos(i).includes(twoJames67)?'<div class="tagRelated">'+btn('photo:'+twoJames67.key,'Compare the two James households','class="alink"')+'</div>':'')+
     ([491,kennedy66].includes(i)?'<div class="tagRelated">'+btn('photo:'+license66.key,'1960 license · Eugene T. Kennedy','class="alink"')+'</div>':'')+
@@ -668,8 +674,8 @@ const atlasRoute=(()=>{
  function bigTree(id){
   const el=$("#aboard")
   const ink=i=>({"O'Grady":2,Landucci:1,Ryan:2,McGuire:2,'Brown & Fox':3,Burke:4,Murray:5,Ford:5,Sheridan:5,McDonnell:1})[people[i].branch]||0
-  const names=['Hennessy','McDonnell','Ryan','McGuire','Murray','Sullivan','Landucci','Dubost','Brown','Fox','Burke','Mahoney','Ford','Pearce','Hull','Murnane','Sheridan','McMahon','Gignoux','Larson',"O'Grady",'Clancy','Francis Hennessy']
-  const jumps=[0,16,50,51,24,74,47,454,49,377,48,burke.maggie,323,195,241,129,336,431,182,149,492,494,488]
+  const names=['Hennessy','McDonnell','Ryan','McGuire','Murray','Sullivan','Landucci','Dubost','Brown','Fox','Burke','Mahoney','Ford','Pearce','Hull','Murnane','Sheridan','McMahon','Gignoux','Larson',"O'Grady",'Clancy','Francis Xavier Hennessy','Maroney & Hennessey (Queens)']
+  const jumps=[0,16,50,51,24,74,47,454,49,377,48,burke.maggie,323,195,241,129,336,431,182,149,492,494,488,489]
   const jumpList=names.map((title,i)=>[title,jumps[i]]).sort((a,b)=>a[0].localeCompare(b[0]))
   $('#bcommand').innerHTML=menu('branches',btn('pick','Find anyone…')+jumpList.map(([t,i])=>btn('jump:'+i,t)).join(''))+btn('menu:branches',icon('tree')+' Branches ⌄')
   if(familyMode)return drawFamily(id)

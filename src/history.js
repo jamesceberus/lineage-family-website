@@ -616,7 +616,7 @@ function francisRecords(){
  add([1,2,5],'14 Jun 1902','John’s middle name on the birth return','A Manhattan return for the birthday in the family tree names John and Nora McCarthy and records their first child. The handwritten name reads John Anthony. Later records in this family use John Francis. The middle name remains an open question.','fxJohn',1)
  add([489,490,491],'1935','A move from Massachusetts','When the census taker visited Ridgewood in 1940, all four members of the Hennessy household gave Winthrop in Suffolk County, Massachusetts, as their home five years earlier.','fxQueens')
  add([489,490,491],'1940','Selling gas and oil in Queens','Francis worked as a salesman in the gas and oil business. The census records one year of college and 52 weeks of work in 1939. Francis and Adele rented their Menahan Street home for $35 a month.','fxQueens')
- add([488,uncle,caroline],'7 Sep 1920','The lawyer who married Caroline','Two men in this family shared the name Francis Xavier Hennessy. The Bronx license for Caroline Berrian identifies her groom as a 33-year-old lawyer, the older Francis. His nephew, John Francis’s brother, was still a boy.','fxLawyer','fxDeath','fxQueens')
+ add([488,uncle,caroline],'7 Sep 1920','The lawyer who married Caroline','Two men in this family shared the name Francis Xavier Hennessy. The Bronx license for Caroline Berrian identifies her groom as a 33-year-old lawyer, the older Francis. His nephew, John Francis’s brother, was still a boy.','fxLawyer','fxDeath','fxBronx')
  add([uncle,2,3,4],'1920','The brothers’ marriage records','John Joseph’s 1901 marriage return and Francis Xavier’s 1920 license both name John Hennessy and Catherine Murphy as the groom’s parents. The family tree identifies the men as brothers.','fxMarriage','fxLawyer','older39',2)
  add([uncle,caroline],'6 Jul 1948','Caroline signed his death certificate','Francis practiced law in New York and served in the First World War. His wife Caroline gave the information for his death certificate. It records his burial at Gate of Heaven Cemetery on July 9. It gives January 24, 1887 as his birth date. His age on the marriage license also points to 1887, while the family tree gives January 27, 1889.','fxDeath','fxLawyer','older39')
  add([junior,uncle,caroline],'1922','Another Francis in the Bronx','The family tree names Francis X. Hennessy Jr. as the son of Francis and Caroline. His battalion roster lists the same Crosby Avenue home as his father’s death certificate.','older39','caroline39','fxRoster','fxDeath')
@@ -994,8 +994,6 @@ const kennedy66=(()=>{
  add(m,'1959','A second surname in the records','In October 1959 the Social Security index lists Maureen under Gordon, the groom’s surname on the 1958 license. By June 1965 the index lists her as Maureen Kennedy.','ss66')
  add([m,k],'28 Dec 1960','Two entries for license 10911','The Queens clerk entered Maureen Hennessey in the brides’ index and Eugene T. Kennedy in the grooms’ index. Both entries carry the same number and date. The wedding date is still unknown.','bride66','groom66')
  add(m,'7 Feb 2005','Maureen A. Kennedy','The Social Security index gives February 7 as her date of death, eighteen days before her 71st birthday. The family tree lists Brooklyn as the place of death.','ss66',491)
- add([m,488,489,490],'?','Which Francis was Maureen’s father?','Maureen’s Social Security index names Francis M. Hennessey and Adele R. Maroney. The 1930 and 1940 censuses both point to a Massachusetts-born father. John’s brother Francis Xavier appears to have been born in New York. The tree’s link to him is tentative. A marriage record for Adele naming the groom’s parents could settle this.','ss66','queens30','fxQueens','fxBronx',488,491)
- entries.at(-1).showInStory=true
  return k
 })()
 // Separate the two boys using their households, preserving the Queens profile at 490.
@@ -3030,9 +3028,6 @@ const households205=(()=>{
  add(eugene,'16 Jul 1952','A New York National Guard card','A card for Private Eugene Thomas Kennedy lists Company B, 101st Armored Cavalry, from July 16, 1952 to April 22, 1953. The address matches the Kennedy family’s 1950 census entry. The card gives January 11, 1935, one year earlier than the birth index. The matching address and birthday make this a likely identification.','geneGuard205','gene50_205','geneBirth205')
  add([eugene,491],'5 Jun 1980','Maureen and Eugene in New York City','The Standard-Speaker obituary for Francis M. Hennessey of Lansford, Pennsylvania, names his daughter Maureen as Mrs. Eugene Kennedy of New York City. It also names a son, James R. The couple’s separate public records place Eugene T. and Maureen A. Kennedy in the same Manhattan apartment.','geneNotice205','geneHome205','maureenHome205','geneMarriage205')
  add(eugene,'16 Jan 2008','A Brooklyn connection','Eugene died five days after his 72nd birthday. His last recorded residence was in Brooklyn, in the same postal district listed for Maureen when she died in 2005.','geneDeath205','maureenDeath205')
- const question=entries.find(e=>e.title==='Which Francis was Maureen’s father?')
- question.body='Maureen’s Social Security file names Francis M. Hennessey and Adele R. Maroney. A 1980 obituary for Francis M. Hennessey, born in Winthrop, Massachusetts, names his daughter Maureen Kennedy and her husband Eugene. That evidence casts doubt on the existing link to Francis Xavier Hennessy of New York. The parent link remains provisional.'
- question.refs.push('geneNotice205')
  return {anne,ed,children,eugene,father,mother,sister}
 })()
 
@@ -3123,6 +3118,53 @@ const reedFamily207=(()=>{
  add(paul,'Apr 1982','Breaking a tie against New Hampshire College','Paul broke a 3–3 tie early in the third quarter and scored twice in a 10–3 win. Against Castleton State, he contributed four goals and two assists in a 13–10 victory.','paulBreak207','paulCast207')
  add(paul,'17 Jul 1988','From Sudbury to Laurel Springs','Crawford Reed’s obituary places his son Paul C. in Laurel Springs, New Jersey. The family’s Sudbury history, the brothers’ school and the Norwich hometown report strongly support identifying him as the player in these records.','timFather188','reed12','paulCaptain207')
  return {paul,deb,joyce,father,mother,siblings}
+})()
+
+// The Queens family is a distinct household. Append its members to preserve profile URLs.
+const queens210=(()=>{
+ const adele=489,james=490,maureen=491,gordon=dorothy68.g
+ const rec=(db,id)=>'https://www.ancestry.com/search/collections/'+db+'/records/'+id
+ Object.assign(library,{
+  marBirth210:['NYC Municipal Archives · Brooklyn birth certificate 26399','https://a860-historicalvitalrecords.nyc.gov/view/1581613'],
+  mar05_210:['1905 state census · Dela Moroney, Brooklyn',rec(7364,3735114)],
+  mar15_210:['1915 state census · Adele E. Maroney, Queens',rec(2703,8998887)],
+  mar20_210:['1920 census · Adele E. Marony, Gates Avenue',rec(6061,48620656)],
+  mar25_210:['1925 state census · Queens, page 28, line 38',rec(2704,21120273)],
+  mar30_210:['1930 census · Adele Hennessey, households 273 and 274',rec(6224,44510577)],
+  mar42_210:['National Archives · Francis Martin Hennessey’s registration card',rec(2238,195367250)],
+  marWife210:['WWII draft registration index · Mrs. Adele Hennessey',rec(2238,225367250)],
+  marCity210:['NYC Municipal Archives · Death index, 1946 Manhattan coverage','https://data.cityofnewyork.us/resource/797j-9xvg.json?%24select=month%2C+count%28%2A%29+as+entries&%24where=year%3D%271946%27+and+county%3D%27manhattan%27&%24group=month'],
+  gMan210:['Queens license 5841 · Francis Gordon',rec(61406,5222128)],
+  gBride210:['Queens license 5841 · Maureen Hennessey',rec(61406,905222128)]
+ })
+ function person(id,name,source,female,alias,b='',bp='',d=''){
+  const i=people.length
+  people.push({i,id,name,first:name.split(' ')[0],source,female,alias:alias.join(' '),b,bp,d,dp:'',living:false,extended:true,branch:'Hennessy',kin:'Queens, New York',parents:[],children:[],pairRole:'Spouse'})
+  library[i]=library[source];otherNames20[i]=alias
+  return i
+ }
+ const martin=person('francis-martin-hennessey','Francis Martin Hennessey','mar42_210',false,['Francis M. Hennessey','Francis Martin Hennessy'],'20 May 1904','Winthrop, Massachusetts','1980')
+ const matthew=person('matthew-francis-maroney','Matthew Francis Maroney','marBirth210',false,['Matthew F. Maroney','Matthew Marony','Matthew Moroney'],'','New Jersey')
+ const della=person('della-maria-fallon','Della Maria Fallon','marBirth210',true,['Della Maroney','Della Maria Maroney','Adele Marrony'],'','Ireland')
+ Object.assign(people[matthew],{partner:della,children:[adele]})
+ Object.assign(people[della],{partner:matthew,children:[adele]})
+ Object.assign(people[adele],{parents:[matthew,della],partner:martin,pairRole:'Spouse',source:'marBirth210',kin:'Queens, New York'})
+ Object.assign(people[martin],{partner:adele,children:[james,maureen]})
+ for(const i of [james,maureen])people[i].parents=[martin,adele]
+ for(const e of entries){
+  if(e.ids.includes(adele)&&['fxQueens','queens30'].includes(e.refs[0]))e.ids.push(martin)
+  if(e.refs[0]==='geneNotice205')e.ids.push(martin,james)
+  if(e.refs[0]==='gBride68')e.refs.push('gMan210','gBride210')
+ }
+ add([adele,matthew,della],'17 Nov 1904','Della Elizabeth on Linden Street','A Brooklyn doctor recorded Della Elizabeth Maroney as the daughter of Matthew Francis Maroney, a gas fitter, and Della Maria Fallon of Ireland. The original reads November 17, 1904. The baby was already in the household by June 1905, before the November 1905 birth date in the family tree.','marBirth210','mar05_210',adele)
+ add([adele,matthew,della],'1920','From Della to Adele','Adele E. appears with Matthew and Della in Queens in 1915 and again on Gates Avenue in 1920. Her father was born in New Jersey and her mother in Ireland. The initial R. in her daughter Maureen’s later Social Security record remains unexplained.','mar20_210','mar15_210','ss66')
+ add([adele,matthew,della],'1925','A bookkeeper at twenty','On line 38 of the state census, Adele appears between her brothers John and Matthew. The household at 1911 Ralph Street also included Florence, Eleanor, Thomas and two Donnelly cousins.','mar25_210')
+ add([adele,matthew,della,martin,james],'1930','Two families under one roof','The enumerator listed Matthew and Della Maroney as household 273. Directly below, at the same number, Francis and Adele Hennessey lived with their son James and a lodger. The shared address and the birthplaces of Adele’s parents link the two families.','mar30_210','mar25_210','mar20_210')
+ add([martin,adele,james,maureen],'16 Feb 1942','Francis names his wife on his draft card','Francis Martin Hennessey of Ridgewood gave Winthrop, Massachusetts, as his birthplace and Gulf Oil as his employer. He named Mrs. Adele Hennessey as his wife. Maureen’s Social Security record and her father’s obituary connect this couple to Maureen and James. The card records registration only.','mar42_210','marWife210','fxQueens','ss66','geneNotice205')
+ add(adele,'1946','An unconfirmed death date','The family tree gives April 16, 1946, in Manhattan. Thousands of entries in the city’s Manhattan death index for that year lack a month. A certificate or funeral notice is still needed to confirm the date.',adele,'marCity210')
+ add(gordon,'Oct 1959','Maureen uses the Gordon surname','Maureen’s Social Security record lists her as Maureen Ade Gordon in October 1959, after the Queens license issued the previous summer.','ss66','gBride210','gMan210')
+ add([gordon,maureen],'Sep 1960','Francis Gordon in Maureen’s record','The name Francis Gordon appears in the September 1960 notes on Maureen’s Social Security entry. The index gives no explanation. In December, a second Queens license paired Maureen with Eugene T. Kennedy. These records leave the outcome of the first license open.','ss66','gBride68','gGroom68','bride66','groom66')
+ return {martin,adele,james,maureen,matthew,della,gordon}
 })()
 
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))

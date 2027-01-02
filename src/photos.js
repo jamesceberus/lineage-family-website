@@ -499,7 +499,7 @@ for(const [id,file,title,when,caption,source,kind] of [
 // Document images accompany the subjects without counting as portraits or face tags.
 for(const [id,also,file,title,when,caption,source] of [
  [488,[2,5],'bronx','Frank’s Bronx birth return','September 10, 1907','The likely birth record for Francis. Look for Nora McCarthy in the right column. The clerk indexed the surname as Hennessey.','fxBronx'],
- [488,[489,490,491],'queens','Four names on Menahan Street','Ridgewood · 1940','Lines 58–61 show Maureen’s family. The father’s identification as John’s brother remains uncertain. The lower left panel gives the family’s residence in 1935. Open the source to see the entire page.','fxQueens'],
+ [queens210.martin,[489,490,491],'queens','Four names on Menahan Street','Ridgewood · 1940','Lines 58–61 show Maureen’s family. Francis Martin Hennessey worked in the gas and oil business. The lower left panel gives the family’s residence in 1935. Open the source to see the entire page.','fxQueens'],
  [2,[5,488,1],'signatures','John and Norah sign the register','Manhattan · April 22, 1901','The reverse of their marriage certificate carries the signatures of the couple and both witnesses.','fxMarriage'],
  [531,[],'historian','The battery historians','230th Field Artillery Battalion','The staff credits in On the Way name Francis X. Hennessy as the historian for Able Battery.','fxWar']
 ])album.push({id,also,file:'photos/research/fx-'+file+'.jpg',title,when,caption,source,key:album.length,contextOnly:true})
@@ -2112,6 +2112,22 @@ const reedPhotos207=(()=>{
   ['1982-04-23-Burlington.png','paulBreak','The third-quarter lead','Burlington Free Press · April 23, 1982','Paul scored twice against New Hampshire College.'],
   ['1982-05-02-Burlington.png','paulCast','Six points against Castleton','Burlington Free Press · May 2, 1982','Four goals and two assists in a 13–10 win.']
  ])item(paul,file,source,title,when,caption,kind)
+ return items
+})()
+
+const queensFiles210='photos/research/queens-maroney/'
+const queensRecords210=(()=>{
+ const {adele,martin,matthew,della,james}=queens210
+ const items=[]
+ for(const [id,also,year,source,title,caption] of [
+  [adele,[matthew,della],'1904','marBirth210','Della Elizabeth Maroney’s birth certificate','Brooklyn certificate 26399 names Matthew Francis Maroney and Della Maria Fallon. The handwritten date reads November 17.'],
+  [adele,[matthew,della],'1925','mar25_210','Adele’s work as a bookkeeper','Line 38 lists Adele, age 20, in the Maroney household at 1911 Ralph Street.'],
+  [adele,[matthew,della,martin,james],'1930','mar30_210','The Maroneys and Hennesseys','Households 273 and 274 appear at the same address. James is listed beneath his mother, Adele.'],
+  [martin,[adele],'1942','mar42_210','Francis Martin Hennessey’s draft card','Line 7 identifies Mrs. Adele Hennessey as his wife. Francis signed at the bottom. Telephone numbers are obscured.']
+ ]){
+  const item={id,also,source,title,caption,when:year,key:album.length,contextOnly:true,file:queensFiles210+year+'.jpg',pdf:queensFiles210+'Adele-Maroney.pdf'}
+  album.push(item);items.push(item)
+ }
  return items
 })()
 
