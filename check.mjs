@@ -102,6 +102,13 @@ if(!nedPhotos191.every(a=>relatedPhotos(535).includes(a)&&!photoPeople(a).includ
  ![nedPhotos191[0],nedPhotos191[2]].every(a=>photoPeople(a).join()===String(edmundBurke170))||
  photoPeople(nedPhotos191[1]).length||!factsFor(edmundBurke170).some(e=>e.refs.includes('nedTeam191'))||
  !['Brian and Michelle','Beaufort','memorial gift'].every(s=>issues.some(e=>e.ids.includes(535)&&e.title.includes(s)&&e.showInStory&&e.refs.every(k=>library[k]?.[1]))))throw Error('Shelley Gallagher leads or Ned Burke photographs')
+const shelley193=people[535], brian193=people[brianGallagher193], brooks193=people[brooksGallagher193]
+if(brian193.name!=='Brian Gallagher'||brooks193.name!=='Brooks Gallagher'||
+ shelley193.partner!==brian193.i||brian193.partner!==shelley193.i||
+ brooks193.parents.length!==2||![shelley193,brian193].every(p=>p.pairRole==='Spouse'&&p.children.includes(brooks193.i)&&brooks193.parents.includes(p.i))||
+ ![shelley193,brian193,brooks193].every(p=>factsFor(p.i).some(e=>e.type==='Family tree'&&e.refs.includes(brian193.i)))||
+ ![brian193,brooks193].every(p=>people.filter(q=>q.name===p.name).length===1&&factsFor(p.i).every(e=>e.refs.every(k=>library[k]?.[1])))||
+ !['brooksTeam189','shelleyCleanup189'].every(k=>factsFor(brooks193.i).some(e=>e.refs.includes(k))))throw Error('Gallagher family links or sources')
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})

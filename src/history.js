@@ -2769,12 +2769,31 @@ Object.assign(library,{
 add(edmundBurke170,'1978','Ned in the front row','The Dennis-Yarmouth gymnastics team caption lists Ned Burke third in the front row, seated at the far right. His senior entry on page 176 gives Ned and Ed as nicknames and lists four years of gymnastics.','nedTeam191','nedIndex191','dyBurke170')
 add(535,'2018–2020','Michelle Burke Gallagher in Milton','The Index to Public Records lists Michelle Burke Gallagher in Milton during these years. Her father’s 1993 obituary also places her in Milton under her married name.','shelleyIndex191','burkeNotice170')
 for(const [title,body,...sources] of [
- ['Brian and Michelle Gallagher in Milton','Indexed excerpts from Milton’s 2022 and 2023 valuation reports list Brian and Michelle Gallagher together under the Gallagher Family Trust. The original pages were unavailable to check. The entries do not establish whether this Michelle is Shelley or how Brian is related to her.','shelleySources191','shelleyTown191'],
+ ['Brian and Michelle Gallagher in Milton','Indexed excerpts from Milton’s 2022 and 2023 valuation reports list Brian and Michelle Gallagher together under the Gallagher Family Trust. The original pages were unavailable to check. The family confirms that Brian is Shelley’s husband. Whether these entries refer to the couple remains open.','shelleySources191','shelleyTown191'],
  ['Brooks Gallagher and the Beaufort connection','Shelley’s son Brooks played lacrosse in Milton. A public directory links a Brooks Gallagher to both Milton and Beaufort, South Carolina. The name and town fit, but the listing does not confirm that this is Shelley’s son or that Shelley lived in Beaufort.','shelleySources191','shelleyCleanup189','brooksTeam189'],
  ['A memorial gift at Forbes House Museum','The museum’s 2023 donor list names Michelle Gallagher in memory of June N. Robinson. Shelley worked on a museum committee in 2011. The donor list gives no further identifying details.','shelleyMuseum191','milton170']
 ]){
  add(535,'?',title,body,...sources)
  Object.assign(entries.at(-1),{showInStory:true,expanded:true})
+}
+
+// Append family members so links to existing profiles stay stable.
+const brianGallagher193=people.length, brooksGallagher193=brianGallagher193+1
+{
+ const shelley=535, brian=brianGallagher193, brooks=brooksGallagher193
+ const common={female:false,extended:true,branch:'Burke',living:true,b:'',d:'',bp:'',dp:'',alias:''}
+ library.gallagherFamily193=['Family identification · Shelley, Brian and Brooks Gallagher, p. 2',shelleyBook191+'#page=2']
+ people.push(
+  {...common,i:brian,id:'gallagher-brian',first:'Brian',name:'Brian Gallagher',kin:'Shelley’s husband',source:'gallagherFamily193',partner:shelley,pairRole:'Spouse',parents:[],children:[brooks]},
+  {...common,i:brooks,id:'gallagher-brooks',first:'Brooks',name:'Brooks Gallagher',kin:'Shelley and Brian’s son',source:'shelleyCleanup189',parents:[brian,shelley],children:[]}
+ )
+ Object.assign(people[shelley],{partner:brian,pairRole:'Spouse'})
+ people[shelley].children.push(brooks)
+ library[brian]=library.gallagherFamily193
+ library[brooks]=library.shelleyCleanup189
+ add([shelley,brian,brooks],'','The Gallagher family','Michelle “Shelley” Burke married Brian Gallagher. Their son Brooks Gallagher played lacrosse at Milton High School. The family confirmed both relationships.',brian)
+ add(brooks,'31 Mar 2011','Playing attack for Milton High','Milton Patch named Brooks Gallagher and Casey Stewart as the two juniors leading the Wildcats’ attack in its spring lacrosse preview.','brooksTeam189')
+ add(brooks,'31 Mar 2012','A team cleanup in Milton','Brooks was a varsity lacrosse player when his mother Shelley helped organize the team’s spring fundraiser. More than 50 players worked at over 30 properties.','shelleyCleanup189')
 }
 
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
