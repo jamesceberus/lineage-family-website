@@ -4469,6 +4469,7 @@ const brianGallagher193=people.length, brooksGallagher193=brianGallagher193+1
  library[brooks]=library.shelleyCleanup189
  add([shelley,brian,brooks],'','The Gallagher family','Michelle “Shelley” Burke married Brian Gallagher. Their son Brooks Gallagher played lacrosse at Milton High School. The family confirmed both relationships.',brian)
  add(brooks,'31 Mar 2011','Playing attack for Milton High','Milton Patch named Brooks Gallagher and Casey Stewart as the two juniors leading the Wildcats’ attack in its spring lacrosse preview.','brooksTeam189')
+ library.gallagherRegis195=['Men’s Collegiate Lacrosse Association · Brooks Gallagher, Regis Rangers, 2016','https://mcla.us/players/brooks-gallagher-7faae7']
  add(brooks,'31 Mar 2012','A team cleanup in Milton','Brooks was a varsity lacrosse player when his mother Shelley helped organize the team’s spring fundraiser. More than 50 players worked at over 30 properties.','shelleyCleanup189')
 }
 
@@ -6569,6 +6570,15 @@ const brooksRecords194=profileRecords184(39,brooksDir194,brooksBook194,[
  ['twins.png','brooksResults194','The twins at New Englands','2016','The official results list Brooks and Andrew in fifth place in their respective weight classes.',3],
  ['national.png','brooksNational194','National Preps at 132 pounds','2017','Brooks appears opposite Seth Wagner in the opening round. The bracket prints Brunswick’s state as NJ in error.',3]
 ])
+
+const gallagherPortrait195={
+ id:brooksGallagher193,key:album.length,also:[],source:'gallagherRegis195',
+ title:'Brooks Gallagher in his Regis uniform',when:'Regis Rangers · No. 11',
+ caption:'Brooks played attack for Regis University in Denver. His senior roster lists Milton, Massachusetts, as his hometown and Milton High as his school.',
+ file:'photos/research/brooks-gallagher/regis.jpg'
+}
+album.push(gallagherPortrait195)
+portrait20(brooksGallagher193,gallagherPortrait195,146,58,116,300,225)
 
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.

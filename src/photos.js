@@ -1953,6 +1953,15 @@ const brooksRecords194=profileRecords184(39,brooksDir194,brooksBook194,[
  ['national.png','brooksNational194','National Preps at 132 pounds','2017','Brooks appears opposite Seth Wagner in the opening round. The bracket prints Brunswick’s state as NJ in error.',3]
 ])
 
+const gallagherPortrait195={
+ id:brooksGallagher193,key:album.length,also:[],source:'gallagherRegis195',
+ title:'Brooks Gallagher in his Regis uniform',when:'Regis Rangers · No. 11',
+ caption:'Brooks played attack for Regis University in Denver. His senior roster lists Milton, Massachusetts, as his hometown and Milton High as his school.',
+ file:'photos/research/brooks-gallagher/regis.jpg'
+}
+album.push(gallagherPortrait195)
+portrait20(brooksGallagher193,gallagherPortrait195,146,58,116,300,225)
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

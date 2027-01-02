@@ -2789,6 +2789,7 @@ const brianGallagher193=people.length, brooksGallagher193=brianGallagher193+1
  library[brooks]=library.shelleyCleanup189
  add([shelley,brian,brooks],'','The Gallagher family','Michelle “Shelley” Burke married Brian Gallagher. Their son Brooks Gallagher played lacrosse at Milton High School. The family confirmed both relationships.',brian)
  add(brooks,'31 Mar 2011','Playing attack for Milton High','Milton Patch named Brooks Gallagher and Casey Stewart as the two juniors leading the Wildcats’ attack in its spring lacrosse preview.','brooksTeam189')
+ library.gallagherRegis195=['Men’s Collegiate Lacrosse Association · Brooks Gallagher, Regis Rangers, 2016','https://mcla.us/players/brooks-gallagher-7faae7']
  add(brooks,'31 Mar 2012','A team cleanup in Milton','Brooks was a varsity lacrosse player when his mother Shelley helped organize the team’s spring fundraiser. More than 50 players worked at over 30 properties.','shelleyCleanup189')
 }
 
