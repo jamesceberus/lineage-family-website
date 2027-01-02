@@ -4468,6 +4468,8 @@ const brianGallagher193=people.length, brooksGallagher193=brianGallagher193+1
  library[brian]=library.gallagherFamily193
  library[brooks]=library.shelleyCleanup189
  add([shelley,brian,brooks],'','The Gallagher family','Michelle “Shelley” Burke married Brian Gallagher. Their son Brooks Gallagher played lacrosse at Milton High School. The family confirmed both relationships.',brian)
+ library.brianGlobe198=['The Boston Sunday Globe · South, p. 18, October 1, 1995 · Photograph and interview','https://www.newspapers.com/image/441093333/']
+ add(brian,'1 Oct 1995','Inside Classic Shine in Norwell','Tom Landers photographed Brian cleaning a car at Classic Shine, the auto detailing business he owned in Norwell. Brian told Globe correspondent Lora Sharpe that road salt and acid rain made New England hard on a car’s finish. For the tightest corners inside, he used toothbrushes and cotton swabs. A Classic Shine ad on the same page promised to clean a car with a toothbrush.','brianGlobe198')
  add(brooks,'31 Mar 2011','Playing attack for Milton High','Milton Patch named Brooks Gallagher and Casey Stewart as the two juniors leading the Wildcats’ attack in its spring lacrosse preview.','brooksTeam189')
  library.gallagherRegis195=['Men’s Collegiate Lacrosse Association · Brooks Gallagher, Regis Rangers, 2016','https://mcla.us/players/brooks-gallagher-7faae7']
  add(brooks,'31 Mar 2012','A team cleanup in Milton','Brooks was a varsity lacrosse player when his mother Shelley helped organize the team’s spring fundraiser. More than 50 players worked at over 30 properties.','shelleyCleanup189')
@@ -6580,6 +6582,22 @@ const gallagherPortrait195={
 album.push(gallagherPortrait195)
 portrait20(brooksGallagher193,gallagherPortrait195,146,58,116,300,225)
 
+const brianPhoto198={
+ id:brianGallagher193,key:album.length,also:[],source:'brianGlobe198',
+ title:'Brian Gallagher at work',when:'Norwell, Massachusetts · October 1, 1995',
+ caption:'Tom Landers photographed Brian cleaning a car interior for The Boston Sunday Globe. The printed caption names Brian Gallagher as the owner of Classic Shine. The family identifies him as Shelley’s husband.',
+ file:'photos/research/brian-gallagher/brian-globe.jpg'
+}
+album.push(brianPhoto198)
+portrait20(brianGallagher193,brianPhoto198,446,163,302,742,1062)
+const brianAd198={
+ id:brianGallagher193,key:album.length,also:[],source:'brianGlobe198',contextOnly:true,namedInRecord:[],
+ title:'Classic Shine’s toothbrush ad',when:'The Boston Sunday Globe · October 1, 1995',
+ caption:'On the same page as Brian’s interview, Classic Shine offered a ten percent discount on a complete detail. The ad shows the shop’s logo and an illustration of a vintage car.',
+ file:'photos/research/brian-gallagher/shine-ad.jpg'
+}
+album.push(brianAd198)
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -7591,6 +7609,7 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
+  if(e.refs.includes('brianGlobe198'))return btn('photo:'+brianAd198.key,'View the Classic Shine ad','class="alink"')+refs(e)
   if(e.refs.some(k=>/^brooks.*194$/.test(k))){
    const items=brooksRecords194.filter(a=>e.refs.includes(a.source))
    return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)

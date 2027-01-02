@@ -1962,6 +1962,22 @@ const gallagherPortrait195={
 album.push(gallagherPortrait195)
 portrait20(brooksGallagher193,gallagherPortrait195,146,58,116,300,225)
 
+const brianPhoto198={
+ id:brianGallagher193,key:album.length,also:[],source:'brianGlobe198',
+ title:'Brian Gallagher at work',when:'Norwell, Massachusetts · October 1, 1995',
+ caption:'Tom Landers photographed Brian cleaning a car interior for The Boston Sunday Globe. The printed caption names Brian Gallagher as the owner of Classic Shine. The family identifies him as Shelley’s husband.',
+ file:'photos/research/brian-gallagher/brian-globe.jpg'
+}
+album.push(brianPhoto198)
+portrait20(brianGallagher193,brianPhoto198,446,163,302,742,1062)
+const brianAd198={
+ id:brianGallagher193,key:album.length,also:[],source:'brianGlobe198',contextOnly:true,namedInRecord:[],
+ title:'Classic Shine’s toothbrush ad',when:'The Boston Sunday Globe · October 1, 1995',
+ caption:'On the same page as Brian’s interview, Classic Shine offered a ten percent discount on a complete detail. The ad shows the shop’s logo and an illustration of a vintage car.',
+ file:'photos/research/brian-gallagher/shine-ad.jpg'
+}
+album.push(brianAd198)
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

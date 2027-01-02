@@ -2788,6 +2788,8 @@ const brianGallagher193=people.length, brooksGallagher193=brianGallagher193+1
  library[brian]=library.gallagherFamily193
  library[brooks]=library.shelleyCleanup189
  add([shelley,brian,brooks],'','The Gallagher family','Michelle “Shelley” Burke married Brian Gallagher. Their son Brooks Gallagher played lacrosse at Milton High School. The family confirmed both relationships.',brian)
+ library.brianGlobe198=['The Boston Sunday Globe · South, p. 18, October 1, 1995 · Photograph and interview','https://www.newspapers.com/image/441093333/']
+ add(brian,'1 Oct 1995','Inside Classic Shine in Norwell','Tom Landers photographed Brian cleaning a car at Classic Shine, the auto detailing business he owned in Norwell. Brian told Globe correspondent Lora Sharpe that road salt and acid rain made New England hard on a car’s finish. For the tightest corners inside, he used toothbrushes and cotton swabs. A Classic Shine ad on the same page promised to clean a car with a toothbrush.','brianGlobe198')
  add(brooks,'31 Mar 2011','Playing attack for Milton High','Milton Patch named Brooks Gallagher and Casey Stewart as the two juniors leading the Wildcats’ attack in its spring lacrosse preview.','brooksTeam189')
  library.gallagherRegis195=['Men’s Collegiate Lacrosse Association · Brooks Gallagher, Regis Rangers, 2016','https://mcla.us/players/brooks-gallagher-7faae7']
  add(brooks,'31 Mar 2012','A team cleanup in Milton','Brooks was a varsity lacrosse player when his mother Shelley helped organize the team’s spring fundraiser. More than 50 players worked at over 30 properties.','shelleyCleanup189')

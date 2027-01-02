@@ -112,6 +112,11 @@ if(brian193.name!=='Brian Gallagher'||brooks193.name!=='Brooks Gallagher'||
 if(portraits[brooks193.i]?.key!==gallagherPortrait195.key || !portraits[brooks193.i].windowStyle ||
  photoPeople(gallagherPortrait195).join()!==String(brooks193.i) || !taggedPhotos(brooks193.i).includes(gallagherPortrait195) ||
  !library[gallagherPortrait195.source][1].includes('mcla.us/players/brooks-gallagher-'))throw Error('Brooks Gallagher roster portrait')
+if(portraits[brian193.i]?.key!==brianPhoto198.key || !portraits[brian193.i].windowStyle ||
+ photoPeople(brianPhoto198).join()!==String(brian193.i) || !taggedPhotos(brian193.i).includes(brianPhoto198) ||
+ photoPeople(brianAd198).length || !relatedPhotos(brian193.i).includes(brianAd198) ||
+ ![brianPhoto198,brianAd198].every(a=>library[a.source]?.[1].endsWith('/441093333/')&&
+ factsFor(brian193.i).some(e=>e.date==='1 Oct 1995'&&e.refs.includes(a.source))))throw Error('Brian Gallagher Globe photograph or Classic Shine ad')
 if(andrewPhotos192.length!==7||!andrewPhotos192.every((a,i)=>library[a.source]?.[1]?.startsWith('https://')&&
  factsFor(40).some(e=>e.refs.includes(a.source))&&(i<3?photoPeople(a).join()==='40':!photoPeople(a).length&&relatedPhotos(40).includes(a)))||
  !factsFor(40).every(e=>e.refs.every(k=>library[k]?.[1])))throw Error('Andrew Hennessy photographs, documents or sources')
