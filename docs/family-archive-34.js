@@ -5,8 +5,8 @@ AL='Albany, Albany, New York, USA', WK='Wickapogue, Southampton, Suffolk, New Yo
 const people=[
 ['12418500765','John Francis Hennessy Jr.','18 Jul 1928','Far Rockaway, Queens, New York, USA','09 Jan 1989',NYC,1,8],
 ['12418501012','John Francis Hennessy','14 Jun 1902',NYC,'24 Apr 1973','Nassau, New Providence, Bahamas',2,5],
-['12418500999','John Joseph Hennessy','05 Jul 1879',NYC,'09 Jun 1951','',3,4],
-['12418500997','John Joseph Hennessy','1853','Marion, Hudson, New Jersey, USA','11 Mar 1887',NYC],
+['12418500999','John Joseph Hennessy','05 Jul 1878 or 1879','','07 Jun 1951',NYC,3,4],
+['12418500997','John Joseph Hennessy','1853','Marion, Hudson, New Jersey, USA','14 Mar 1887',NYC],
 ['12418500998','Catherine Murphy','1855',WK,'19 Jan 1929',WK],
 ['12418500991','Norah McCarthy','Abt 1876',NYC,'11 Feb 1952','',6,7],
 ['12418500989','John A. McCarthy','20 Aug 1846','Cork, Ireland','27 Apr 1917','Bronx, Bronx, New York, USA'],
@@ -65,7 +65,7 @@ const questions=[
 [1,'Can we confirm the death in Nassau?','Compare the report of a US citizen’s death abroad with an obituary. Match the date, spouse and residence to distinguish the three John Hennessys.'],
 [17,'Was Peter born in Tipperary?','The tree places his birth in Tipperary and both parents in Longford. Look for a baptism naming James McDonnell and Mary Connell before assigning a parish.'],
 [15,'Who sailed with Barbara in 1950?','The two 1940 census links lead to the same household. In 1950, Mary McDonnell, 17, follows Barbara on the Queen Mary passenger list. Was this Margaret Mary? A departure list or family travel photograph could help.'],
-[2,'Where did John Joseph Hennessy die?','The profile gives a date but no place. Look for a death registration or an obituary from June 1951 and compare next of kin with Norah McCarthy.']
+[2,'When was John Joseph Hennessy born?','The Jersey City christening index gives July 5, 1878. Both draft cards give July 5, 1879. The original parish entry may help resolve the difference.']
 ]
 
 // Only the parent on the Hennessy side has a profile in this collection.
@@ -1625,7 +1625,6 @@ function siblingsOfParents(){
  ])Object.assign(people[i],{bp,dp})
  const cc=['Maura','Sean','Sheila','Brian','Brendan'].map((n,k)=>member('c'+k,n+' Clancy','clancy39',c,'','',k===0||k===2))
  const jj=["Glenn O'Grady",'Ellen Fitzgerald','Carol Costello',"Paul O'Grady"].map((n,k)=>member('j'+k,n,'jack39',[f.jack],'','',k===1||k===2,[]))
- add([1,2,5,f.francis],'1910','John and Francis in the Bronx','John Francis Hennessy was about five years older than his brother Francis Xavier. Both sons and their father have references to the same Bronx census sheet in 1910 (4450082_01163) and again in 1920 (4313489-00741). The family tree names Norah McCarthy as their mother. The image references come from the tree. The original pages still need review.',1,f.francis,2,5)
  add([f.adele,f.james,f.mureen],'14 Apr 1940','School days in Ridgewood','In April 1940, six-year-old Maureen and her eleven-year-old brother James lived with Francis and Adele on Menahan Street. The census marks both children as attending school. The family tree uses the spelling Mureen.','fxQueens',f.adele,f.mureen)
  add([f.francis],'?','Can Frank’s birth be confirmed?','A birth return from the Bronx names the right parents and records a second child. A baptism or another record giving Francis Xavier’s full name and birth date could confirm the match.','fxBronx','fxManhattan',f.francis)
  add([8,9,12,f.john],'1910','Dorothy and her younger brother','Dorothy and John Joseph O’Grady Jr. grew up in Manhattan. Their tree profiles link to consecutive entries on the same 1910 census sheet in Ward 12 (4449902_01034). They also share a 1915 state census reference. Dorothy was fourteen and John thirteen when their mother Alice died in 1917.',8,f.john,12)
@@ -1637,7 +1636,6 @@ function siblingsOfParents(){
  add([...j,...jj],'','Jack and Molly’s family','Jack studied at Holy Cross and Harvard Law School. He became a partner at Cadwalader in 1966. His obituary names his wife Mary, known as Molly, and four children, Glenn, Ellen Fitzgerald, Carol Costello and Paul.','jack39')
  add(f.jack,'?','Two dates in July','The family tree gives July 7, 2015. The notice in Newsday gives July 10. Only the year appears here pending a death record.',f.jack,'jack39')
  add([9,10,11],'?','Siblings in the Newburgh records','The family tree lists David, Henry, Kate, William E. and Thomas as siblings of Dorothy’s father John. Kate and John share the 1880 census image reference 4243444-00524. The tree gives 1871 for both David and Henry. Their birth records could help distinguish the two entries.',9,10,11)
- add([2,3,4],'?','Checking the older Hennessy household','The marriage records now support Francis Xavier as John Joseph’s brother. The tree also lists Margaret R., Marion A. and Joanna. The dates of the younger children conflict with the recorded death of their father and need separate verification.',2,3,4,'fxMarriage','fxLawyer','fxDeath')
  const [maura,sean,sheila,brian,brendan]=cc
  const book42='https://dt403wuago4bn.cloudfront.net/wp-content/uploads/2024/03/Meet-the-Clancys-pt-2-compressed.pdf#page='
  Object.assign(library,{
@@ -1790,7 +1788,6 @@ add(1,'1963','An engineering honor','The New York Association of Consulting Engi
 add([8,9,12],'1910','The O’Gradys in Manhattan','Dorothy, seven, and John, six, appear below Alice on East 111th Street. Columns 10 and 11 of her census entry record three children born and two living. This suggests a third child who died before the census, but no name or dates have been confirmed.','alice1910185')
 add([2,5],'22 Apr 1901','John and Norah marry in Manhattan','The marriage return names John Hennessy and Catherine Murphy as the groom’s parents, and John McCarthy and Mary Foley as the bride’s. Turn the record over to see the couple’s own signatures.','fxMarriage',2,5)
 add([2,5,1],'1905','A family in the Bronx','John, Norah and their son John Francis have Bronx residence entries for 1905 and again for 1910. All three profiles list the New York state census for 1905.',2,5,1)
-add(2,'?','A baptism before birth','A baptism at St. Patrick’s in Jersey City is dated July 14, 1878. That precedes the listed Manhattan birth by nearly a year. Check the names of both parents in the parish register before attributing the baptism to this John.',2)
 add(3,'22 Jul 1853','A Jersey City baptism entry','The elder John Joseph Hennessy’s profile places a baptism at St. Peter’s Catholic Church in Jersey City and lists the New Jersey births and christenings index.',3)
 add([3,4],'1880','New York City residence','John Joseph Hennessy and Catherine Murphy both have a New York City residence entry for 1880. The city matches, but the entries alone do not identify a shared address.',3,4)
 add([3,4],'?','Where was the 1878 wedding?','Both profiles list Manhattan and Philadelphia. The Philadelphia entries have source links, but the couple’s names on the original license should be checked before choosing a city.',3,4)
@@ -4849,6 +4846,42 @@ const queens210=(()=>{
  return {martin,adele,james,maureen,matthew,della,gordon}
 })()
 
+// The Bronx police commander and his father shared the same name.
+;(()=>{
+ const rec=(db,id)=>'https://www.ancestry.com/search/collections/'+db+'/records/'+id
+ const paper=id=>'https://www.newspapers.com/image/'+id+'/'
+ Object.assign(library,{
+  jjBirth211:['Jersey City · New Jersey births and christenings, 1878',rec(2539,1221616)],
+  jjHeirs211:['New York County Surrogate’s Court · March 17, 1887, p. 164',rec(8800,5916119)],
+  jjWill211:['John Hennessy’s will · New York County, pp. 166–167','https://www.ancestry.com/imageviewer/collections/8800/images/005528901_00240'],
+  jjCensus211:['1910 census · Washington Avenue, lines 88–98',rec(7884,18452768)],
+  jjFirst211:['National Archives · World War I registration, John Joseph Hennessy',rec(6482,71759560)],
+  jjHome211:['1920 census · Bronx, sheet 8B',rec(6061,31946672)],
+  jjHarlem211:['The New York Age · Nov. 22, 1930, front page',paper(40872396)],
+  jjCommand211:['Brooklyn Daily Eagle · Dec. 27, 1933, p. 2',paper(693823701)],
+  jjSchenley211:['Brooklyn Times Union · Dec. 27, 1933, p. 7',paper(577517843)],
+  jjSecond211:['National Archives · World War II registration, John J. Hennessy',rec(1002,3736134)],
+  jjDefense211:['The Amherst Bee · June 25, 1942, p. 9',paper(1136675304)],
+  jjTimes211:['The Daily Times, Mamaroneck · June 25, 1942, p. 9',paper(725687142)],
+  jjSafety211:['Brooklyn Eagle · June 27, 1942, p. 2',paper(686202366)],
+  jjObit211:['New York Daily News · June 8, 1951, John J. Hennessy',paper(450374703)],
+  jjDeath211:['New York City death index · John J. Hennesey, Manhattan',rec(61461,1545798)],
+  jjSS211:['Social Security applications and claims index · John Hennessy',rec(60901,1267305)]
+ })
+ add([2,3,4],'Jul 1878','Two records for a July birthday','A Jersey City christening index names John Hennessy and Catherine Murphy as the parents of a boy born July 5, 1878 and baptized July 14. John’s marriage return also gives New Jersey as his birthplace. Both draft cards give July 5, 1879, and the later one says New York City. The year and place remain open.','jjBirth211','fxMarriage','jjFirst211','jjSecond211','jjSS211')
+ add([3,4],'15 Jul 1886','An annual allowance for Margaret','In his will, the elder John Hennessy provided $250 a year for his mother, Margaret. He chose his wife, Catharine M. Hennessy, to serve as executrix.','jjWill211')
+ add([3,4,2,529],'17 Mar 1887','Five children in the probate register','The New York County Surrogate’s Court recorded the elder John’s death on March 14, three days before the court proceeding. The register names his widow Catharine, his mother Margaret and five children. John J., Johanna, Margaret, Frank and Marion were all living by March 1887.','jjHeirs211','jjWill211')
+ add(2,'1902','Joining the New York police','John’s obituary dates the start of his police career to 1902. He spent the next 31 years on the force.','jjObit211','jjSchenley211')
+ add([2,4,5,1,488,6],'1910','Two households on Washington Avenue','The census lists Catherine Hennessy and four grown children just above her son John’s family. John was a city patrolman. He lived with Norah, their sons John and Francis and Norah’s father, John McCarthy. The index transcribes Norah’s name as Mira.','jjCensus211')
+ add([2,5],'1918','John signs his first draft card','John gave 2005 Washington Avenue as his home, named his wife and recorded his work for the city police. On the reverse the registrar described his blue eyes and blond hair.','jjFirst211')
+ add([2,4,5,1,488,529],'1920','A sergeant and his younger brother','Catherine headed a household of three generations at 2005 Washington Avenue. Her son John J. had become a police sergeant. The two men named Francis Xavier were his younger brother, a lawyer, and his school-age son.','jjHome211','fxLawyer')
+ add(2,'22 Nov 1930','Behind the counter at P.S. 136','Police distributed a week’s groceries to 800 Harlem families affected by unemployment. The New York Age printed a photograph on its front page and named John third from the left behind the counter, between welfare commissioner Frank J. Taylor and police commissioner Edward P. Mulrooney.','jjHarlem211')
+ add(2,'27 Dec 1933','His last night in command of the Bronx','At midnight, Deputy Chief Inspector Hennessy handed over command of the borough’s uniformed police. John also oversaw the commissioner’s reports to the mayor and revised the department’s rules and procedures. The next morning he was due at Schenley Distillers as an executive assistant.','jjCommand211','jjSchenley211')
+ add([2,1],'1942','John names his son on his second draft card','John listed Schenley Distillers as his employer and his son John F. as the person who would know his address. Like the 1918 card, this records civilian registration. It does not establish military service.','jjSecond211')
+ add(2,'25 Jun 1942','On the roof of the Empire State Building','John volunteered to direct air-raid precautions in the skyscraper that housed Schenley’s offices. Each floor needed wardens, first aid and fire crews, and shelter away from windows. The Amherst Bee pictured him directing a bomb-extinguishing demonstration for officials including former governor Alfred E. Smith. The article identifies him by his police career and his civilian defense work for Schenley.','jjDefense211','jjTimes211','jjSafety211')
+ add([2,5,1,488],'7 Jun 1951','The obituary names Nora and both sons','John died at St. Vincent’s Hospital in Manhattan. The next day’s Daily News named his wife, Nora McCarthy, and his sons John and Francis. The city death index, under Hennesey, and the Social Security index both give June 7.','jjObit211','jjDeath211','jjSS211')
+})()
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
@@ -7021,6 +7054,35 @@ const queensRecords210=(()=>{
  return items
 })()
 
+const johnFolder211='photos/research/john-joseph/'
+const johnPDF211=johnFolder211+'John-Joseph-Hennessy.pdf'
+const johnRecords211=(()=>{
+ const items=[]
+ function item(id,also,file,source,title,when,caption,photo=false){
+  const a={key:album.length,id,also,file:johnFolder211+file,source,title,when,caption,pdf:johnPDF211,
+   ...(photo?{faceBox:[442,96,96,1518,1132]}:{contextOnly:true,namedInRecord:[id,...also]})}
+  album.push(a)
+  items.push(a)
+  return a
+ }
+ const harlem=item(2,[],'Harlem.png','jjHarlem211','John at the food distribution in Harlem','Nov. 22, 1930','The New York Age identifies John J. Hennessy as the third man from the left behind the counter, in a light hat with a dark band. The police distributed groceries at P.S. 136 on 135th Street and St. Nicholas Avenue. Photograph by World Wide Photos.',true)
+ portrait20(2,harlem,490,144,96,1518,1132)
+ item(2,[],'Defense.png','jjDefense211','A rooftop demonstration in Manhattan','June 25, 1942','The Amherst Bee places John at lower right in the Empire State Building photograph. The dark print makes it difficult to distinguish the men on that side. The story below describes his volunteer work as the building’s air-raid director.')
+ item(2,[],'Command.png','jjCommand211','A new commander for the Bronx','Dec. 27, 1933','The Brooklyn Daily Eagle reports the change of command at midnight. The paragraph on John is in the lower half of the column.')
+ item(2,[],'Schenley.png','jjSchenley211','From the police department to Schenley','Dec. 27, 1933','The Times Union reports John’s new appointment. The last paragraph describes his role in revising the police rule book.')
+ item(2,[5,1,488],'Notice.png','jjObit211','John’s obituary in the Daily News','June 8, 1951','The notice identifies the retired deputy chief inspector, his wife and both sons. He died the previous day.')
+ item(2,[5,3,4,6,7],'mar0.jpg','fxMarriage','John and Norah’s marriage certificate','April 22, 1901','Manhattan certificate 8745 names both sets of parents and gives New Jersey as John’s birthplace.')
+ item(2,[5],'mar1.jpg','fxMarriage','The couple and their witnesses sign','April 22, 1901','The reverse of Manhattan marriage certificate 8745 preserves the signatures.')
+ item(2,[4,5,1,488,6],'families.jpg','jjCensus211','The Hennessy households on Washington Avenue','1910','Lines 88–98 of the federal census show Catherine’s family and John’s family in consecutive households.')
+ item(2,[5],'ww1.jpg','jjFirst211','John’s World War I draft card','1918','John gave his wife’s name and his occupation as a police officer. The signature appears at the bottom.')
+ item(2,[],'ww1b.jpg','jjFirst211','The registrar’s description','1918','The reverse of the registration card records John’s eye and hair color.')
+ item(2,[4,5,1,488,529],'1920.jpg','jjHome211','Three generations in the Bronx','1920','The household includes a police sergeant and a lawyer, both sons of Catherine Hennessy.')
+ item(2,[1],'ww2.jpg','jjSecond211','John’s World War II draft card','1942','The card names his son John F. and his employer, Schenley Distillers. The telephone number is covered.')
+ item(3,[4,2,529],'heirs.jpg','jjHeirs211','The elder John’s widow and five children','March 17, 1887','The probate register gives March 14 as the date of death. His mother Margaret also appears among the family members.')
+ item(3,[4],'will.jpg','jjWill211','John Hennessy’s will','July 15, 1886','John made provision for his mother and named his wife executrix. The Surrogate’s Court recorded the will the following March.')
+ return items
+})()
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -7560,7 +7622,7 @@ function avatar(p,small=false){
  return '<span class="avatar '+(p.female?'f ':'')+(small?'mini ':'')+(p.i===16?'james':p.i===23?'anna':'')+'">'+(photo?'<img class="face'+p.i+'" alt="" src="'+photo.file+'">':'<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" '+(p.female?'transform="translate(100 0) scale(-1 1)"':'')+' d="'+(p.female?female:male)+'"/></svg>')+'</span>'
 }
 function year(date){return date?.match(/\d{4}/)?.[0]||'?'}
-function years(p){if((p.source||p.book)&&!p.b)return p.d?'Died '+p.d:'Dates unknown';if(p.living)return p.b?'Born '+p.b:'Year unknown';return (p.b.startsWith('Abt')?'c. ':'')+year(p.b)+' – '+(p.d.startsWith('Abt')?'c. ':'')+year(p.d)}
+function years(p){if(p.b?.match(/\d{4} or \d{4}$/))return p.b.slice(-12)+' – '+year(p.d);if((p.source||p.book)&&!p.b)return p.d?'Died '+p.d:'Dates unknown';if(p.living)return p.b?'Born '+p.b:'Year unknown';return (p.b.startsWith('Abt')?'c. ':'')+year(p.b)+' – '+(p.d.startsWith('Abt')?'c. ':'')+year(p.d)}
 function shortName(p){return ({0:'John F. Hennessy Jr.',16:'James F. McDonnell Sr.',20:'Charlotte A. Casey',24:'Thomas E. Murray Sr.',10:"James H. O’Grady",13:'Michael J. Kinnelly'})[p.i]||p.name}
 let page='full',dragged=false
 function render(view){
@@ -8033,6 +8095,10 @@ const atlasRoute=(()=>{
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
   const primary=e.refs[0]
+  if(/^jj.*211$/.test(primary)||(primary==='fxMarriage'&&e.date==='22 Apr 1901')){
+   const items=johnRecords211.filter(a=>a.source===primary||(primary==='jjCommand211'&&a.source==='jjSchenley211'))
+   return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')+'<br>').join('')+refs(e)
+  }
   if(/^mar.*210$/.test(primary)){
    const item=queensRecords210.find(a=>a.source===primary)
    return (item?btn('photo:'+item.key,'Open · '+item.title,'class="alink"')+'<br>':'')+refs(e)
@@ -8275,6 +8341,13 @@ const atlasRoute=(()=>{
   return ''
  }
  function tagPreview(i,pics){
+  if(i===2){
+   const [harlem,defense]=johnRecords211
+   return '<div class="tagHead"><h3>Harlem · 1930</h3>'+btn('tab:Photos','All photos and records','class="tagOpen"')+'</div>'+
+    btn('photo:'+harlem.key,'<img src="'+harlem.file+'" style="display:block;width:100%;height:auto;border-radius:8px" alt="John J. Hennessy, third from the left behind the counter at P.S. 136 in Harlem">','style="display:block;width:100%;padding:0"')+
+    '<p>John is third from the left behind the counter, wearing a light hat with a dark band. The New York Age printed this photograph on its front page on November 22, 1930.</p>'+
+    '<div class="tagRelated">'+btn('photo:'+defense.key,'View the 1942 Empire State Building photograph','class="alink"')+'<br>'+direct(johnPDF211,'John Joseph Hennessy and his father (PDF)')+'</div>'
+  }
   if(i===edmundBurke170){
    const a=burkeYearbook170
    return '<div class="tagHead"><h3>Edmund · Class of 1978</h3>'+btn('tab:Photos','All records','class="tagOpen"')+'</div>'+
@@ -8351,6 +8424,7 @@ const atlasRoute=(()=>{
    content=(i!==center&&path.length?btn('path',icon('cousins')+' Connection to '+people[center].first+' <b>›</b>','class="apath"'):'')+
     (i!==center&&path.length?'<div id="apathRows" hidden>'+path.map((id,j)=>pill(id,j?connections[path[j-1]].get(id):'Starting person')).join('')+'</div>':'')+
     (i===8?'<div class="tagHead"><h3>Family records</h3>'+btn('tab:Photos','View all records','class="tagOpen"')+'</div>'+tagGrid([records68.birth68,records68.wedding68,records68.home68])+'<div class="tagRelated"><a class="alink" href="'+records68.birth68.pdf+'" target="_blank" rel="noreferrer">Open Dorothy’s records (PDF) ↗</a></div>':'')+
+    (i===3?'<div class="tagRelated"><h3>Will and probate records</h3>'+tagGrid(johnRecords211.filter(a=>a.id===3))+direct(johnPDF211+'#page=8','John and his five children (PDF)')+'</div>':'')+
     ([489,queens210.martin,queens210.matthew,queens210.della].includes(i)?'<div class="tagRelated"><h3>Brooklyn and Queens records</h3>'+tagGrid(queensRecords210.filter(a=>a.id===i||a.also.includes(i)))+direct(queensFiles210+'Adele-Maroney.pdf','Adele and her family (PDF)')+'</div>':'')+
     ([491,dorothy68.g].includes(i)?'<div class="tagRelated">'+direct(queensFiles210+'Francis-Gordon.pdf','Francis J. Gordon and Maureen · Queens records (PDF)')+'</div>':'')+
     ([491,dorothy68.g].includes(i)?'<div class="tagRelated">'+btn('photo:'+records68.gordon68.key,'1958 license · Francis J. Gordon','class="alink"')+'</div>':'')+
@@ -8561,7 +8635,7 @@ const atlasRoute=(()=>{
   previousSelection=selection
   if(b.closest('#adraw')&&focus!==null){
    const full=photosOf(focus)
-   selection=elaineRoadshow176.includes(album[i])?elaineRoadshow176:jrService175.scans.includes(album[i])?jrService175.scans:johnWar174.includes(album[i])?johnWar174:b.closest('.riverstoneTeams')?otters89.filter(a=>a.id===focus&&a.contextOnly):(b.closest('.tagRelated')||album[i].contextOnly)?relatedPhotos(focus).filter(a=>!otters89.includes(a)&&!johnWar174.includes(a)&&!jrService175.scans.includes(a)&&!elaineRoadshow176.includes(a)):$('#adraw [data-a="tagList:family"][aria-pressed="true"]')?familyShots(full):full
+   selection=focus===2&&johnRecords211.includes(album[i])?johnRecords211.filter(a=>a.id===2||a.also.includes(2)):elaineRoadshow176.includes(album[i])?elaineRoadshow176:jrService175.scans.includes(album[i])?jrService175.scans:johnWar174.includes(album[i])?johnWar174:b.closest('.riverstoneTeams')?otters89.filter(a=>a.id===focus&&a.contextOnly):(b.closest('.tagRelated')||album[i].contextOnly)?relatedPhotos(focus).filter(a=>!otters89.includes(a)&&!johnWar174.includes(a)&&!jrService175.scans.includes(a)&&!elaineRoadshow176.includes(a)):$('#adraw [data-a="tagList:family"][aria-pressed="true"]')?familyShots(full):full
    if(!selection.includes(album[i]))selection=[album[i]]
   }
   light(i)

@@ -8,6 +8,10 @@ const atlasRoute=(()=>{
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
   const primary=e.refs[0]
+  if(/^jj.*211$/.test(primary)||(primary==='fxMarriage'&&e.date==='22 Apr 1901')){
+   const items=johnRecords211.filter(a=>a.source===primary||(primary==='jjCommand211'&&a.source==='jjSchenley211'))
+   return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')+'<br>').join('')+refs(e)
+  }
   if(/^mar.*210$/.test(primary)){
    const item=queensRecords210.find(a=>a.source===primary)
    return (item?btn('photo:'+item.key,'Open · '+item.title,'class="alink"')+'<br>':'')+refs(e)
@@ -250,6 +254,13 @@ const atlasRoute=(()=>{
   return ''
  }
  function tagPreview(i,pics){
+  if(i===2){
+   const [harlem,defense]=johnRecords211
+   return '<div class="tagHead"><h3>Harlem · 1930</h3>'+btn('tab:Photos','All photos and records','class="tagOpen"')+'</div>'+
+    btn('photo:'+harlem.key,'<img src="'+harlem.file+'" style="display:block;width:100%;height:auto;border-radius:8px" alt="John J. Hennessy, third from the left behind the counter at P.S. 136 in Harlem">','style="display:block;width:100%;padding:0"')+
+    '<p>John is third from the left behind the counter, wearing a light hat with a dark band. The New York Age printed this photograph on its front page on November 22, 1930.</p>'+
+    '<div class="tagRelated">'+btn('photo:'+defense.key,'View the 1942 Empire State Building photograph','class="alink"')+'<br>'+direct(johnPDF211,'John Joseph Hennessy and his father (PDF)')+'</div>'
+  }
   if(i===edmundBurke170){
    const a=burkeYearbook170
    return '<div class="tagHead"><h3>Edmund · Class of 1978</h3>'+btn('tab:Photos','All records','class="tagOpen"')+'</div>'+
@@ -326,6 +337,7 @@ const atlasRoute=(()=>{
    content=(i!==center&&path.length?btn('path',icon('cousins')+' Connection to '+people[center].first+' <b>›</b>','class="apath"'):'')+
     (i!==center&&path.length?'<div id="apathRows" hidden>'+path.map((id,j)=>pill(id,j?connections[path[j-1]].get(id):'Starting person')).join('')+'</div>':'')+
     (i===8?'<div class="tagHead"><h3>Family records</h3>'+btn('tab:Photos','View all records','class="tagOpen"')+'</div>'+tagGrid([records68.birth68,records68.wedding68,records68.home68])+'<div class="tagRelated"><a class="alink" href="'+records68.birth68.pdf+'" target="_blank" rel="noreferrer">Open Dorothy’s records (PDF) ↗</a></div>':'')+
+    (i===3?'<div class="tagRelated"><h3>Will and probate records</h3>'+tagGrid(johnRecords211.filter(a=>a.id===3))+direct(johnPDF211+'#page=8','John and his five children (PDF)')+'</div>':'')+
     ([489,queens210.martin,queens210.matthew,queens210.della].includes(i)?'<div class="tagRelated"><h3>Brooklyn and Queens records</h3>'+tagGrid(queensRecords210.filter(a=>a.id===i||a.also.includes(i)))+direct(queensFiles210+'Adele-Maroney.pdf','Adele and her family (PDF)')+'</div>':'')+
     ([491,dorothy68.g].includes(i)?'<div class="tagRelated">'+direct(queensFiles210+'Francis-Gordon.pdf','Francis J. Gordon and Maureen · Queens records (PDF)')+'</div>':'')+
     ([491,dorothy68.g].includes(i)?'<div class="tagRelated">'+btn('photo:'+records68.gordon68.key,'1958 license · Francis J. Gordon','class="alink"')+'</div>':'')+
@@ -536,7 +548,7 @@ const atlasRoute=(()=>{
   previousSelection=selection
   if(b.closest('#adraw')&&focus!==null){
    const full=photosOf(focus)
-   selection=elaineRoadshow176.includes(album[i])?elaineRoadshow176:jrService175.scans.includes(album[i])?jrService175.scans:johnWar174.includes(album[i])?johnWar174:b.closest('.riverstoneTeams')?otters89.filter(a=>a.id===focus&&a.contextOnly):(b.closest('.tagRelated')||album[i].contextOnly)?relatedPhotos(focus).filter(a=>!otters89.includes(a)&&!johnWar174.includes(a)&&!jrService175.scans.includes(a)&&!elaineRoadshow176.includes(a)):$('#adraw [data-a="tagList:family"][aria-pressed="true"]')?familyShots(full):full
+   selection=focus===2&&johnRecords211.includes(album[i])?johnRecords211.filter(a=>a.id===2||a.also.includes(2)):elaineRoadshow176.includes(album[i])?elaineRoadshow176:jrService175.scans.includes(album[i])?jrService175.scans:johnWar174.includes(album[i])?johnWar174:b.closest('.riverstoneTeams')?otters89.filter(a=>a.id===focus&&a.contextOnly):(b.closest('.tagRelated')||album[i].contextOnly)?relatedPhotos(focus).filter(a=>!otters89.includes(a)&&!johnWar174.includes(a)&&!jrService175.scans.includes(a)&&!elaineRoadshow176.includes(a)):$('#adraw [data-a="tagList:family"][aria-pressed="true"]')?familyShots(full):full
    if(!selection.includes(album[i]))selection=[album[i]]
   }
   light(i)

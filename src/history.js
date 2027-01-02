@@ -108,7 +108,6 @@ add(1,'1963','An engineering honor','The New York Association of Consulting Engi
 add([8,9,12],'1910','The O’Gradys in Manhattan','Dorothy, seven, and John, six, appear below Alice on East 111th Street. Columns 10 and 11 of her census entry record three children born and two living. This suggests a third child who died before the census, but no name or dates have been confirmed.','alice1910185')
 add([2,5],'22 Apr 1901','John and Norah marry in Manhattan','The marriage return names John Hennessy and Catherine Murphy as the groom’s parents, and John McCarthy and Mary Foley as the bride’s. Turn the record over to see the couple’s own signatures.','fxMarriage',2,5)
 add([2,5,1],'1905','A family in the Bronx','John, Norah and their son John Francis have Bronx residence entries for 1905 and again for 1910. All three profiles list the New York state census for 1905.',2,5,1)
-add(2,'?','A baptism before birth','A baptism at St. Patrick’s in Jersey City is dated July 14, 1878. That precedes the listed Manhattan birth by nearly a year. Check the names of both parents in the parish register before attributing the baptism to this John.',2)
 add(3,'22 Jul 1853','A Jersey City baptism entry','The elder John Joseph Hennessy’s profile places a baptism at St. Peter’s Catholic Church in Jersey City and lists the New Jersey births and christenings index.',3)
 add([3,4],'1880','New York City residence','John Joseph Hennessy and Catherine Murphy both have a New York City residence entry for 1880. The city matches, but the entries alone do not identify a shared address.',3,4)
 add([3,4],'?','Where was the 1878 wedding?','Both profiles list Manhattan and Philadelphia. The Philadelphia entries have source links, but the couple’s names on the original license should be checked before choosing a city.',3,4)
@@ -3165,6 +3164,42 @@ const queens210=(()=>{
  add(gordon,'Oct 1959','Maureen uses the Gordon surname','Maureen’s Social Security record lists her as Maureen Ade Gordon in October 1959, after the Queens license issued the previous summer.','ss66','gBride210','gMan210')
  add([gordon,maureen],'Sep 1960','Francis Gordon in Maureen’s record','The name Francis Gordon appears in the September 1960 notes on Maureen’s Social Security entry. The index gives no explanation. In December, a second Queens license paired Maureen with Eugene T. Kennedy. These records leave the outcome of the first license open.','ss66','gBride68','gGroom68','bride66','groom66')
  return {martin,adele,james,maureen,matthew,della,gordon}
+})()
+
+// The Bronx police commander and his father shared the same name.
+;(()=>{
+ const rec=(db,id)=>'https://www.ancestry.com/search/collections/'+db+'/records/'+id
+ const paper=id=>'https://www.newspapers.com/image/'+id+'/'
+ Object.assign(library,{
+  jjBirth211:['Jersey City · New Jersey births and christenings, 1878',rec(2539,1221616)],
+  jjHeirs211:['New York County Surrogate’s Court · March 17, 1887, p. 164',rec(8800,5916119)],
+  jjWill211:['John Hennessy’s will · New York County, pp. 166–167','https://www.ancestry.com/imageviewer/collections/8800/images/005528901_00240'],
+  jjCensus211:['1910 census · Washington Avenue, lines 88–98',rec(7884,18452768)],
+  jjFirst211:['National Archives · World War I registration, John Joseph Hennessy',rec(6482,71759560)],
+  jjHome211:['1920 census · Bronx, sheet 8B',rec(6061,31946672)],
+  jjHarlem211:['The New York Age · Nov. 22, 1930, front page',paper(40872396)],
+  jjCommand211:['Brooklyn Daily Eagle · Dec. 27, 1933, p. 2',paper(693823701)],
+  jjSchenley211:['Brooklyn Times Union · Dec. 27, 1933, p. 7',paper(577517843)],
+  jjSecond211:['National Archives · World War II registration, John J. Hennessy',rec(1002,3736134)],
+  jjDefense211:['The Amherst Bee · June 25, 1942, p. 9',paper(1136675304)],
+  jjTimes211:['The Daily Times, Mamaroneck · June 25, 1942, p. 9',paper(725687142)],
+  jjSafety211:['Brooklyn Eagle · June 27, 1942, p. 2',paper(686202366)],
+  jjObit211:['New York Daily News · June 8, 1951, John J. Hennessy',paper(450374703)],
+  jjDeath211:['New York City death index · John J. Hennesey, Manhattan',rec(61461,1545798)],
+  jjSS211:['Social Security applications and claims index · John Hennessy',rec(60901,1267305)]
+ })
+ add([2,3,4],'Jul 1878','Two records for a July birthday','A Jersey City christening index names John Hennessy and Catherine Murphy as the parents of a boy born July 5, 1878 and baptized July 14. John’s marriage return also gives New Jersey as his birthplace. Both draft cards give July 5, 1879, and the later one says New York City. The year and place remain open.','jjBirth211','fxMarriage','jjFirst211','jjSecond211','jjSS211')
+ add([3,4],'15 Jul 1886','An annual allowance for Margaret','In his will, the elder John Hennessy provided $250 a year for his mother, Margaret. He chose his wife, Catharine M. Hennessy, to serve as executrix.','jjWill211')
+ add([3,4,2,529],'17 Mar 1887','Five children in the probate register','The New York County Surrogate’s Court recorded the elder John’s death on March 14, three days before the court proceeding. The register names his widow Catharine, his mother Margaret and five children. John J., Johanna, Margaret, Frank and Marion were all living by March 1887.','jjHeirs211','jjWill211')
+ add(2,'1902','Joining the New York police','John’s obituary dates the start of his police career to 1902. He spent the next 31 years on the force.','jjObit211','jjSchenley211')
+ add([2,4,5,1,488,6],'1910','Two households on Washington Avenue','The census lists Catherine Hennessy and four grown children just above her son John’s family. John was a city patrolman. He lived with Norah, their sons John and Francis and Norah’s father, John McCarthy. The index transcribes Norah’s name as Mira.','jjCensus211')
+ add([2,5],'1918','John signs his first draft card','John gave 2005 Washington Avenue as his home, named his wife and recorded his work for the city police. On the reverse the registrar described his blue eyes and blond hair.','jjFirst211')
+ add([2,4,5,1,488,529],'1920','A sergeant and his younger brother','Catherine headed a household of three generations at 2005 Washington Avenue. Her son John J. had become a police sergeant. The two men named Francis Xavier were his younger brother, a lawyer, and his school-age son.','jjHome211','fxLawyer')
+ add(2,'22 Nov 1930','Behind the counter at P.S. 136','Police distributed a week’s groceries to 800 Harlem families affected by unemployment. The New York Age printed a photograph on its front page and named John third from the left behind the counter, between welfare commissioner Frank J. Taylor and police commissioner Edward P. Mulrooney.','jjHarlem211')
+ add(2,'27 Dec 1933','His last night in command of the Bronx','At midnight, Deputy Chief Inspector Hennessy handed over command of the borough’s uniformed police. John also oversaw the commissioner’s reports to the mayor and revised the department’s rules and procedures. The next morning he was due at Schenley Distillers as an executive assistant.','jjCommand211','jjSchenley211')
+ add([2,1],'1942','John names his son on his second draft card','John listed Schenley Distillers as his employer and his son John F. as the person who would know his address. Like the 1918 card, this records civilian registration. It does not establish military service.','jjSecond211')
+ add(2,'25 Jun 1942','On the roof of the Empire State Building','John volunteered to direct air-raid precautions in the skyscraper that housed Schenley’s offices. Each floor needed wardens, first aid and fire crews, and shelter away from windows. The Amherst Bee pictured him directing a bomb-extinguishing demonstration for officials including former governor Alfred E. Smith. The article identifies him by his police career and his civilian defense work for Schenley.','jjDefense211','jjTimes211','jjSafety211')
+ add([2,5,1,488],'7 Jun 1951','The obituary names Nora and both sons','John died at St. Vincent’s Hospital in Manhattan. The next day’s Daily News named his wife, Nora McCarthy, and his sons John and Francis. The city death index, under Hennesey, and the Social Security index both give June 7.','jjObit211','jjDeath211','jjSS211')
 })()
 
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))

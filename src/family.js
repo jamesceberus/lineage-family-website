@@ -4,8 +4,8 @@ AL='Albany, Albany, New York, USA', WK='Wickapogue, Southampton, Suffolk, New Yo
 const people=[
 ['12418500765','John Francis Hennessy Jr.','18 Jul 1928','Far Rockaway, Queens, New York, USA','09 Jan 1989',NYC,1,8],
 ['12418501012','John Francis Hennessy','14 Jun 1902',NYC,'24 Apr 1973','Nassau, New Providence, Bahamas',2,5],
-['12418500999','John Joseph Hennessy','05 Jul 1879',NYC,'09 Jun 1951','',3,4],
-['12418500997','John Joseph Hennessy','1853','Marion, Hudson, New Jersey, USA','11 Mar 1887',NYC],
+['12418500999','John Joseph Hennessy','05 Jul 1878 or 1879','','07 Jun 1951',NYC,3,4],
+['12418500997','John Joseph Hennessy','1853','Marion, Hudson, New Jersey, USA','14 Mar 1887',NYC],
 ['12418500998','Catherine Murphy','1855',WK,'19 Jan 1929',WK],
 ['12418500991','Norah McCarthy','Abt 1876',NYC,'11 Feb 1952','',6,7],
 ['12418500989','John A. McCarthy','20 Aug 1846','Cork, Ireland','27 Apr 1917','Bronx, Bronx, New York, USA'],
@@ -64,7 +64,7 @@ const questions=[
 [1,'Can we confirm the death in Nassau?','Compare the report of a US citizen’s death abroad with an obituary. Match the date, spouse and residence to distinguish the three John Hennessys.'],
 [17,'Was Peter born in Tipperary?','The tree places his birth in Tipperary and both parents in Longford. Look for a baptism naming James McDonnell and Mary Connell before assigning a parish.'],
 [15,'Who sailed with Barbara in 1950?','The two 1940 census links lead to the same household. In 1950, Mary McDonnell, 17, follows Barbara on the Queen Mary passenger list. Was this Margaret Mary? A departure list or family travel photograph could help.'],
-[2,'Where did John Joseph Hennessy die?','The profile gives a date but no place. Look for a death registration or an obituary from June 1951 and compare next of kin with Norah McCarthy.']
+[2,'When was John Joseph Hennessy born?','The Jersey City christening index gives July 5, 1878. Both draft cards give July 5, 1879. The original parish entry may help resolve the difference.']
 ]
 
 // Only the parent on the Hennessy side has a profile in this collection.

@@ -172,6 +172,13 @@ if(brooksRecords194.length!==3||!brooksRecords194.every(a=>relatedPhotos(39).inc
  if(queensRecords210.some(a=>photoPeople(a).length||!library[a.source]?.[1]))throw Error('Queens records')
  for(const i of Object.values(queens210))if(!factsFor(i).every(e=>e.refs.every(k=>library[k]?.[1])))throw Error('Unlinked Queens citation')
 }
+{
+ const [harlem,defense]=johnRecords211
+ if(portraits[2]?.key!==harlem.key||photoPeople(harlem).join()!=='2'||!harlem.faceBox||portraits[3]?.key===harlem.key)throw Error('Harlem portrait')
+ if(!relatedPhotos(2).includes(defense)||johnRecords211.slice(1).some(a=>photoPeople(a).length))throw Error('Hennessy document tags')
+ if(people[2].d!=='07 Jun 1951'||people[3].d!=='14 Mar 1887')throw Error('John Hennessy death dates')
+ if(johnRecords211.some(a=>!library[a.source]?.[1]||!factsFor(a.id).some(e=>e.refs.includes(a.source))))throw Error('Hennessy source links')
+}
 ;({people:people.length, photos:album.length, paths:album.flatMap(a=>[a.file,a.thumb,a.pdf]).filter(Boolean)})
 `
 const data = vm.runInNewContext(js.slice(0,boundary)+check, {document:noEvents,window:noEvents,console,URL,structuredClone,Intl})

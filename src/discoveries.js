@@ -975,7 +975,6 @@ function siblingsOfParents(){
  ])Object.assign(people[i],{bp,dp})
  const cc=['Maura','Sean','Sheila','Brian','Brendan'].map((n,k)=>member('c'+k,n+' Clancy','clancy39',c,'','',k===0||k===2))
  const jj=["Glenn O'Grady",'Ellen Fitzgerald','Carol Costello',"Paul O'Grady"].map((n,k)=>member('j'+k,n,'jack39',[f.jack],'','',k===1||k===2,[]))
- add([1,2,5,f.francis],'1910','John and Francis in the Bronx','John Francis Hennessy was about five years older than his brother Francis Xavier. Both sons and their father have references to the same Bronx census sheet in 1910 (4450082_01163) and again in 1920 (4313489-00741). The family tree names Norah McCarthy as their mother. The image references come from the tree. The original pages still need review.',1,f.francis,2,5)
  add([f.adele,f.james,f.mureen],'14 Apr 1940','School days in Ridgewood','In April 1940, six-year-old Maureen and her eleven-year-old brother James lived with Francis and Adele on Menahan Street. The census marks both children as attending school. The family tree uses the spelling Mureen.','fxQueens',f.adele,f.mureen)
  add([f.francis],'?','Can Frank’s birth be confirmed?','A birth return from the Bronx names the right parents and records a second child. A baptism or another record giving Francis Xavier’s full name and birth date could confirm the match.','fxBronx','fxManhattan',f.francis)
  add([8,9,12,f.john],'1910','Dorothy and her younger brother','Dorothy and John Joseph O’Grady Jr. grew up in Manhattan. Their tree profiles link to consecutive entries on the same 1910 census sheet in Ward 12 (4449902_01034). They also share a 1915 state census reference. Dorothy was fourteen and John thirteen when their mother Alice died in 1917.',8,f.john,12)
@@ -987,7 +986,6 @@ function siblingsOfParents(){
  add([...j,...jj],'','Jack and Molly’s family','Jack studied at Holy Cross and Harvard Law School. He became a partner at Cadwalader in 1966. His obituary names his wife Mary, known as Molly, and four children, Glenn, Ellen Fitzgerald, Carol Costello and Paul.','jack39')
  add(f.jack,'?','Two dates in July','The family tree gives July 7, 2015. The notice in Newsday gives July 10. Only the year appears here pending a death record.',f.jack,'jack39')
  add([9,10,11],'?','Siblings in the Newburgh records','The family tree lists David, Henry, Kate, William E. and Thomas as siblings of Dorothy’s father John. Kate and John share the 1880 census image reference 4243444-00524. The tree gives 1871 for both David and Henry. Their birth records could help distinguish the two entries.',9,10,11)
- add([2,3,4],'?','Checking the older Hennessy household','The marriage records now support Francis Xavier as John Joseph’s brother. The tree also lists Margaret R., Marion A. and Joanna. The dates of the younger children conflict with the recorded death of their father and need separate verification.',2,3,4,'fxMarriage','fxLawyer','fxDeath')
  const [maura,sean,sheila,brian,brendan]=cc
  const book42='https://dt403wuago4bn.cloudfront.net/wp-content/uploads/2024/03/Meet-the-Clancys-pt-2-compressed.pdf#page='
  Object.assign(library,{

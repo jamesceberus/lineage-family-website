@@ -36,7 +36,7 @@ function avatar(p,small=false){
  return '<span class="avatar '+(p.female?'f ':'')+(small?'mini ':'')+(p.i===16?'james':p.i===23?'anna':'')+'">'+(photo?'<img class="face'+p.i+'" alt="" src="'+photo.file+'">':'<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" '+(p.female?'transform="translate(100 0) scale(-1 1)"':'')+' d="'+(p.female?female:male)+'"/></svg>')+'</span>'
 }
 function year(date){return date?.match(/\d{4}/)?.[0]||'?'}
-function years(p){if((p.source||p.book)&&!p.b)return p.d?'Died '+p.d:'Dates unknown';if(p.living)return p.b?'Born '+p.b:'Year unknown';return (p.b.startsWith('Abt')?'c. ':'')+year(p.b)+' – '+(p.d.startsWith('Abt')?'c. ':'')+year(p.d)}
+function years(p){if(p.b?.match(/\d{4} or \d{4}$/))return p.b.slice(-12)+' – '+year(p.d);if((p.source||p.book)&&!p.b)return p.d?'Died '+p.d:'Dates unknown';if(p.living)return p.b?'Born '+p.b:'Year unknown';return (p.b.startsWith('Abt')?'c. ':'')+year(p.b)+' – '+(p.d.startsWith('Abt')?'c. ':'')+year(p.d)}
 function shortName(p){return ({0:'John F. Hennessy Jr.',16:'James F. McDonnell Sr.',20:'Charlotte A. Casey',24:'Thomas E. Murray Sr.',10:"James H. O’Grady",13:'Michael J. Kinnelly'})[p.i]||p.name}
 let page='full',dragged=false
 function render(view){

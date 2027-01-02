@@ -2131,6 +2131,35 @@ const queensRecords210=(()=>{
  return items
 })()
 
+const johnFolder211='photos/research/john-joseph/'
+const johnPDF211=johnFolder211+'John-Joseph-Hennessy.pdf'
+const johnRecords211=(()=>{
+ const items=[]
+ function item(id,also,file,source,title,when,caption,photo=false){
+  const a={key:album.length,id,also,file:johnFolder211+file,source,title,when,caption,pdf:johnPDF211,
+   ...(photo?{faceBox:[442,96,96,1518,1132]}:{contextOnly:true,namedInRecord:[id,...also]})}
+  album.push(a)
+  items.push(a)
+  return a
+ }
+ const harlem=item(2,[],'Harlem.png','jjHarlem211','John at the food distribution in Harlem','Nov. 22, 1930','The New York Age identifies John J. Hennessy as the third man from the left behind the counter, in a light hat with a dark band. The police distributed groceries at P.S. 136 on 135th Street and St. Nicholas Avenue. Photograph by World Wide Photos.',true)
+ portrait20(2,harlem,490,144,96,1518,1132)
+ item(2,[],'Defense.png','jjDefense211','A rooftop demonstration in Manhattan','June 25, 1942','The Amherst Bee places John at lower right in the Empire State Building photograph. The dark print makes it difficult to distinguish the men on that side. The story below describes his volunteer work as the building’s air-raid director.')
+ item(2,[],'Command.png','jjCommand211','A new commander for the Bronx','Dec. 27, 1933','The Brooklyn Daily Eagle reports the change of command at midnight. The paragraph on John is in the lower half of the column.')
+ item(2,[],'Schenley.png','jjSchenley211','From the police department to Schenley','Dec. 27, 1933','The Times Union reports John’s new appointment. The last paragraph describes his role in revising the police rule book.')
+ item(2,[5,1,488],'Notice.png','jjObit211','John’s obituary in the Daily News','June 8, 1951','The notice identifies the retired deputy chief inspector, his wife and both sons. He died the previous day.')
+ item(2,[5,3,4,6,7],'mar0.jpg','fxMarriage','John and Norah’s marriage certificate','April 22, 1901','Manhattan certificate 8745 names both sets of parents and gives New Jersey as John’s birthplace.')
+ item(2,[5],'mar1.jpg','fxMarriage','The couple and their witnesses sign','April 22, 1901','The reverse of Manhattan marriage certificate 8745 preserves the signatures.')
+ item(2,[4,5,1,488,6],'families.jpg','jjCensus211','The Hennessy households on Washington Avenue','1910','Lines 88–98 of the federal census show Catherine’s family and John’s family in consecutive households.')
+ item(2,[5],'ww1.jpg','jjFirst211','John’s World War I draft card','1918','John gave his wife’s name and his occupation as a police officer. The signature appears at the bottom.')
+ item(2,[],'ww1b.jpg','jjFirst211','The registrar’s description','1918','The reverse of the registration card records John’s eye and hair color.')
+ item(2,[4,5,1,488,529],'1920.jpg','jjHome211','Three generations in the Bronx','1920','The household includes a police sergeant and a lawyer, both sons of Catherine Hennessy.')
+ item(2,[1],'ww2.jpg','jjSecond211','John’s World War II draft card','1942','The card names his son John F. and his employer, Schenley Distillers. The telephone number is covered.')
+ item(3,[4,2,529],'heirs.jpg','jjHeirs211','The elder John’s widow and five children','March 17, 1887','The probate register gives March 14 as the date of death. His mother Margaret also appears among the family members.')
+ item(3,[4],'will.jpg','jjWill211','John Hennessy’s will','July 15, 1886','John made provision for his mother and named his wife executrix. The Surrogate’s Court recorded the will the following March.')
+ return items
+})()
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
