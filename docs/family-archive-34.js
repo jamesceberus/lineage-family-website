@@ -1918,7 +1918,7 @@ add(36,'9 Nov 2024','The match that decided the season opener','Playing at No. 9
 add(36,'2025','Environmental studies at Dickinson','Dickinson College lists Bradley John Hennessy in its 2025 commencement program for a Bachelor of Arts in environmental studies.','commencement')
 add(37,'2014','A thesis dedicated to his parents','Brian dedicated his UCLA master’s thesis in chemical engineering to his parents for a lifetime of support. He studied a proposed way to split water, calculating how changes in temperature, pressure and the starting mixture would affect three reactions.','thesis')
 add([37,38],'','From Italy to North Beach','Brian and Kerry’s mother, Elaine Landucci, grew up in a family with roots in Italy. Their grandmother Norma was the first in her family born in the United States. She grew up in San Francisco’s North Beach and stayed active for decades. She hit a hole in one at 69 and bowled a 174 at 93.',37,38,'norma')
-add(39,'14 Feb 2015','A second chance on the mat','As a sophomore at Brunswick, Brooks won the 106-pound Western New England title. In the final he faced the wrestler who had handed him his only loss of the season. This time Brooks won.','brooks')
+add(39,'14 Feb 2015','A second chance on the mat','As a sophomore at Brunswick, Brooks won the 106-pound Western New England title. In the final he faced the wrestler who had handed him his only loss of the season. Brooks pinned Matt Cuomo in 3:31 to finish the tournament at 22–1. He won all three of his matches by pin.','brooks','brooksBracket194')
 add([39,40],'11 Feb 2017','Twin brothers, two titles','Andrew and Brooks were two of Brunswick’s three wrestling captains. At the Western New England championships, Andrew won at 126 pounds and Brooks at 132. Brunswick won the team title with the highest point total in tournament history.','western','twins')
 add(40,'2017','From Brunswick to Wesleyan','Wesleyan University’s 2017–18 roster lists Andrew as a first-year wrestler at 125 pounds and identifies Brunswick as his previous school.','wesleyan')
 add([39,40],'','Family surnames in the middle','Brooks shares his middle name, McDonnell, with his grandmother Barbara’s birth surname. Andrew’s middle name, Burke, is the birth surname of their mother, Lisa Franklin Burke.',39,40,15,34)
@@ -4558,6 +4558,28 @@ add(40,'May 2022','A thank-you to his family','Andrew earned a master’s in bio
 add(40,'Aug 2024','Insects on oak trees','Andrew coauthored a study in Current Biology showing how insects feeding on oak sap can help protect caterpillars from parasitic flies and wasps.','andrewOak192')
 add(40,'Jan 2025','A paper in Ecology','Andrew and his collaborators found that caterpillars at greater risk from birds were less likely to host parasitic flies and wasps. Ecology lists Andrew first and credits him and Riley Anderson with equal contributions.','andrewEcology192')
 
+const brooksDir194='photos/research/brooks-hennessy/'
+const brooksBook194=brooksDir194+'Brooks-McDonnell-Hennessy.pdf'
+Object.assign(library,{
+ brooksFresh194:['Greenwich Time · Brunswick wrestling preview','https://www.greenwichtime.com/sports/article/Brunswick-wrestling-team-primed-for-another-5928530.php'],
+ brooksBracket194:['Western New England · 106-pound bracket, 2015','https://nepswa.com/wp-content/uploads/2015/08/WNEISWA-FINAL-BRACKETS-2015.pdf#page=2'],
+ brooksNation194:['National Preps · 2015 brackets, p. 16','https://cdn1.sportngin.com/attachments/document/0074/0083/2015_National_Prep_Results_Brackets.pdf#page=16'],
+ brooksResults194:['New England championships · 2016 placings','https://assets-rst7.rschooltoday.com/rst7files/uploads/sites/328/2022/08/09195435/2016-Wresting-New-England-Prep-School-Championship-RESULTS.pdf#page=15'],
+ brooksRegional194:['New England championships · 2017, 132 pounds','https://nepswa.com/wp-content/uploads/2017/05/NEISWA-Brackets-2017.pdf#page=6'],
+ brooksNational194:['National Preps · 2017, 132 pounds','https://nepswa.com/wp-content/uploads/2021/08/NP-BRACKETS-2017-TEAM.pdf#page=5'],
+ brooksVarsity194:['FAA · 2015 varsity results','https://w.tullyrunners.net/XC2015/FAA_ChampCT.htm'],
+ brooksTeam194:['Greenwich Time · Brunswick’s cross-country title','https://www.greenwichtime.com/sports/article/Brunswick-wins-third-straight-FAA-cross-country-6606480.php'],
+ brooksRace194:['Platt Systems · 2016 boys’ JV results','https://www.plattsys.com/m1main.asp?eventid=1538&mainid=192&webadd=%2Fresults%2Fres2016%2Ffaa16cj.txt'],
+ brooksInterview194:['Greenwich Time · Interview with Brooks, 2016','https://www.greenwichtime.com/sports/highschool/article/Brunswick-wins-5th-straight-FAA-cross-country-10426218.php'],
+ brooksPrize194:['Greenwich Time · Brunswick commencement, May 17, 2017','https://www.greenwichtime.com/local/article/New-horizons-11154127.php']
+})
+add(39,'2014','A freshman title at Brunswick','Brooks won the 99-pound division at the Brunswick Invitational as a freshman. He moved up to 106 pounds the following season.','brooksFresh194')
+add(39,'2 Nov 2015','The fifth runner across the line for Brunswick','As a junior, Brooks placed 17th in the varsity cross-country championship at Waveny Park in New Canaan. His time was 18:37.8. He was the fifth scorer for Brunswick, which won with 43 points to Hopkins’ 55.','brooksVarsity194','brooksTeam194')
+add(39,'2016','Two fifth-place finishes at New Englands','The twins both placed fifth at the New England prep wrestling championships. Brooks competed at 120 pounds and Andrew at 126.','brooksResults194')
+add(39,'31 Oct 2016','Winning the race at Waveny Park','One of Brunswick’s three cross-country captains, Brooks finished first among 68 runners in the boys’ junior varsity championship. He ran 19:22.3, six seconds ahead of teammate Kyle Raker. “This is the meet our team wanted to win the most,” he told Greenwich Time.','brooksRace194','brooksInterview194')
+add(39,'Feb 2017','Back at National Preps','Brooks wrestled at 132 pounds in both the New England tournament and the National Preps in Bethlehem, Pennsylvania. He had also competed at National Preps as a sophomore at 106.','brooksRegional194','brooksNational194','brooksNation194')
+add(39,'17 May 2017','The BPA Prize at graduation','Brunswick recognized Brooks for his academic progress and character with the BPA Prize. He was one of 97 graduating seniors.','brooksPrize194')
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
@@ -6546,6 +6568,12 @@ const andrewPhotos192=profileRecords184(40,andrewDir192,andrewBook192,[
  ['thesis.png','andrewThesis192','Enemy-Free Space for Parasitoids','Wesleyan · May 2022','The title page gives Andrew’s full name. The source opens his complete 69-page thesis, including the family acknowledgment on the following page.',4]
 ])
 
+const brooksRecords194=profileRecords184(39,brooksDir194,brooksBook194,[
+ ['champion.png','brooksBracket194','Three pins for the title','February 14, 2015','The original 106-pound bracket shows Brooks’s three wins and his 22–1 record.',3],
+ ['twins.png','brooksResults194','The twins at New Englands','2016','The official results list Brooks and Andrew in fifth place in their respective weight classes.',3],
+ ['national.png','brooksNational194','National Preps at 132 pounds','2017','Brooks appears opposite Seth Wagner in the opening round. The bracket prints Brunswick’s state as NJ in error.',3]
+])
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -7557,6 +7585,10 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
+  if(e.refs.some(k=>/^brooks.*194$/.test(k))){
+   const items=brooksRecords194.filter(a=>e.refs.includes(a.source))
+   return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
+  }
   if(e.refs.some(k=>/^andrew.*192$/.test(k))){
    const items=andrewPhotos192.filter(a=>e.refs.includes(a.source))
    return items.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')+'<br>').join('')+refs(e)
@@ -7864,6 +7896,7 @@ const atlasRoute=(()=>{
     ([388,heaton90.ken,heaton90.joan,heaton90.kenneth].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+heatonPhotos90[0].pdf+'">Anthony Heaton and his family (PDF)</a></div>':'')+
     ([381,382,383].includes(i)?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+fox88[0].pdf+'">Ali, Jacqueline and Timothy’s photographs (PDF)</a></div>':'')+
     (i===patricia179.i?'<div class="tagRelated"><a class="alink" target="_blank" rel="noreferrer" href="'+gagerAlbum179+'">Patricia’s golf photographs and bank appointment (PDF)</a></div>':'')+
+    (i===39?'<div class="tagRelated"><h3>Brooks at Brunswick</h3>'+tagGrid(brooksRecords194)+direct(brooksBook194,'Cross-country, wrestling and graduation (PDF)')+'</div>':'')+
     (i===40?'<div class="tagRelated"><h3>Andrew’s fieldwork and thesis</h3>'+tagGrid([andrewPhotos192[4],andrewPhotos192[5],andrewPhotos192[6]])+direct(andrewBook192,'Brunswick and Wesleyan · Illustrated album (PDF)')+'</div>':'')+
     ([535,edmundBurke170].includes(i)?'<div class="tagRelated"><h3>'+(i===535?'Shelley’s brother Ned · 1978':'Boys’ gymnastics · 1978')+'</h3>'+tagGrid([nedPhotos191[0],nedPhotos191[2]])+direct(shelleyBook191,'Shelley Burke Gallagher and family (PDF)')+'</div>':'')+
     ([154,153,rynne124.michelle,rynne124.martin].includes(i)?'<div class="tagRelated"><h3>Rynne and O’Brien records</h3>'+direct(jrAlbum190,'John J. Rynne and his family (PDF)')+'</div>':'')+

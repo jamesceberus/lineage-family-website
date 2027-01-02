@@ -1947,6 +1947,12 @@ const andrewPhotos192=profileRecords184(40,andrewDir192,andrewBook192,[
  ['thesis.png','andrewThesis192','Enemy-Free Space for Parasitoids','Wesleyan · May 2022','The title page gives Andrew’s full name. The source opens his complete 69-page thesis, including the family acknowledgment on the following page.',4]
 ])
 
+const brooksRecords194=profileRecords184(39,brooksDir194,brooksBook194,[
+ ['champion.png','brooksBracket194','Three pins for the title','February 14, 2015','The original 106-pound bracket shows Brooks’s three wins and his 22–1 record.',3],
+ ['twins.png','brooksResults194','The twins at New Englands','2016','The official results list Brooks and Andrew in fifth place in their respective weight classes.',3],
+ ['national.png','brooksNational194','National Preps at 132 pounds','2017','Brooks appears opposite Seth Wagner in the opening round. The bracket prints Brunswick’s state as NJ in error.',3]
+])
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
