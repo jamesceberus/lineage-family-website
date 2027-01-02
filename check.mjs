@@ -128,6 +128,13 @@ if(!factsFor(534).some(e=>e.refs.includes('burkeSon201')&&e.body.includes('likel
  !burkeRecords201.every(a=>!photoPeople(a).length&&a.namedInRecord.every(i=>relatedPhotos(i).includes(a)))||
  !burkeRecords201.some(a=>a.source==='burkeJoy201'&&a.caption.includes('Mary Martha Joy'))||
  !burkeRecords201.some(a=>a.pdf===library.burkeProgram201[1]))throw Error('Burke sources or document attribution')
+if(portraits[532]?.key!==burkeAviation203[0].key || !portraits[532].windowStyle ||
+ !burkeAviation203.slice(0,2).every(a=>photoPeople(a).join()==='532'&&taggedPhotos(532).includes(a)) ||
+ !burkeAviation203.slice(2).every(a=>!photoPeople(a).length&&a.namedInRecord.includes(532)&&relatedPhotos(532).includes(a)))throw Error('Robert Sr. aviation photo attribution')
+const aviationStories=factsFor(532).filter(e=>/^burke.*203$/.test(e.refs[0]))
+if(aviationStories.length!==7||!aviationStories.every(e=>e.refs.every(k=>library[k]?.[1]?.startsWith('https://')))||
+ !burkeAviation203.every(a=>aviationStories.some(e=>e.refs.includes(a.source)))||
+ !burkeAviation203[1].caption.includes('third from the left')||!aviationStories.some(e=>e.body.includes('400-97-39')))throw Error('Robert Sr. service sources')
 if(andrewPhotos192.length!==7||!andrewPhotos192.every((a,i)=>library[a.source]?.[1]?.startsWith('https://')&&
  factsFor(40).some(e=>e.refs.includes(a.source))&&(i<3?photoPeople(a).join()==='40':!photoPeople(a).length&&relatedPhotos(40).includes(a)))||
  !factsFor(40).every(e=>e.refs.every(k=>library[k]?.[1])))throw Error('Andrew Hennessy photographs, documents or sources')

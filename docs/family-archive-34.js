@@ -4505,6 +4505,24 @@ add(534,'20 May 1973','Graduation at Cape Cod Community College','The first colu
 add(534,'15 Jan 1980','Mary Martha Joy and Bob Burke’s engagement','Mary’s mother announced the engagement in the Daily Hampshire Gazette. Mary was a senior at UMass, and Bob had graduated and joined Shawmut First Bank. The newspaper printed Mary’s portrait beside the announcement of their planned June wedding.','burkeJoy201')
 add(534,'24 Apr 1986','An MBA from Western New England College','The Daily Hampshire Gazette named Robert B. Burke Jr. among the college’s graduates. He earned a master’s degree in business administration while working as a commercial loan officer at Shawmut First Bank & Trust in Springfield. The report also confirms his 1978 bachelor’s degree from UMass.','burkeMBA201')
 
+Object.assign(library,{
+ burkeDraft203:['Worcester draft registration · October 16, 1940','https://www.ancestry.com/search/collections/2238/records/196410902'],
+ burkeBase203:['Naval Reserve Aviation Base, Squantum · March 1941, p. 19','https://www.ancestry.com/imageviewer/collections/1143/images/33187_b049848-00147'],
+ burkeDistrict203:['First Naval District · March 1941, p. 9','https://www.ancestry.com/imageviewer/collections/1143/images/33184_B047371-00411'],
+ burkeInstructor203:['Worcester Daily Telegram · November 4, 1941, p. 9','https://www.newspapers.com/image/1357930722/'],
+ burkeAfrica203:['Worcester Evening Gazette · June 3, 1942, p. 22','https://www.newspapers.com/image/1373511932/'],
+ burkeCorsair203:['United Aircraft News in the Worcester Evening Gazette · June 2, 1943, p. 12','https://www.newspapers.com/image/1373443016/'],
+ burkeBrothers203:['The Evening Gazette · November 4, 1946, p. 1','https://www.newspapers.com/image/1373779775/'],
+ burkeCensus203:['1950 U.S. census · Worcester, district 30-355, sheet 72','https://www.ancestry.com/search/collections/62308/records/155465760']
+})
+add(532,'16 Oct 1940','Registering for the draft in Worcester','Robert listed Walsh Construction Co. as his employer and his father, William H. Burke, as his contact. The draft index spells his middle name Brenden. His birth date and his father’s name match the Worcester family.','burkeDraft203','burke40')
+add(532,'12–27 Mar 1941','Naval Reserve flight training at Squantum','Robert Brendan Burke enlisted as a seaman second class on March 12. He reported for preliminary flight training on March 17. The Navy discharged him by special order on March 27. Both original reports give service number 400-97-39 and the same March dates, despite differences in the online indexes.','burkeBase203','burkeDistrict203')
+add(532,'4 Nov 1941','Robert qualifies as a flight instructor','Robert took up flying in 1939. Two years later, the Worcester Daily Telegram pictured him as the first flier in the city to complete all the Civil Aeronautics Authority courses for instructors. The paper expected him to teach Army cadets at a civilian school.','burkeInstructor203','burkeAfrica203')
+add(532,'3 Jun 1942','News from Africa reaches Worcester','Pan American Air Lines told William and Clara Burke that their son had reached Africa. Robert had trained on Army pursuit planes in Miami and was ferrying aircraft from the United States to distant Army posts. His Springfield obituary says the flights supported British forces in North Africa.','burkeAfrica203','burkeSpringfield172')
+add(532,'2 Jun 1943','Flying Corsairs before delivery','At Chance Vought in Stratford, Connecticut, Robert was one of the pilots who flew new F4U Corsairs for their final inspection before delivery. United Aircraft News pictured him third from the left in front of a Corsair. The photograph appeared in the Worcester Evening Gazette.','burkeCorsair203','burkeNotice170','burkeSpringfield172')
+add(532,'4 Nov 1946','The Burke brothers back Edmund for district attorney','In a campaign advertisement for their brother Edmund, the Burkes listed Robert under “Army Air Corps.” No Army record found so far establishes a unit or dates of service. The surviving records document Naval Reserve training, ferry flights and aircraft testing. None identifies a combat mission.','burkeBrothers203','burkeBase203')
+add(532,'1950','Still flying after the war','The Worcester census listed Robert, 32, in his parents’ household on Pleasant Street. He gave his occupation as an airplane test pilot in private industry.','burkeCensus203')
+
 const andrewDir192='photos/research/andrew-hennessy/'
 const andrewBook192=andrewDir192+'Andrew-Burke-Hennessy.pdf'
 Object.assign(library,{
@@ -6665,6 +6683,26 @@ const burkeRecords201=[
  return a
 })
 
+// The caption identifies Robert in the Corsair lineup. The campaign photograph shows Edmund’s family.
+const burkeAviation203=[
+ ['1941-Instructor','burkeInstructor203','Robert Burke, flight instructor','Worcester · November 4, 1941','Robert was 24 when the Worcester Daily Telegram printed this portrait. The clipping appears at the upper left of printed page 9.',[8,97,300,316,803]],
+ ['1943-Corsair','burkeCorsair203','The Corsair test pilots','Stratford, Connecticut · Published June 2, 1943','Robert B. Burke is third from the left, between Ralph E. Hawker and William N. Horan, according to the caption. The Chance Vought pilots stand in front of an F4U Corsair.'],
+ ['33187_b049848-00147','burkeBase203','Squantum flight training report','Massachusetts · March 1941','Read lines 11 and 12 in both halves of page 19. The top gives Robert’s name and service number. The matching lines below record his arrival for training and his discharge.'],
+ ['33184_B047371-00411','burkeDistrict203','First Naval District report','Massachusetts · March 1941','On page 9, follow Robert’s name on line 5 to entries 5, 5a and 6 below. The district recorded his enlistment, active duty and discharge in March.'],
+ ['1942-Africa','burkeAfrica203','Ferry flights to Africa','Worcester · June 3, 1942','The Evening Gazette reported the news Pan American sent Robert’s parents. It also listed his commercial pilot’s license and instructor’s certificate.'],
+ ['1946-Brothers','burkeBrothers203','The brothers’ campaign advertisement','Worcester · November 4, 1946','The photograph shows candidate Edmund Burke with his family. Robert appears by name among the sponsors at the bottom right, with the words “Army Air Corps.”']
+].map(([file,source,title,when,caption,faceBox])=>{
+ const a={id:532,key:album.length,also:[],source,title,when,caption,file:burkeDir201+'aviation/'+file+'.jpg'}
+ if(faceBox)a.faceBox=faceBox
+ if(source!=='burkeInstructor203'&&source!=='burkeCorsair203')Object.assign(a,{contextOnly:true,namedInRecord:[532]})
+ album.push(a)
+ return a
+})
+portrait20(532,burkeAviation203[0],158,247,300,316,803)
+const priorPortrait203=categories.Portraits,priorGroup203=categories['Group photographs']
+categories.Portraits=a=>a===burkeAviation203[0]||priorPortrait203(a)
+categories['Group photographs']=a=>a===burkeAviation203[1]||priorGroup203(a)
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -7676,6 +7714,8 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
+  const aviation=burkeAviation203.filter(a=>a.source===e.refs[0]||(e.refs[0]==='burkeBase203'&&a.source==='burkeDistrict203'))
+  if(aviation.length)return aviation.map(a=>btn('photo:'+a.key,'Open · '+a.title,'class="alink"')).join('<br>')+refs(e)
   const burkeRecord=burkeRecords201.find(a=>a.source===e.refs[0])
   if(burkeRecord)return btn('photo:'+burkeRecord.key,'Open · '+burkeRecord.title,'class="alink"')+refs(e)
   if(e.refs.includes('burkeColumn199'))return btn('photo:'+campusStory199.key,'Read the Worcester Telegram clipping','class="alink"')+refs(e)

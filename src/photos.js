@@ -2015,6 +2015,26 @@ const burkeRecords201=[
  return a
 })
 
+// The caption identifies Robert in the Corsair lineup. The campaign photograph shows Edmund’s family.
+const burkeAviation203=[
+ ['1941-Instructor','burkeInstructor203','Robert Burke, flight instructor','Worcester · November 4, 1941','Robert was 24 when the Worcester Daily Telegram printed this portrait. The clipping appears at the upper left of printed page 9.',[8,97,300,316,803]],
+ ['1943-Corsair','burkeCorsair203','The Corsair test pilots','Stratford, Connecticut · Published June 2, 1943','Robert B. Burke is third from the left, between Ralph E. Hawker and William N. Horan, according to the caption. The Chance Vought pilots stand in front of an F4U Corsair.'],
+ ['33187_b049848-00147','burkeBase203','Squantum flight training report','Massachusetts · March 1941','Read lines 11 and 12 in both halves of page 19. The top gives Robert’s name and service number. The matching lines below record his arrival for training and his discharge.'],
+ ['33184_B047371-00411','burkeDistrict203','First Naval District report','Massachusetts · March 1941','On page 9, follow Robert’s name on line 5 to entries 5, 5a and 6 below. The district recorded his enlistment, active duty and discharge in March.'],
+ ['1942-Africa','burkeAfrica203','Ferry flights to Africa','Worcester · June 3, 1942','The Evening Gazette reported the news Pan American sent Robert’s parents. It also listed his commercial pilot’s license and instructor’s certificate.'],
+ ['1946-Brothers','burkeBrothers203','The brothers’ campaign advertisement','Worcester · November 4, 1946','The photograph shows candidate Edmund Burke with his family. Robert appears by name among the sponsors at the bottom right, with the words “Army Air Corps.”']
+].map(([file,source,title,when,caption,faceBox])=>{
+ const a={id:532,key:album.length,also:[],source,title,when,caption,file:burkeDir201+'aviation/'+file+'.jpg'}
+ if(faceBox)a.faceBox=faceBox
+ if(source!=='burkeInstructor203'&&source!=='burkeCorsair203')Object.assign(a,{contextOnly:true,namedInRecord:[532]})
+ album.push(a)
+ return a
+})
+portrait20(532,burkeAviation203[0],158,247,300,316,803)
+const priorPortrait203=categories.Portraits,priorGroup203=categories['Group photographs']
+categories.Portraits=a=>a===burkeAviation203[0]||priorPortrait203(a)
+categories['Group photographs']=a=>a===burkeAviation203[1]||priorGroup203(a)
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
