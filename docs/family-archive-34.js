@@ -4851,6 +4851,7 @@ const queens210=(()=>{
  const rec=(db,id)=>'https://www.ancestry.com/search/collections/'+db+'/records/'+id
  const paper=id=>'https://www.newspapers.com/image/'+id+'/'
  Object.assign(library,{
+  jjPortrait211:['New-York Historical Society · PR 052, Series I.B, Hennessy, John Joseph','https://findingaids.library.nyu.edu/nyhs/pr052_portrait_collection/all/#aspace_12a93590966b1966265fe8c70deeb0d4'],
   jjBirth211:['Jersey City · New Jersey births and christenings, 1878',rec(2539,1221616)],
   jjHeirs211:['New York County Surrogate’s Court · March 17, 1887, p. 164',rec(8800,5916119)],
   jjWill211:['John Hennessy’s will · New York County, pp. 166–167','https://www.ancestry.com/imageviewer/collections/8800/images/005528901_00240'],
@@ -4880,6 +4881,8 @@ const queens210=(()=>{
  add([2,1],'1942','John names his son on his second draft card','John listed Schenley Distillers as his employer and his son John F. as the person who would know his address. Like the 1918 card, this records civilian registration. It does not establish military service.','jjSecond211')
  add(2,'25 Jun 1942','On the roof of the Empire State Building','John volunteered to direct air-raid precautions in the skyscraper that housed Schenley’s offices. Each floor needed wardens, first aid and fire crews, and shelter away from windows. The Amherst Bee pictured him directing a bomb-extinguishing demonstration for officials including former governor Alfred E. Smith. The article identifies him by his police career and his civilian defense work for Schenley.','jjDefense211','jjTimes211','jjSafety211')
  add([2,5,1,488],'7 Jun 1951','The obituary names Nora and both sons','John died at St. Vincent’s Hospital in Manhattan. The next day’s Daily News named his wife, Nora McCarthy, and his sons John and Francis. The city death index, under Hennesey, and the Social Security index both give June 7.','jjObit211','jjDeath211','jjSS211')
+ add([2,3],'?','A portrait filed under John Joseph Hennessy','The New-York Historical Society lists a portrait under “Hennessy, John Joseph” in the medium-format drawer of its Portrait Collection. The family thinks it may show the Bronx police commander. His father shared the name. The catalog gives no image, date or occupation, so the sitter remains unidentified. A studio stamp, inscription or police insignia on the original could help settle the question.','jjPortrait211')
+ Object.assign(entries.at(-1),{showInStory:true,expanded:true})
 })()
 
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))

@@ -176,6 +176,7 @@ if(brooksRecords194.length!==3||!brooksRecords194.every(a=>relatedPhotos(39).inc
  const [harlem,defense]=johnRecords211
  if(portraits[2]?.key!==harlem.key||photoPeople(harlem).join()!=='2'||!harlem.faceBox||portraits[3]?.key===harlem.key)throw Error('Harlem portrait')
  if(!relatedPhotos(2).includes(defense)||johnRecords211.slice(1).some(a=>photoPeople(a).length))throw Error('Hennessy document tags')
+ if(![2,3].every(i=>factsFor(i).some(e=>e.showInStory&&e.refs.includes('jjPortrait211')&&issues.includes(e)))||album.some(a=>a.source==='jjPortrait211'))throw Error('Unverified portrait should remain a research lead')
  if(people[2].d!=='07 Jun 1951'||people[3].d!=='14 Mar 1887')throw Error('John Hennessy death dates')
  if(johnRecords211.some(a=>!library[a.source]?.[1]||!factsFor(a.id).some(e=>e.refs.includes(a.source))))throw Error('Hennessy source links')
 }
