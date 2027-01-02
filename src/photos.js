@@ -2035,6 +2035,30 @@ const priorPortrait203=categories.Portraits,priorGroup203=categories['Group phot
 categories.Portraits=a=>a===burkeAviation203[0]||priorPortrait203(a)
 categories['Group photographs']=a=>a===burkeAviation203[1]||priorGroup203(a)
 
+const familyPhotos205=(()=>{
+ const {anne,ed,children,eugene,father,mother,sister}=households205
+ const kennedys=[eugene,father,mother,sister]
+ const items=[]
+ function item(file,source,ids,title,when,caption,portrait=false){
+  const [id,...also]=ids
+  const a={file:'photos/research/oleary-kennedy/'+file+'.jpg',id,also,source,key:album.length,title,when,caption}
+  if(portrait)a.faceBox=[8,22,300,316,745]
+  else Object.assign(a,{contextOnly:true,namedInRecord:ids})
+  album.push(a)
+  items.push(a)
+  return a
+ }
+ const engagement=item('1943-Anne-Virginia-Burke','anneEng205',[anne],'Anne Virginia Burke at twenty','Worcester · December 19, 1943','The Worcester Sunday Telegram printed Anne’s portrait beside the announcement of her engagement to Ensign Edward J. O’Leary Jr.',true)
+ portrait20(anne,engagement,158,172,300,316,745)
+ const previous=categories.Portraits
+ categories.Portraits=a=>a===engagement||previous(a)
+ item('1943-Engagement','anneEng205',[anne,ed],'The engagement announcement','Worcester · December 19, 1943','The column at left names the High School of Commerce and Chance Vought Aircraft’s engineering department.')
+ item('OLeary-1950','anne50_205',[anne,ed,...children.slice(0,2)],'Anne and Edward’s household','Shrewsbury · 1950','Lines 14–17 list Edward, Ann, Susan and Edward III. Open the National Archives page to see the full census schedule.')
+ item('Kennedy-1940','gene40_205',kennedys,'Eugene at age four','Manhattan · 1940','Lines 30–33 show Thomas, Celestine, Katherine and Eugene Kennedy on sheet 6A.')
+ item('Kennedy-1950','gene50_205',kennedys,'The Kennedy family ten years later','Manhattan · 1950','Eugene appears on line 5 below his parents and sister. His additional school questions are at the foot of the full National Archives page.')
+ return items
+})()
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

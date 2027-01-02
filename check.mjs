@@ -135,6 +135,18 @@ const aviationStories=factsFor(532).filter(e=>/^burke.*203$/.test(e.refs[0]))
 if(aviationStories.length!==7||!aviationStories.every(e=>e.refs.every(k=>library[k]?.[1]?.startsWith('https://')))||
  !burkeAviation203.every(a=>aviationStories.some(e=>e.refs.includes(a.source)))||
  !burkeAviation203[1].caption.includes('third from the left')||!aviationStories.some(e=>e.body.includes('400-97-39')))throw Error('Robert Sr. service sources')
+{
+ const {anne,ed,children,eugene,father,mother,sister}=households205
+ if(people[anne].id!=='worcester-ann'||people[eugene].partner!==491||people[491].partner!==eugene||people[544].name!=='Mary Burke')throw Error('Existing family links')
+ for(const [dad,mom,kids] of [[ed,anne,children],[father,mother,[sister,eugene]]]){
+  if(people[dad].partner!==mom||people[mom].partner!==dad||![dad,mom].every(p=>people[p].children.join()===kids.join())||
+    !kids.every(i=>people[i].parents.join()===[dad,mom].join()))throw Error('O’Leary or Kennedy family link')
+  for(const i of [dad,mom,...kids])if(!factsFor(i).length||!factsFor(i).every(e=>e.refs.every(k=>library[k]?.[1])))throw Error('Household sources '+i)
+ }
+ if(portraits[anne]?.key!==familyPhotos205[0].key||photoPeople(familyPhotos205[0]).join()!==String(anne)||
+   !familyPhotos205.slice(1).every(a=>!photoPeople(a).length&&a.namedInRecord.every(i=>relatedPhotos(i).includes(a))))throw Error('Newspaper and census attribution')
+ if(!factsFor(eugene).some(e=>e.refs.includes('geneGuard205')&&e.body.includes('likely'))||!factsFor(anne).some(e=>e.refs.includes('annePhoto205')))throw Error('Kennedy or Burke source')
+}
 if(andrewPhotos192.length!==7||!andrewPhotos192.every((a,i)=>library[a.source]?.[1]?.startsWith('https://')&&
  factsFor(40).some(e=>e.refs.includes(a.source))&&(i<3?photoPeople(a).join()==='40':!photoPeople(a).length&&relatedPhotos(40).includes(a)))||
  !factsFor(40).every(e=>e.refs.every(k=>library[k]?.[1])))throw Error('Andrew Hennessy photographs, documents or sources')

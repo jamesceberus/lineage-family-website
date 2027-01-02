@@ -2947,6 +2947,95 @@ add(39,'31 Oct 2016','Winning the race at Waveny Park','One of Brunswick’s thr
 add(39,'Feb 2017','Back at National Preps','Brooks wrestled at 132 pounds in both the New England tournament and the National Preps in Bethlehem, Pennsylvania. He had also competed at National Preps as a sophomore at 106.','brooksRegional194','brooksNational194','brooksNation194')
 add(39,'17 May 2017','The BPA Prize at graduation','Brunswick recognized Brooks for his academic progress and character with the BPA Prize. He was one of 97 graduating seniors.','brooksPrize194')
 
+// Keep the two existing profile numbers and append only the new relatives.
+const households205=(()=>{
+ const anne=545,eugene=kennedy66
+ const record=(collection,id)=>'https://www.ancestry.com/search/collections/'+collection+'/records/'+id
+ const image=(collection,id)=>'https://www.ancestry.com/imageviewer/collections/'+collection+'/images/'+id
+ const news=id=>'https://www.newspapers.com/image/'+id+'/'
+ Object.assign(library,{
+  anneBirth205:['Worcester births · 1923, vol. 145, p. 393',image(3928,'41263_2421406273_0303-00171')],
+  anneSocial205:['Social Security Applications and Claims · Anne Virginia Burke',record(60901,38909734)],
+  anne30_205:['1930 census · Worcester, Pleasant Street',record(6224,16216106)],
+  anne39_205:['Evening Gazette · February 13, 1939, p. 17',news(1373358509)+'?terms=%22Ann%20Burke%22'],
+  anneIce205:['Worcester Telegram · January 15, 1940, p. 21',news(1357646495)+'?terms=Anne'],
+  anneBoston205:['Worcester Telegram · February 5, 1940',news(1357567030)+'?terms=Ann'],
+  annePhoto205:['Skating photograph · Worcester Sunday Telegram, January 12, 1941, p. 19',news(1361227785)+'?match=1&terms=%22Ann%20Burke%22'],
+  anneRace205:['Worcester Sunday Telegram · City championship, January 12, 1941',news(1361228503)+'?terms=Ann'],
+  anneDance205:['Evening Gazette · June 20, 1941, p. 10',news(1373316182)+'?terms=%22Ann%20Burke%22'],
+  anneEng205:['Worcester Sunday Telegram · December 19, 1943, section 3, p. 3',news(1362237719)],
+  anneWedding205:['Wedding photograph · Evening Gazette, August 12, 1944, p. 6',news(1373663158)+'?terms=%22Anne%20Virginia%20Burke%22'],
+  anneBride205:['Anne V. Burke · Massachusetts marriage index, 1944',image(2966,'41263_2421406273_0210-00338')],
+  anneGroom205:['Edward J. O’Leary Jr. · Massachusetts marriage index, 1944',image(2966,'41263_2421406273_0218-00077')],
+  anne50_205:['National Archives · Shrewsbury, 1950, lines 14–17','https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Massachusetts/43290879-Massachusetts-184075/43290879-Massachusetts-184075-0011.jpg'],
+  anneObit205:['Evening Gazette · September 17, 1982, p. 20',news(1362480174)+'?terms=%22Anne%22%20%22O%27Leary%22%20%22Burke%22'],
+  anneDeath205:['Massachusetts death index · Yarmouth, 1982',record(7457,701288)],
+  geneBirth205:['Manhattan birth index · January 1936, p. 155',image(61457,'47769_b353821-00155')],
+  gene40_205:['National Archives · Manhattan, 1940, district 31-1416, sheet 6A','https://nara-1940-census.s3.us-east-2.amazonaws.com/population-schedules/ny/new-york-county/ed/31-1416/m-t0627-02657-00704.jpg'],
+  gene50_205:['National Archives · Manhattan, 1950, district 31-1466, sheet 9','https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-New_York/43290879-New_York-166404/43290879-New_York-166404-0010.jpg'],
+  geneGuard205:['New York National Guard · Eugene Thomas Kennedy’s service card',image(60808,'41764_319872-02799')],
+  geneMarriage205:['Queens marriage license index · Eugene Kennedy and Maureen Hennessey',record(61406,5282778)],
+  geneNotice205:['Standard-Speaker · Francis M. Hennessey, June 5, 1980, p. 2',news(503340422)+'?terms=%22Francis%20M%20Hennessey%22'],
+  geneHome205:['U.S. Public Records Index · Eugene T. Kennedy',record(1732,243087316)],
+  maureenHome205:['U.S. Public Records Index · Maureen A. Kennedy',record(1732,243087315)],
+  geneDeath205:['Social Security Death Index · Eugene Kennedy',record(3693,81357661)],
+  maureenDeath205:['Social Security Death Index · Maureen A. Kennedy',record(3693,74797633)]
+ })
+ function names(i,forms){
+  otherNames20[i]=[...new Set([...(otherNames20[i]||[]),...forms])]
+  people[i].alias=otherNames20[i].join(' ')
+ }
+ function relative(id,name,kin,female,branch,source,extra={},aliases=[]){
+  const i=people.length
+  people.push({i,id,first:name.split(' ')[0],name,kin,female,branch,source,extended:true,parents:[],children:[],b:'',d:'',bp:'',dp:'',living:true,...extra})
+  library[i]=library[source]
+  names(i,aliases)
+  return i
+ }
+ function family(a,b,children){
+  for(const [i,partner] of [[a,b],[b,a]])Object.assign(people[i],{partner,pairRole:'Spouse',children:[...children]})
+  for(const i of children)people[i].parents=[a,b]
+ }
+ Object.assign(people[anne],{name:'Anne Virginia Burke',first:'Anne',b:'25 Sep 1923',bp:'Worcester, Massachusetts',d:'16 Sep 1982',dp:'Yarmouth, Massachusetts',living:false,source:'anneSocial205'})
+ library[anne]=library.anneSocial205
+ names(anne,['Ann V. Burke','Anne V. Burke','Anne Burke','Anne Virginia Burke O’Leary','Anne Burke O’Leary','Anne O’Leary','Ann B. O’Leary','Anne Oleary',"Anne O'Leary"])
+ const ed=relative('oleary-edward-jr','Edward J. O’Leary Jr.','Anne’s husband',false,'Burke','anneWedding205',{},['Edward J Oleary Jr',"Edward J. O'Leary Jr."])
+ const children=[
+  relative('oleary-susan','Susan O’Leary','Anne and Edward’s daughter',true,'Burke','anneObit205',{},['Susan Johnson','Susan O’Leary Johnson']),
+  relative('oleary-edward-iii','Edward J. O’Leary III','Anne and Edward’s son',false,'Burke','anneObit205'),
+  relative('oleary-william','William B. O’Leary','Anne and Edward’s son',false,'Burke','anneObit205'),
+  relative('oleary-lee-anne','Lee Anne O’Leary','Anne and Edward’s daughter',true,'Burke','anneObit205',{first:'Lee Anne'})
+ ]
+ family(ed,anne,children)
+ add(anne,'25 Sep 1923','Anne Virginia Burke of Worcester','The birth index records Anne Burke in Worcester in 1923. Her Social Security file gives September 25 and names William H. Burke and Clara Moore as her parents. She appears as Anne at six in 1930 and Ann at sixteen in 1940.','anneBirth205','anneSocial205','anne30_205','burke40')
+ add([anne,544],'Feb 1939','Mary and Ann finish first and second','The Burke sisters took the first two places in the girls’ half-mile at Worcester’s winter carnival. Mary finished first, followed by Ann and Frances Palmer.','anne39_205')
+ add([anne,544],'Feb 1940','Back on the ice at Boston Garden','Anne injured her knee in a January race and needed help off the ice. In February she won her heat at Boston Garden and finished fourth in the half-mile final. Mary won the New England title.','anneBoston205','anneIce205')
+ add([anne,544],'12 Jan 1941','A coin toss at the city championships','Ann Burke tied Shirley Donovan for second in the senior women’s standings. Ann called heads and won the toss. The Worcester Sunday Telegram pictured Ann on the left beside Ann LaVigne. The caption identifies Mary, the winner, as her sister.','annePhoto205','anneRace205')
+ add([anne,ed],'20 Jun 1941','Two names on the dance list','The Evening Gazette paired Ann Burke with Edward O’Leary on a list of reservations for the Pi Epsilon dance at Worcester Country Club. Their names and the city suggest this was the couple who married three years later.','anneDance205')
+ add([anne,ed,532],'19 Dec 1943','Anne and Robert at Chance Vought','When William and Clara announced Anne’s engagement to Ensign Edward J. O’Leary Jr., she worked in the engineering department at Chance Vought in Stratford, Connecticut. Her wedding notice describes her job as a secretary. Earlier that year United Aircraft News pictured her brother Robert with the company’s Corsair test pilots.','anneEng205','anneWedding205','burkeCorsair203')
+ add([anne,ed],'12 Aug 1944','A wedding in Worcester','William Burke gave Anne away at the Church of the Blessed Sacrament. Her sister was matron of honor. After a reception at the Hotel Bancroft, Anne and Edward planned to make their home in Stratford. Both entries in the Massachusetts marriage index point to Worcester volume 87, page 341.','anneWedding205','anneBride205','anneGroom205')
+ add([anne,ed,...children.slice(0,2)],'1950','The O’Learys in Shrewsbury','The census lists Edward and Ann with their daughter Susan and son Edward. The enumerator wrote Ann B. on line 15.','anne50_205')
+ add([anne,ed,...children],'1952','From Shrewsbury to South Yarmouth','Anne’s obituary dates the move to South Yarmouth to 1952. It names Edward and their four children, Susan Johnson, Edward III, William and Lee Anne. Anne belonged to the Bass River Yacht Club and worked for six years at Emily Lawrence Ltd., a clothing shop in Dennis.','anneObit205')
+ add(anne,'16 Sep 1982','Remembered as a speed skater','The Evening Gazette remembered Anne as a New England skating champion. The year and event of her own title remain uncertain. The obituary gives her age as 56 and names Classical High School. The birth index and early censuses support age 58, and both her engagement and wedding notices name the High School of Commerce.','anneDeath205','anneObit205','anneBirth205','anneEng205','anneWedding205')
+ Object.assign(people[eugene],{name:'Eugene Thomas Kennedy',living:false,b:'11 Jan 1936',bp:'Manhattan, New York',d:'16 Jan 2008',source:'geneMarriage205'})
+ library[eugene]=library.geneMarriage205
+ names(eugene,['Eugene T. Kennedy','Gene Kennedy'])
+ const father=relative('kennedy-thomas','Thomas Kennedy','Eugene’s father',false,'Hennessy','gene50_205',{living:false})
+ const mother=relative('kennedy-celestine','Celestine Kennedy','Eugene’s mother',true,'Hennessy','gene50_205',{living:false})
+ const sister=relative('kennedy-catherine','Catherine Kennedy','Eugene’s sister',true,'Hennessy','gene50_205',{},['Katherine Kennedy'])
+ family(father,mother,[sister,eugene])
+ add(eugene,'11 Jan 1936','A Manhattan birth','The Manhattan birth index gives January 11, 1936 for Eugene Kennedy. The same date appears in the public records index that places Eugene T. Kennedy with Maureen A. Kennedy, and in his death record.','geneBirth205','geneHome205','maureenHome205','geneDeath205')
+ add([eugene,father,mother,sister],'1940','The Kennedys on East 95th Street','Eugene was four in the Manhattan household of Thomas and Celestine Kennedy. The census spells his older sister’s name Katherine. Ten years later the family appears on the same street, with the spelling Catherine.','gene40_205','gene50_205')
+ add([eugene,father,mother,sister],'1950','A schoolboy in Manhattan','Thomas and Celestine lived with Catherine, 17, and Eugene, 14. The census taker selected Eugene for extra questions. The answers at the bottom of the page place him in eighth grade and show he was still attending school.','gene50_205')
+ add(eugene,'16 Jul 1952','A New York National Guard card','A card for Private Eugene Thomas Kennedy lists Company B, 101st Armored Cavalry, from July 16, 1952 to April 22, 1953. The address matches the Kennedy family’s 1950 census entry. The card gives January 11, 1935, one year earlier than the birth index. The matching address and birthday make this a likely identification.','geneGuard205','gene50_205','geneBirth205')
+ add([eugene,491],'5 Jun 1980','Maureen and Eugene in New York City','The Standard-Speaker obituary for Francis M. Hennessey of Lansford, Pennsylvania, names his daughter Maureen as Mrs. Eugene Kennedy of New York City. It also names a son, James R. The couple’s separate public records place Eugene T. and Maureen A. Kennedy in the same Manhattan apartment.','geneNotice205','geneHome205','maureenHome205','geneMarriage205')
+ add(eugene,'16 Jan 2008','A Brooklyn connection','Eugene died five days after his 72nd birthday. His last recorded residence was in Brooklyn, in the same postal district listed for Maureen when she died in 2005.','geneDeath205','maureenDeath205')
+ const question=entries.find(e=>e.title==='Which Francis was Maureen’s father?')
+ question.body='Maureen’s Social Security file names Francis M. Hennessey and Adele R. Maroney. A 1980 obituary for Francis M. Hennessey, born in Winthrop, Massachusetts, names his daughter Maureen Kennedy and her husband Eugene. That evidence casts doubt on the existing link to Francis Xavier Hennessy of New York. The parent link remains provisional.'
+ question.refs.push('geneNotice205')
+ return {anne,ed,children,eugene,father,mother,sister}
+})()
+
 const factsFor=i=>entries.filter(e=>e.ids.includes(i))
 const typeClass=e=>e.type==='Check needed'?'check':e.type==='Family tree'?'treeInfo':'external'
 const published=entries.filter(e=>e.type==='Published source')
