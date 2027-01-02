@@ -2795,6 +2795,17 @@ const brianGallagher193=people.length, brooksGallagher193=brianGallagher193+1
  add(brooks,'31 Mar 2012','A team cleanup in Milton','Brooks was a varsity lacrosse player when his mother Shelley helped organize the team’s spring fundraiser. More than 50 players worked at over 30 properties.','shelleyCleanup189')
 }
 
+const burkeCampus199=[535,48,534,532,533,edmundBurke170]
+Object.assign(library,{
+ burkeColumn199:['Worcester Telegram · Harrington Corner, March 23, 1977, p. 4','https://www.newspapers.com/image/1369457750/'],
+ lisaIndex199:['UMass Amherst · 1978 Index, p. 70','https://archive.org/details/index1978univ/page/n71/mode/1up'],
+ lisaAnc199:['Ancestry · Lisa Burke, University of Massachusetts Amherst, 1978','https://www.ancestry.com/search/collections/1265/records/1426242689']
+})
+otherNames20[535]=[...new Set([...otherNames20[535],'Michele Burke','Michelle B. Gallagher','Michelle B. Burke'])]
+otherNames20[534]=[...new Set([...(otherNames20[534]||[]),'Bob Burke Jr.','Bob Burke'])]
+add(burkeCampus199,'23 Mar 1977','Three Burkes at UMass Amherst','A chance meeting at Barnstable Airport gave the Worcester Telegram an update on the Burke family. Bob and Cynde lived in Bass River, and Edmund was at Dennis-Yarmouth Junior High. The column placed Bob Jr., Lisa and Shelley together at UMass Amherst. It spelled Shelley’s name “Michele.”','burkeColumn199')
+add(48,'1978','Lisa’s Amherst portrait','The University of Massachusetts Amherst yearbook lists Natural Resource Studies beneath Lisa’s portrait. She appears in the fourth row, second from the left, on page 70. The family confirmed her identification.','lisaIndex199','lisaAnc199')
+
 const andrewDir192='photos/research/andrew-hennessy/'
 const andrewBook192=andrewDir192+'Andrew-Burke-Hennessy.pdf'
 Object.assign(library,{

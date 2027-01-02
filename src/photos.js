@@ -1978,6 +1978,29 @@ const brianAd198={
 }
 album.push(brianAd198)
 
+const campusDir199='photos/research/burke-amherst/'
+const campusStory199={
+ id:535,also:burkeCampus199.slice(1),key:album.length,contextOnly:true,namedInRecord:burkeCampus199,
+ file:campusDir199+'column.jpg',source:'burkeColumn199',title:'Three Burkes at UMass Amherst',
+ when:'Worcester Telegram · March 23, 1977',
+ caption:'Jack Tubert’s Harrington Corner column names the four Burke children and their parents. The family update begins with a meeting between aerial photographer Edward Cournoyer and Bob Burke at the airport in Hyannis.'
+}
+album.push(campusStory199)
+const lisaPortrait199={
+ id:48,also:[],key:album.length,source:'lisaIndex199',file:campusDir199+'lisa78.jpg',
+ title:'Lisa Burke at UMass Amherst',when:'Index · Class of 1978',
+ caption:'The family identified Lisa in this senior portrait. Her name and field of study appear below the photograph.'
+}
+album.push(lisaPortrait199)
+yearbookPhotos.add(lisaPortrait199)
+const lisaPage199={
+ id:48,also:[],key:album.length,source:'lisaIndex199',file:campusDir199+'p70.jpg',yearbookPage:true,
+ title:'Lisa’s senior yearbook page',when:'UMass Amherst · 1978, p. 70',
+ caption:'Lisa Burke is second from the left in the fourth row. The separate list at left includes a Robert Burke, with no portrait or middle initial.'
+}
+album.push(lisaPage199)
+yearbookPhotos.add(lisaPage199)
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()

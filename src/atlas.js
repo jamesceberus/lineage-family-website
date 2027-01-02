@@ -7,6 +7,8 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
+  if(e.refs.includes('burkeColumn199'))return btn('photo:'+campusStory199.key,'Read the Worcester Telegram clipping','class="alink"')+refs(e)
+  if(e.refs.includes('lisaIndex199'))return btn('photo:'+lisaPage199.key,'Open Lisa’s yearbook page','class="alink"')+refs(e)
   if(e.refs.includes('brianGlobe198'))return btn('photo:'+brianAd198.key,'View the Classic Shine ad','class="alink"')+refs(e)
   if(e.refs.some(k=>/^brooks.*194$/.test(k))){
    const items=brooksRecords194.filter(a=>e.refs.includes(a.source))
@@ -242,7 +244,7 @@ const atlasRoute=(()=>{
   }
   if(i===535){
    return '<div class="tagHead"><h3>Shelley in the papers</h3>'+btn('tab:Photos','All records','class="tagOpen"')+'</div>'+
-    '<div class="seniorPages122" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+burkePapers170.map(a=>btn('photo:'+a.key,'<img src="'+a.file+'" alt="'+a.title+'"><span>'+a.title+'<br>'+a.when+'</span>')).join('')+'</div>'
+    '<div class="seniorPages122" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+[burkePapers170[0],campusStory199,burkePapers170[1]].map(a=>btn('photo:'+a.key,'<img src="'+a.file+'" alt="'+a.title+'"><span>'+a.title+'<br>'+a.when+'</span>')).join('')+'</div>'
   }
   if(i===15){
    const b=barbara169

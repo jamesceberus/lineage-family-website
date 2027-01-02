@@ -117,6 +117,10 @@ if(portraits[brian193.i]?.key!==brianPhoto198.key || !portraits[brian193.i].wind
  photoPeople(brianAd198).length || !relatedPhotos(brian193.i).includes(brianAd198) ||
  ![brianPhoto198,brianAd198].every(a=>library[a.source]?.[1].endsWith('/441093333/')&&
  factsFor(brian193.i).some(e=>e.date==='1 Oct 1995'&&e.refs.includes(a.source))))throw Error('Brian Gallagher Globe photograph or Classic Shine ad')
+if(photoPeople(campusStory199).length||burkeCampus199.length!==6||!burkeCampus199.every(i=>
+ relatedPhotos(i).includes(campusStory199)&&factsFor(i).some(e=>e.refs.includes('burkeColumn199')&&e.body.includes('Michele'))))throw Error('Burke family column')
+if(![lisaPortrait199,lisaPage199].every(a=>yearbookPhotos.has(a)&&photoPeople(a).join()==='48'&&taggedPhotos(48).includes(a))||
+ !factsFor(48).some(e=>e.refs.includes('lisaIndex199')&&e.refs.includes('lisaAnc199')))throw Error('Lisa Burke Amherst yearbook')
 if(andrewPhotos192.length!==7||!andrewPhotos192.every((a,i)=>library[a.source]?.[1]?.startsWith('https://')&&
  factsFor(40).some(e=>e.refs.includes(a.source))&&(i<3?photoPeople(a).join()==='40':!photoPeople(a).length&&relatedPhotos(40).includes(a)))||
  !factsFor(40).every(e=>e.refs.every(k=>library[k]?.[1])))throw Error('Andrew Hennessy photographs, documents or sources')

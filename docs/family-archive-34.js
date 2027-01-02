@@ -4475,6 +4475,17 @@ const brianGallagher193=people.length, brooksGallagher193=brianGallagher193+1
  add(brooks,'31 Mar 2012','A team cleanup in Milton','Brooks was a varsity lacrosse player when his mother Shelley helped organize the team’s spring fundraiser. More than 50 players worked at over 30 properties.','shelleyCleanup189')
 }
 
+const burkeCampus199=[535,48,534,532,533,edmundBurke170]
+Object.assign(library,{
+ burkeColumn199:['Worcester Telegram · Harrington Corner, March 23, 1977, p. 4','https://www.newspapers.com/image/1369457750/'],
+ lisaIndex199:['UMass Amherst · 1978 Index, p. 70','https://archive.org/details/index1978univ/page/n71/mode/1up'],
+ lisaAnc199:['Ancestry · Lisa Burke, University of Massachusetts Amherst, 1978','https://www.ancestry.com/search/collections/1265/records/1426242689']
+})
+otherNames20[535]=[...new Set([...otherNames20[535],'Michele Burke','Michelle B. Gallagher','Michelle B. Burke'])]
+otherNames20[534]=[...new Set([...(otherNames20[534]||[]),'Bob Burke Jr.','Bob Burke'])]
+add(burkeCampus199,'23 Mar 1977','Three Burkes at UMass Amherst','A chance meeting at Barnstable Airport gave the Worcester Telegram an update on the Burke family. Bob and Cynde lived in Bass River, and Edmund was at Dennis-Yarmouth Junior High. The column placed Bob Jr., Lisa and Shelley together at UMass Amherst. It spelled Shelley’s name “Michele.”','burkeColumn199')
+add(48,'1978','Lisa’s Amherst portrait','The University of Massachusetts Amherst yearbook lists Natural Resource Studies beneath Lisa’s portrait. She appears in the fourth row, second from the left, on page 70. The family confirmed her identification.','lisaIndex199','lisaAnc199')
+
 const andrewDir192='photos/research/andrew-hennessy/'
 const andrewBook192=andrewDir192+'Andrew-Burke-Hennessy.pdf'
 Object.assign(library,{
@@ -6598,6 +6609,29 @@ const brianAd198={
 }
 album.push(brianAd198)
 
+const campusDir199='photos/research/burke-amherst/'
+const campusStory199={
+ id:535,also:burkeCampus199.slice(1),key:album.length,contextOnly:true,namedInRecord:burkeCampus199,
+ file:campusDir199+'column.jpg',source:'burkeColumn199',title:'Three Burkes at UMass Amherst',
+ when:'Worcester Telegram · March 23, 1977',
+ caption:'Jack Tubert’s Harrington Corner column names the four Burke children and their parents. The family update begins with a meeting between aerial photographer Edward Cournoyer and Bob Burke at the airport in Hyannis.'
+}
+album.push(campusStory199)
+const lisaPortrait199={
+ id:48,also:[],key:album.length,source:'lisaIndex199',file:campusDir199+'lisa78.jpg',
+ title:'Lisa Burke at UMass Amherst',when:'Index · Class of 1978',
+ caption:'The family identified Lisa in this senior portrait. Her name and field of study appear below the photograph.'
+}
+album.push(lisaPortrait199)
+yearbookPhotos.add(lisaPortrait199)
+const lisaPage199={
+ id:48,also:[],key:album.length,source:'lisaIndex199',file:campusDir199+'p70.jpg',yearbookPage:true,
+ title:'Lisa’s senior yearbook page',when:'UMass Amherst · 1978, p. 70',
+ caption:'Lisa Burke is second from the left in the fourth row. The separate list at left includes a Robert Burke, with no portrait or middle initial.'
+}
+album.push(lisaPage199)
+yearbookPhotos.add(lisaPage199)
+
 // A photo's archive owner may be connected to it without appearing in it.
 // Captions confirmed Janis in Jake's photo and Adam with his brother Kevin.
 const photoTags=new Map(),taggedIndex=new Map(),relatedIndex=new Map()
@@ -7609,6 +7643,8 @@ const atlasRoute=(()=>{
  const subtitle=i=>years(people[i]).replace('Dates unknown','').replace('Year unknown','')
  const direct=(url,label)=>'<a class="alink" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+' ↗</a>'
  function storySources78(e){
+  if(e.refs.includes('burkeColumn199'))return btn('photo:'+campusStory199.key,'Read the Worcester Telegram clipping','class="alink"')+refs(e)
+  if(e.refs.includes('lisaIndex199'))return btn('photo:'+lisaPage199.key,'Open Lisa’s yearbook page','class="alink"')+refs(e)
   if(e.refs.includes('brianGlobe198'))return btn('photo:'+brianAd198.key,'View the Classic Shine ad','class="alink"')+refs(e)
   if(e.refs.some(k=>/^brooks.*194$/.test(k))){
    const items=brooksRecords194.filter(a=>e.refs.includes(a.source))
@@ -7844,7 +7880,7 @@ const atlasRoute=(()=>{
   }
   if(i===535){
    return '<div class="tagHead"><h3>Shelley in the papers</h3>'+btn('tab:Photos','All records','class="tagOpen"')+'</div>'+
-    '<div class="seniorPages122" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+burkePapers170.map(a=>btn('photo:'+a.key,'<img src="'+a.file+'" alt="'+a.title+'"><span>'+a.title+'<br>'+a.when+'</span>')).join('')+'</div>'
+    '<div class="seniorPages122" style="grid-template-columns:repeat(2,minmax(0,1fr))">'+[burkePapers170[0],campusStory199,burkePapers170[1]].map(a=>btn('photo:'+a.key,'<img src="'+a.file+'" alt="'+a.title+'"><span>'+a.title+'<br>'+a.when+'</span>')).join('')+'</div>'
   }
   if(i===15){
    const b=barbara169
